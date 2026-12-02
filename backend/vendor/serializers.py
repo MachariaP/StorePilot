@@ -1,9 +1,24 @@
+from django.db import transaction
 from rest_framework import serializers
 
-from store.models import CartOrder, CartOrderItem, Coupon, Notification, Review
+from store.models import (
+    CartOrder,
+    CartOrderItem,
+    Category,
+    Color,
+    Coupon,
+    Gallery,
+    Notification,
+    Product,
+    Review,
+    Size,
+    Specification,
+)
 from userauths.serializers import small_picture
 
 from .models import Vendor
+
+MAX_PICTURES = 8
 
 
 class VendorItemSerializer(serializers.ModelSerializer):
@@ -87,3 +102,80 @@ class ShopSerializer(serializers.ModelSerializer):
         model = Vendor
         fields = ['id', 'name', 'description', 'mobile', 'image', 'slug', 'active', 'date']
         read_only_fields = ['slug', 'active', 'date']  # approval is the platform's decision
+
+
+class SpecificationInput(serializers.ModelSerializer):
+    class Meta:
+        model = Specification
+        fields = ['title', 'content']
+
+
+class ColorInput(serializers.ModelSerializer):
+    # Goes into the page's styles: a hex value or a plain colour name only
+    color_code = serializers.RegexField(r'^(#[0-9a-fA-F]{3,8}|[a-zA-Z]+)$', max_length=30)
+
+    class Meta:
+        model = Color
+        fields = ['name', 'color_code']
+
+
+class SizeInput(serializers.ModelSerializer):
+    class Meta:
+        model = Size
+        fields = ['name', 'price']
+
+
+class ProductDetailsInput(serializers.Serializer):
+    specifications = SpecificationInput(many=True, required=False, max_length=30)
+    colors = ColorInput(many=True, required=False, max_length=30)
+    sizes = SizeInput(many=True, required=False, max_length=30)
+
+
+class ProductInputSerializer(serializers.ModelSerializer):
+    """What a shop may set. Sent as a form, with the lists as JSON in `details`."""
+
+    category = serializers.PrimaryKeyRelatedField(
+        queryset=Category.objects.filter(active=True), required=False, allow_null=True)
+    image = serializers.ImageField(required=False, validators=[small_picture])
+    gallery = serializers.ListField(
+        child=serializers.ImageField(validators=[small_picture]), required=False, write_only=True)
+    details = serializers.JSONField(binary=True, required=False, write_only=True)
+
+    class Meta:
+        model = Product
+        fields = ['pid', 'title', 'description', 'category', 'price', 'old_price', 'shipping_amount',
+                  'stock_qty', 'status', 'image', 'gallery', 'details']
+        read_only_fields = ['pid']
+
+    def validate_status(self, status):
+        if status == Product.Status.PUBLISHED and not self.context['request'].user.vendor.active:
+            raise serializers.ValidationError('Your shop must be approved before products can be published.')
+        return status
+
+    def validate_details(self, value):
+        details = ProductDetailsInput(data=value)
+        details.is_valid(raise_exception=True)
+        return details.validated_data
+
+    def validate(self, attrs):
+        # A new product defaults to published in the model, which an unapproved shop may not do
+        if not self.instance and 'status' not in attrs:
+            attrs['status'] = Product.Status.DRAFT
+        if len(attrs.get('gallery', [])) > MAX_PICTURES:
+            raise serializers.ValidationError({'gallery': f'Up to {MAX_PICTURES} pictures.'})
+        return attrs
+
+    def _save_lists(self, product, details, gallery):
+        for key, model in (('specifications', Specification), ('colors', Color), ('sizes', Size)):
+            if key in details:  # a list that was sent replaces the old one
+                model.objects.filter(product=product).delete()
+                model.objects.bulk_create(model(product=product, **row) for row in details[key])
+        for image in gallery:
+            Gallery.objects.create(product=product, image=image)
+
+    @transaction.atomic  # all of it is saved, or none
+    def create(self, data):
+        details, gallery = data.pop('details', {}), data.pop('gallery', [])
+        product = super().create(data)
+        self._save_lists(product, details, gallery)
+        return product
