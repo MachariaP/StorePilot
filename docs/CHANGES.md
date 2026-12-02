@@ -905,3 +905,9 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 |---|---|---|
 | A separate page to reply to each review | Reply boxes in the list | Fewer clicks, less code |
 | Replies not shown to shoppers yet | Shown under the review on the product page | |
+
+## Lecture 120: Coupon Page
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Counts from the statistics endpoint | Counted from the list | |
