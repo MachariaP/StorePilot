@@ -1,6 +1,7 @@
 from decimal import Decimal
 
 from django.test import TestCase, override_settings
+from rest_framework_simplejwt.tokens import RefreshToken
 
 from userauths.models import User
 from vendor.models import Vendor
@@ -56,3 +57,15 @@ class CreateOrderTests(TestCase):
     def test_cannot_order_another_accounts_cart(self):
         Cart.objects.update(user=User.objects.create_user(username='o', email='o@a.com'))
         self.assertEqual(self.order().status_code, 400)
+
+    def test_checkout_shows_an_order_only_to_who_may_see_it(self):
+        url = f"/api/v1/checkout/{self.order().json()['order_id']}/"
+        data = self.client.get(url).json()
+        self.assertEqual((data['full_name'], data['total'], data['items'][0]['product']['title']),
+                         ('Ann', '252.00', 'Mug'))
+        buyer = User.objects.create_user(username='m', email='m@a.com')
+        CartOrder.objects.update(buyer=buyer)  # now it belongs to an account
+        self.assertEqual(self.client.get(url).status_code, 404)
+        auth = {'HTTP_AUTHORIZATION': f'Bearer {RefreshToken.for_user(buyer).access_token}'}
+        self.assertEqual(self.client.get(url, **auth).status_code, 200)
+        self.assertEqual(self.client.get('/api/v1/checkout/guess/').status_code, 404)
