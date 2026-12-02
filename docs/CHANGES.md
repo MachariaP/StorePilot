@@ -911,3 +911,9 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | Video | StorePilot | Why |
 |---|---|---|
 | Counts from the statistics endpoint | Counted from the list | |
+
+## Lecture 121: Deleting Coupons
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Deleted on one click | Asks first | A slip cannot remove a coupon |
