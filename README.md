@@ -49,6 +49,7 @@ Interactive API docs: <http://127.0.0.1:8000/>.
 | `/api/v1/category/` | Active categories |
 | `/api/v1/products/` | Published products |
 | `/api/v1/products/<slug>/` | One published product |
+| `/api/v1/search/?query=…` | Published products whose title matches |
 | `/api/v1/cart/?cart_id=…` | One cart (`POST` to `/api/v1/cart/` adds or updates a line) |
 | `/api/v1/cart/totals/?cart_id=…` | That cart's totals |
 | `/api/v1/cart/<line id>/?cart_id=…` | `DELETE` removes that line |

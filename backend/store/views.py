@@ -48,6 +48,17 @@ class ProductListAPIView(generics.ListAPIView):
         return public_products()
 
 
+class ProductSearchAPIView(generics.ListAPIView):
+    """Published products whose title contains ?query= ; nothing for an empty search."""
+
+    serializer_class = ProductSerializer
+    permission_classes = [AllowAny]
+
+    def get_queryset(self):
+        query = self.request.query_params.get('query', '').strip()
+        return public_products().filter(title__icontains=query) if query else public_products().none()
+
+
 class ProductDetailAPIView(generics.RetrieveAPIView):
     serializer_class = ProductSerializer
     permission_classes = [AllowAny]
