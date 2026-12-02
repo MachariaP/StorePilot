@@ -1,0 +1,31 @@
+# Before launch
+
+Work to finish before real customers or a buyer use StorePilot.
+
+**Status:** `[ ]` not started, `[x]` implemented. When an item is done, tick it and add
+`Implemented: <date>, <branch or commit>` under it.
+
+## Security
+
+- [ ] **Protect login tokens.** They sit in cookies that page scripts can read. Have the server set them as `HttpOnly`, `Secure` cookies and add CSRF protection.
+- [ ] **Rate-limit login and registration,** so passwords cannot be guessed without limit.
+- [ ] **Server-side logout.** Logging out only deletes cookies; blacklist the refresh token too.
+- [ ] **Shorten the refresh token lifetime** from 50 days.
+- [ ] **Restrict or remove the public API docs** at the site root.
+- [ ] **Turn `DEBUG` off** and set `ALLOWED_HOSTS` from the environment.
+- [ ] **Set a permanent `DJANGO_SECRET_KEY`** on the server; without one every restart logs everyone out.
+- [ ] **Set `CORS_ALLOWED_ORIGINS`** and `VITE_API_URL` to the live addresses, over HTTPS.
+
+## Hosting
+
+- [ ] **Use a production database** (for example PostgreSQL) instead of SQLite, with backups.
+- [ ] **Serve static and uploaded files** through a web server or storage service.
+- [ ] **Run under a production server,** not `runserver`.
+- [ ] **Upgrade Node.js** to a supported LTS release (the development machine has Node 20).
+
+## Product
+
+- [ ] **Add the default profile picture** at `backend/media/default/default-user.jpg`, and make sure deployment includes it.
+- [ ] **Confirm resale rights** with the course instructor in writing, and check the licenses of any templates and libraries.
+- [ ] **Write your own terms of service and privacy policy.**
+- [ ] **Confirm payment options for your market.** The course covers Stripe and PayPal; M-Pesa is not in its outline.
