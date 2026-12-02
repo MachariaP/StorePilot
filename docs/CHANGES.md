@@ -560,3 +560,17 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | Discount row hidden by comparing with `"0.00"` | Shown when the saving is above zero | |
 | A second order fetch function | The page's existing fetch reloads | |
 | Pressing "Proceed to checkout" again keeps old discounts apart from the new totals | The order is priced afresh and the coupon is entered again | Prices and lines may have changed |
+
+## Lecture 74: Stripe Checkout API
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Secret key typed into the code (moved to the environment in lecture 75) | Read from `STRIPE_SECRET_KEY` from the start | A key must never be committed |
+| Charged in US dollars | Charged in Kenyan shillings | The shop's currency; the dollar figure is only an estimate |
+| `int(total) * 100` | `int(total * 100)` | The first drops the cents |
+| Product named after the buyer | Named after the order | |
+| Any order, paid or not | Same access rule as checkout; unpaid orders only | Nobody pays twice |
+| Redirect to Stripe from the API | The API returns the address and React goes there | A form post cannot send the member's login token |
+| Stripe's error text sent to the browser | Logged on the server; short message to the shopper | |
+| Cancelling goes to a page that does not exist | Back to the order's checkout page | |
+| Old payment pages stay payable | Closed before a new one, or before the order or coupons change | Nobody can pay an old, lower amount |

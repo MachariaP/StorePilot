@@ -6,6 +6,7 @@ from rest_framework.exceptions import ValidationError
 
 from .cart import price_line, round_money
 from .models import CartOrder, CartOrderItem, Coupon, Product
+from .payments import close_session
 
 AMOUNTS = ['subtotal', 'shipping_amount', 'tax_fee', 'service_fee', 'total']
 
@@ -35,6 +36,7 @@ def place_order(lines, buyer, cart_id, details):
     order = (CartOrder.objects.select_for_update()
              .filter(cart_id=cart_id, buyer=buyer, payment_status=CartOrder.PaymentStatus.PENDING)
              .first()) or CartOrder(cart_id=cart_id, buyer=buyer)
+    close_session(order)
     for field, value in details.items():
         setattr(order, field, value)
     for name in AMOUNTS:
@@ -69,6 +71,8 @@ def apply_coupon(order, code):
     if not lines:
         raise ValidationError({'coupon_code': 'This coupon does not apply to anything in your order.'})
     lines = [line for line in lines if not line.coupon.exists()]
+    if lines:
+        close_session(order)
     for line in lines:
         # Off the goods only: shipping, tax and fees stay as they are
         discount = round_money(line.subtotal * coupons[line.vendor_id].discount / 100)

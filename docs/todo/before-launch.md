@@ -31,6 +31,9 @@ Work to finish before real customers or a buyer use StorePilot.
 - [ ] **Reduce stock when an order is paid;** nothing does yet, so the last item can be sold twice.
 - [ ] **Confirm how coupons affect tax.** Tax and the service fee are charged on the price before the discount; check with an accountant.
 - [ ] **Delete abandoned unpaid orders** after a while; they hold names, phone numbers and addresses.
+- [ ] **Add a Stripe webhook,** so a payment is recorded even if the buyer never returns to the site.
+- [ ] **Empty the cart after payment.**
+- [ ] **Confirm Stripe is available to your business** and charges in shillings; cards only for now.
 - [ ] **Finish checkout.** Orders can be created and reviewed but not yet paid.
 - [ ] **Choose a location service for production,** or drop the button: the free OpenStreetMap lookup has strict usage limits. Mention it in the privacy policy.
 - [ ] **Decide the service fee** (default 10% of the subtotal, `SERVICE_FEE_PERCENT`) and tell buyers about it.
