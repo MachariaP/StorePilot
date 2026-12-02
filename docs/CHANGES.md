@@ -1021,3 +1021,10 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | Debug and the API pages stay on | Off when hosted, and the app refuses to start without a secret key | Debug pages reveal code and settings |
 | Static files deleted from Git and served from S3 | Served by WhiteNoise | |
 | Gunicorn added after a failed deploy | Included, with migrations in the start command | |
+
+## Lecture 137: Postgres
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Local server pointed at the hosted database | SQLite locally; `DATABASE_URL` only on the server | Experiments cannot damage live data |
+| `psycopg2` | `psycopg` 3 | The current driver |
