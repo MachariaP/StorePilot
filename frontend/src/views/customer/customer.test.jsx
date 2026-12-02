@@ -2,6 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { MemoryRouter } from 'react-router-dom'
 import { expect, test } from 'vitest'
 import CustomerLayout, { ProfileBadge } from './CustomerLayout'
+import { InvoiceView } from './Invoice'
 import { NotificationList } from './Notifications'
 import { OrderStats, OrderTable } from './Orders'
 import { SettingsForm } from './Settings'
@@ -44,4 +45,13 @@ test('settings start with the saved details; email cannot be edited', () => {
   expect(html).toContain('a@a.com')
   expect(html).not.toContain('name="email"')
   expect(html).toContain('type="file"')
+})
+
+test('invoice lists what was charged', () => {
+  const invoice = {
+    ...order, full_name: 'Ann', saved: '10.00', subtotal: '100.00',
+    items: [{ id: 1, qty: 1, price: '100.00', subtotal: '100.00', product: { title: 'Mug' } }],
+  }
+  const html = render(<InvoiceView order={invoice} />)
+  for (const text of ['Invoice abc123', 'Ann', 'Mug', 'Discount', '110.00']) expect(html).toContain(text)
 })

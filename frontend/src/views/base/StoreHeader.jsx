@@ -23,7 +23,7 @@ const StoreHeader = () => {
   links.unshift(['/cart', 'Cart', 'fa-cart-shopping'])
 
   return (
-    <header>
+    <header className="d-print-none">
       <nav className="navbar navbar-expand-lg navbar-dark bg-dark" aria-label="Main">
         <div className="container">
           <Link className="navbar-brand" to="/" onClick={close}>StorePilot</Link>
