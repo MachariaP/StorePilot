@@ -1036,3 +1036,9 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | `dist` folder dragged into Netlify by hand | Built by Netlify from the repository | Every push can be published the same way |
 | No redirect rule | All addresses served by the app | Reloading a page would show "not found" |
 | Server address written into the code | `VITE_API_URL` set in Netlify | |
+
+## Beyond the course: launch phase 1
+
+| Change | Why |
+|---|---|
+| Payment reduces stock and removes the bought items from the cart; no payment starts for sold-out goods | Items could be sold twice |

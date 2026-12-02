@@ -8,7 +8,7 @@ from rest_framework.exceptions import ValidationError
 
 from . import mpesa
 from .errors import PaymentError, PaymentsOff
-from .models import CartOrder
+from .models import Cart, CartOrder, Product
 from .notifications import notify_paid
 
 CURRENCY = 'kes'  # the shop's currency
@@ -30,9 +30,31 @@ def _success_url(order, session_id):
     return f'{settings.FRONTEND_URL}/payment-success/{order.oid}?session_id={session_id}'
 
 
+def _require_stock(order):
+    """Refuse to take money for what is no longer there."""
+    for item in order.items.select_related('product'):
+        if item.qty > item.product.stock_qty:
+            raise ValidationError({'order': f'Only {item.product.stock_qty} of {item.product.title} left. '
+                                            'Change your cart and create the order again.'})
+
+
+def _take_stock(order):
+    # shortcut: stock is checked when payment starts but not reserved, so two buyers paying at once can
+    # both succeed; it is logged. Reserve stock for the length of a payment if that starts to happen.
+    for item in order.items.all():
+        product = Product.objects.select_for_update().get(pk=item.product_id)
+        if item.qty > product.stock_qty:
+            logger.error('Order %s is paid but %s is oversold', order.oid, product.title)
+        product.stock_qty = max(product.stock_qty - item.qty, 0)
+        product.save(update_fields=['stock_qty', 'in_stock'])
+
+
 def _mark_paid(order):
     order.payment_status = CartOrder.PaymentStatus.PAID
     order.save(update_fields=['payment_status', 'mpesa_request_id'])
+    _take_stock(order)
+    if order.cart_id:  # what was bought leaves the cart
+        Cart.objects.filter(cart_id=order.cart_id, product__in=order.items.values('product')).delete()
     notify_paid(order)  # reached once: paid orders are never checked again
 
 
@@ -64,6 +86,7 @@ def start_mpesa(order, phone):
         _mark_paid(order)
         return 'paid'
     close_session(order)  # also refuses while an earlier prompt is waiting
+    _require_stock(order)
     order.mpesa_request_id = mpesa.send_prompt(order, phone)
     order.save(update_fields=['mpesa_request_id', 'stripe_session_id'])
     return 'sent'
@@ -107,6 +130,7 @@ def start_payment(order):
             return _success_url(order, old.id)
         if old.status == 'open':
             _stripe(stripe.checkout.Session.expire, old.id)  # only one page can ever take the money
+    _require_stock(order)
     session = _stripe(
         stripe.checkout.Session.create,
         mode='payment',
