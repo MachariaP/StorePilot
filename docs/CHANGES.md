@@ -1012,3 +1012,12 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | `boto3` with old storage settings | `django-storages`, switched on only when a bucket is named | Local development needs no AWS account |
 | Public access unblocked completely; a user with full S3 access | A read-only public policy and a user limited to the one bucket | A leaked key cannot touch anything else |
 | Static files on S3 too | Static files served by the app (lecture 136); S3 holds uploads | The video notes the website's own files are hosted elsewhere |
+
+## Lecture 136: Hosting the API on Railway
+
+| Video | StorePilot | Why |
+|---|---|---|
+| `ALLOWED_HOSTS` edited in code, `*` suggested | From the environment; Railway's domain added | |
+| Debug and the API pages stay on | Off when hosted, and the app refuses to start without a secret key | Debug pages reveal code and settings |
+| Static files deleted from Git and served from S3 | Served by WhiteNoise | |
+| Gunicorn added after a failed deploy | Included, with migrations in the start command | |

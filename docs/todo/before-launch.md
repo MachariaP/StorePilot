@@ -14,16 +14,20 @@ Work to finish before real customers or a buyer use StorePilot.
 - [ ] **Share rate-limit counters between server processes** (a shared cache such as Redis) once hosted.
 - [ ] **Server-side logout.** Logging out only deletes cookies; blacklist the refresh token too.
 - [ ] **Shorten the refresh token lifetime** from 50 days.
-- [ ] **Restrict or remove the public API docs** at the site root.
-- [ ] **Turn `DEBUG` off** and set `ALLOWED_HOSTS` from the environment.
+- [x] **Restrict or remove the public API docs** at the site root: off when hosted.
+  Implemented: 2026-12-02, `feat/production-settings`
+- [x] **Turn `DEBUG` off** and set `ALLOWED_HOSTS` from the environment.
+  Implemented: 2026-12-02, `feat/production-settings`
 - [ ] **Set a permanent `DJANGO_SECRET_KEY`** on the server; without one every restart logs everyone out.
 - [ ] **Set `CORS_ALLOWED_ORIGINS`** and `VITE_API_URL` to the live addresses, over HTTPS.
 
 ## Hosting
 
 - [ ] **Use a production database** (for example PostgreSQL) instead of SQLite, with backups.
-- [ ] **Serve static and uploaded files** through a web server or storage service.
-- [ ] **Run under a production server,** not `runserver`.
+- [x] **Serve static and uploaded files:** WhiteNoise for static files, Amazon S3 for uploads once a bucket is set.
+  Implemented: 2026-12-02, `feat/s3-media` and `feat/production-settings`
+- [x] **Run under a production server** (Gunicorn), not `runserver`.
+  Implemented: 2026-12-02, `feat/production-settings`
 - [ ] **Upgrade Node.js** to a supported LTS release (the development machine has Node 20).
 
 ## Product

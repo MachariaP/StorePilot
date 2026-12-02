@@ -14,6 +14,7 @@ import os
 from datetime import timedelta
 from pathlib import Path
 
+from django.core.exceptions import ImproperlyConfigured
 from django.core.management.utils import get_random_secret_key
 from dotenv import load_dotenv
 
@@ -25,14 +26,30 @@ load_dotenv(BASE_DIR / '.env')
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
-# SECURITY WARNING: keep the secret key used in production secret!
-# shortcut: random key per restart when unset; set DJANGO_SECRET_KEY before deploying
-SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY') or get_random_secret_key()
+# Comma separated, without https://. Railway's own address is added automatically
+ALLOWED_HOSTS = [host.strip() for host in (
+    os.environ.get('DJANGO_ALLOWED_HOSTS', '') + ',' + os.environ.get('RAILWAY_PUBLIC_DOMAIN', '')
+).split(',') if host.strip()]
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+# Debug stays on for local work and is off as soon as the settings describe a hosted server
+HOSTED = bool(ALLOWED_HOSTS or os.environ.get('DATABASE_URL') or os.environ.get('RAILWAY_ENVIRONMENT'))
+DEBUG = os.environ.get('DJANGO_DEBUG', 'false' if HOSTED else 'true').lower() == 'true'
 
-ALLOWED_HOSTS = []
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY')
+if not SECRET_KEY:
+    if not DEBUG:
+        raise ImproperlyConfigured('Set DJANGO_SECRET_KEY.')
+    SECRET_KEY = get_random_secret_key()  # local work only: a restart logs everyone out
+
+# The interactive API pages at the site root
+API_DOCS = os.environ.get('DJANGO_API_DOCS', str(DEBUG)).lower() == 'true'
+
+if not DEBUG:
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')  # the host ends HTTPS in front of us
+    SECURE_SSL_REDIRECT = os.environ.get('DJANGO_SSL_REDIRECT', 'true').lower() == 'true'
+    SECURE_HSTS_SECONDS = int(os.environ.get('DJANGO_HSTS_SECONDS', '3600'))
+    SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = True
+    CSRF_TRUSTED_ORIGINS = [f'https://{host}' for host in ALLOWED_HOSTS]
 
 
 # Application definition
@@ -63,6 +80,7 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     'corsheaders.middleware.CorsMiddleware',  # must come before CommonMiddleware
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',  # serves the admin's files without a separate server
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -145,7 +163,8 @@ MEDIA_ROOT = BASE_DIR / 'media'
 
 STORAGES = {
     'default': {'BACKEND': 'django.core.files.storage.FileSystemStorage'},
-    'staticfiles': {'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage'},
+    'staticfiles': {'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage' if DEBUG
+                    else 'whitenoise.storage.CompressedStaticFilesStorage'},
 }
 
 # Uploaded files go to Amazon S3 when a bucket is named; otherwise they stay in backend/media
@@ -183,6 +202,8 @@ PASSWORD_RESET_TIMEOUT = 60 * 60  # reset links last one hour
 
 REST_FRAMEWORK = {
     'DEFAULT_THROTTLE_RATES': {'password_reset': '5/hour', 'coupon': '30/hour', 'mpesa': '10/hour'},
+    # Proxies in front of the app, so rate limits see the visitor and cannot be dodged with a forged header
+    'NUM_PROXIES': int(os.environ.get('DJANGO_NUM_PROXIES', '0' if DEBUG else '1')),
 }
 
 # Card payments. Use a test key (sk_test_...) until the shop is ready to take real money.

@@ -29,3 +29,26 @@ Railway's disk is wiped on every deploy, so uploaded pictures need S3 (or simila
 - [ ] Create an IAM user for the site only, allowed `s3:GetObject`, `s3:PutObject` and `s3:DeleteObject` on `arn:aws:s3:::YOUR-BUCKET/*`. Do not give it full S3 access or console access.
 - [ ] Create its access key. These settings go into Railway in section 3: `AWS_STORAGE_BUCKET_NAME`, `AWS_S3_REGION_NAME`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`.
 - [ ] Upload the default pictures (`default/default-user.jpg`, `vendor.jpg`, `category.jpg`, `product.jpg`) to the bucket.
+
+## 3. Railway: the API
+
+- [ ] Create a project from the GitHub repository and set the service's **root directory** to `backend`. `backend/Procfile` starts it (migrations, static files, then Gunicorn).
+- [ ] Generate a public domain for the service.
+- [ ] Add these variables:
+
+| Variable | Value |
+|---|---|
+| `DJANGO_SECRET_KEY` | A new long random value; make it with the command below |
+| `DJANGO_ALLOWED_HOSTS` | Your API's domain, without `https://` (Railway's own domain is added automatically) |
+| `CORS_ALLOWED_ORIGINS` | The website's address, such as `https://yoursite.netlify.app` (no trailing slash) |
+| `FRONTEND_URL` | The same website address |
+| `DATABASE_URL` | From section 4 |
+| `AWS_...` | From section 2 |
+| Payment and email settings | See [todo/setup-and-testing.md](todo/setup-and-testing.md) |
+
+```bash
+python3 -c "import secrets; print(secrets.token_urlsafe(64))"
+```
+
+- [ ] After the first deploy, open `/admin/` and create your superuser (run `python manage.py createsuperuser` in the service's shell).
+- [ ] Do **not** set `ALLOWED_HOSTS` to `*` or `DJANGO_DEBUG` to `true`.

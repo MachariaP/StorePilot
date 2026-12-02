@@ -122,3 +122,14 @@ class StorageSettingsTests(SimpleTestCase):
     def test_uploads_go_to_s3_only_when_a_bucket_is_named(self):
         self.assertIn('FileSystemStorage', load_settings()['storage'])
         self.assertIn('S3Storage', load_settings(AWS_STORAGE_BUCKET_NAME='b')['storage'])
+
+
+class HostedSettingsTests(SimpleTestCase):
+    def test_local_work_stays_in_debug_and_hosting_turns_it_off(self):
+        self.assertEqual((load_settings()['debug'], load_settings()['docs']), (True, True))
+        hosted = load_settings(DJANGO_ALLOWED_HOSTS='a.test, b.test', DJANGO_SECRET_KEY='x' * 50)
+        self.assertEqual((hosted['debug'], hosted['docs'], hosted['hosts']), (False, False, ['a.test', 'b.test']))
+
+    def test_hosting_without_a_secret_key_is_refused(self):
+        with self.assertRaisesMessage(AssertionError, 'DJANGO_SECRET_KEY'):
+            load_settings(RAILWAY_PUBLIC_DOMAIN='x.up.railway.app')
