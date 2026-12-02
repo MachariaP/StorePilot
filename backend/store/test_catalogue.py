@@ -45,6 +45,7 @@ class CatalogueTests(TestCase):
         self.assertEqual(Product.objects.count(), 130)
         safes = Product.objects.filter(title__startswith='Diplomat')
         self.assertEqual(safes.count(), 4)
+        self.assertEqual(sorted(int(p.price) for p in safes), [11500, 18500, 32000, 54000])
         shown = self.client.get(f'/api/v1/products/{safes.first().slug}/').json()
         self.assertTrue(shown['image'].endswith('.png') and 'demo-safe' in shown['image'], shown['image'])
 
