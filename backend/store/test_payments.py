@@ -1,0 +1,76 @@
+from types import SimpleNamespace
+from unittest.mock import patch
+
+import stripe
+from django.core.cache import cache
+from django.test import TestCase, override_settings
+
+from userauths.models import User
+from vendor.models import Vendor
+
+from .models import CartOrder, Coupon, Product
+
+CART = 'p' * 32
+DETAILS = {'full_name': 'Ann', 'email': 'ann@a.com', 'mobile': '0700', 'address': '1 Road',
+           'city': 'Nairobi', 'state': 'Nairobi', 'country': 'Kenya'}
+SESSION = 'stripe.checkout.Session.'
+
+
+def session(**values):
+    return SimpleNamespace(**{'id': 'cs_1', 'url': 'https://pay.test/1', 'status': 'open', **values})
+
+
+@override_settings(STRIPE_SECRET_KEY='sk_test_dummy', SERVICE_FEE_PERCENT='10', FRONTEND_URL='http://shop.test')
+class StripeCheckoutTests(TestCase):
+    def setUp(self):
+        cache.clear()
+        vendor = Vendor.objects.create(user=User.objects.create_user(username='v', email='v@a.com'), name='Shop')
+        product = Product.objects.create(title='Mug', vendor=vendor, price='100.50', stock_qty=5)
+        Coupon.objects.create(vendor=vendor, code='TEN', discount=10)
+        self.client.post('/api/v1/cart/', {'cart_id': CART, 'product_id': product.id, 'qty': 1})
+        self.oid = self.order().json()['order_id']
+
+    def order(self):
+        return self.client.post('/api/v1/orders/', {'cart_id': CART, **DETAILS})
+
+    def pay(self, oid=None):
+        return self.client.post(f'/api/v1/stripe-checkout/{oid or self.oid}/', {'total': '1'})
+
+    def test_charges_the_order_total_in_shillings(self):
+        with patch(SESSION + 'create', return_value=session()) as create:
+            self.assertEqual(self.pay().json(), {'url': 'https://pay.test/1'})
+        sent = create.call_args.kwargs
+        price = sent['line_items'][0]['price_data']
+        self.assertEqual((price['currency'], price['unit_amount'], sent['client_reference_id']),
+                         ('kes', 11055, self.oid))
+        self.assertEqual(sent['success_url'],
+                         f'http://shop.test/payment-success/{self.oid}?session_id={{CHECKOUT_SESSION_ID}}')
+        self.assertEqual(CartOrder.objects.get().stripe_session_id, 'cs_1')
+
+    def test_an_open_payment_page_is_closed_before_the_order_changes(self):
+        for change in (self.pay, self.order,
+                       lambda: self.client.post('/api/v1/coupon/', {'order_id': self.oid, 'coupon_code': 'TEN'})):
+            CartOrder.objects.update(stripe_session_id='cs_old')
+            with patch(SESSION + 'retrieve', return_value=session(id='cs_old')), \
+                    patch(SESSION + 'expire') as expire, patch(SESSION + 'create', return_value=session()):
+                self.assertLess(change().status_code, 300)
+            expire.assert_called_once_with('cs_old', api_key='sk_test_dummy')
+
+    def test_a_completed_payment_blocks_changes_and_leads_to_confirmation(self):
+        CartOrder.objects.update(stripe_session_id='cs_done')
+        with patch(SESSION + 'retrieve', return_value=session(id='cs_done', status='complete')):
+            self.assertEqual(self.order().status_code, 400)
+            self.assertIn('session_id=cs_done', self.pay().json()['url'])
+        self.assertEqual(CartOrder.objects.get().stripe_session_id, 'cs_done')
+
+    def test_refusals(self):
+        self.assertEqual(self.pay('guess').status_code, 404)
+        with patch(SESSION + 'create', side_effect=stripe.StripeError('secret detail')), \
+                self.assertLogs('store.payments'):
+            response = self.pay()
+        self.assertEqual(response.status_code, 502)
+        self.assertNotIn('secret detail', response.content.decode())
+        with override_settings(STRIPE_SECRET_KEY=''):
+            self.assertEqual(self.pay().status_code, 503)
+        CartOrder.objects.update(payment_status='paid')
+        self.assertEqual(self.pay().status_code, 400)

@@ -1,7 +1,7 @@
 from django.db import transaction
 from django.db.models import Q, Sum
 from django.shortcuts import get_object_or_404
-from rest_framework import generics, status
+from rest_framework import generics, serializers, status
 from rest_framework.exceptions import PermissionDenied
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
@@ -11,6 +11,7 @@ from rest_framework_simplejwt.authentication import JWTAuthentication
 from .cart import price_line
 from .models import Cart, CartOrder, Category, Product
 from .orders import apply_coupon, place_order
+from .payments import start_payment
 from .serializers import (
     ApplyCouponSerializer,
     CartInputSerializer,
@@ -172,3 +173,14 @@ class CouponAPIView(generics.GenericAPIView):
         if apply_coupon(order, data['coupon_code']):
             return Response({'message': 'Coupon activated.', 'icon': 'success'})
         return Response({'message': 'A coupon is already applied.', 'icon': 'warning'})
+
+
+class StripeCheckoutAPIView(generics.GenericAPIView):
+    """Start paying for an order: POST, then send the shopper to the returned address."""
+
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [AllowAny]
+    serializer_class = serializers.Serializer  # nothing is accepted from the browser
+
+    def post(self, request, oid):
+        return Response({'url': start_payment(get_object_or_404(visible_orders(request.user), oid=oid))})

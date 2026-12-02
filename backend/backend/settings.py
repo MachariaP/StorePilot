@@ -162,6 +162,9 @@ REST_FRAMEWORK = {
     'DEFAULT_THROTTLE_RATES': {'password_reset': '5/hour', 'coupon': '30/hour'},
 }
 
+# Card payments. Use a test key (sk_test_...) until the shop is ready to take real money.
+STRIPE_SECRET_KEY = os.environ.get('STRIPE_SECRET_KEY', '')
+
 # Percentage of each cart line's subtotal charged to the buyer as the platform fee
 SERVICE_FEE_PERCENT = os.environ.get('SERVICE_FEE_PERCENT', '10')
 
