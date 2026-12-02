@@ -6,6 +6,7 @@ A multi-vendor online store with a Django REST backend and a React frontend. Wor
 
 - Sign-in by email, with a profile created for every user
 - Home page listing products and categories, and a page for each product
+- Prices in Kenyan shillings, with a US dollar estimate (enter product prices in KES)
 - Public API for categories and products
 - Store data managed in the admin: vendors, categories, products, carts, orders, reviews, FAQs, wishlists, notifications and coupons
 - API registration, login and token refresh (JWT)

@@ -10,4 +10,5 @@ test('header offers log in and register to visitors', () => {
   expect(html).toContain('href="/register"')
   expect(html).not.toContain('href="/logout"')
   expect(html).toContain('StorePilot')
+  expect(html).toContain('aria-label="Currency"')
 })
