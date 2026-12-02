@@ -1,6 +1,7 @@
 """The signed-in vendor's own shop. Which shop is always taken from the login, never from the address."""
 from datetime import timedelta
 
+from django.db import transaction
 from django.db.models import Count, Prefetch, ProtectedError, Q, Sum
 from django.db.models.functions import TruncMonth
 from django.shortcuts import get_object_or_404
@@ -8,18 +9,22 @@ from django.utils import timezone
 from rest_framework import generics, serializers
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
+from rest_framework.throttling import ScopedRateThrottle
 from rest_framework_simplejwt.authentication import JWTAuthentication
 
 from store.models import CartOrder, CartOrderItem, Coupon, Notification, Product, Review
 from store.serializers import ProductSerializer, VendorSerializer
 from store.views import public_products
-from userauths.serializers import token_pair
+from userauths.serializers import RegisterSerializer, token_pair
 
 from .delivery import update_delivery
 from .models import Vendor
 from .payouts import EARNED, ready, to_recover, total, waiting
+from .phone import check_code, send_code, use_code
 from .serializers import (
     DeliveryInput,
+    PhoneCodeSerializer,
+    PhoneSerializer,
     ProductInputSerializer,
     ShopSerializer,
     VendorCouponSerializer,
@@ -28,6 +33,7 @@ from .serializers import (
     VendorProductSerializer,
     VendorReviewSerializer,
 )
+
 
 class HasShop(IsAuthenticated):
     message = 'You do not have a shop.'
@@ -251,20 +257,60 @@ class ShopProductsAPIView(generics.ListAPIView):
         return public_products().filter(vendor=get_object_or_404(Vendor, slug=self.kwargs['slug'], active=True))
 
 
-class ShopRegisterAPIView(generics.GenericAPIView):
-    """Ask to open a shop. It sells nothing until the platform approves it."""
+class ShopCodeAPIView(generics.GenericAPIView):
+    """Text a seller code to a phone: POST phone."""
 
     authentication_classes = [JWTAuthentication]
-    permission_classes = [IsAuthenticated]
-    serializer_class = ShopSerializer
+    permission_classes = [AllowAny]
+    serializer_class = PhoneSerializer
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = 'sms'
 
     def post(self, request):
-        if Vendor.objects.filter(user=request.user).exists():
-            raise serializers.ValidationError({'detail': 'You already have a shop.'})
         serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
-        serializer.save(user=request.user)
-        return Response({'message': 'Your shop was created and is waiting for approval.', **token_pair(request.user)},
+        send_code(serializer.validated_data['phone'])
+        return Response({'message': 'We sent a code to your phone.'})
+
+
+class ShopRegisterAPIView(generics.GenericAPIView):
+    """Open a shop with a code sent to your phone. Without a login, this also makes the seller's account.
+    The shop sells nothing until the platform approves it."""
+
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [AllowAny]
+    serializer_class = ShopSerializer
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = 'register'
+
+    def post(self, request):
+        user = request.user if request.user.is_authenticated else None
+        if user and Vendor.objects.filter(user=user).exists():
+            raise serializers.ValidationError({'detail': 'You already have a shop.'})
+        proof = PhoneCodeSerializer(data=request.data)
+        proof.is_valid(raise_exception=True)
+        phone = proof.validated_data['phone']
+        shop = self.get_serializer(data=request.data)
+        forms = [shop]
+        if not user:
+            fields = {name: request.data.get(name, '') for name in ('full_name', 'email', 'password', 'password2')}
+            forms.append(RegisterSerializer(data={**fields, 'phone': phone}))
+        # Every mistake at once, and before the code is spent
+        errors = {}
+        for form in forms:
+            if not form.is_valid():
+                errors.update(form.errors)
+        if errors:
+            raise serializers.ValidationError(errors)
+        sent = check_code(phone, proof.validated_data['code'])
+        # Said only to whoever holds the phone, so numbers cannot be looked up
+        if Vendor.objects.filter(verified_phone=phone).exists():
+            raise serializers.ValidationError({'phone': ['This number already has a shop.']})
+        with transaction.atomic():
+            use_code(sent)
+            user = user or forms[1].save()
+            shop.save(user=user, verified_phone=phone, mobile=shop.validated_data.get('mobile') or phone)
+        return Response({'message': 'Your shop was created and is waiting for approval.', **token_pair(user)},
                         status=201)
 
 

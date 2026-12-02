@@ -30,7 +30,7 @@ const Register = () => {
   }
 
   return (
-    <AuthPage title="Create an account">
+    <AuthPage title="Create a buyer account">
       <form className="vstack gap-3" onSubmit={handleSubmit}>
         <label className="form-label d-grid gap-1 mb-0">
           Full name
@@ -61,6 +61,7 @@ const Register = () => {
         <SubmitButton busy={busy} icon="fa-user-plus">Register</SubmitButton>
       </form>
       <p className="text-center mt-3 mb-0">Already registered? <Link to="/login">Log in</Link></p>
+      <p className="text-center mb-0">Want to sell? <Link to="/sell">Register as a seller</Link></p>
     </AuthPage>
   )
 }

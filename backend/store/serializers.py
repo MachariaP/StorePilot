@@ -51,7 +51,7 @@ class CategorySerializer(ReadOnlySerializer):
 class VendorSerializer(ReadOnlySerializer):
     class Meta:
         model = Vendor
-        fields = ['id', 'name', 'image', 'description', 'mobile', 'slug', 'date']
+        fields = ['id', 'code', 'name', 'image', 'description', 'mobile', 'slug', 'date']
 
 
 class GallerySerializer(ReadOnlySerializer):

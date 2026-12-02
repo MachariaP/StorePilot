@@ -96,3 +96,11 @@ Work to finish before real customers or a buyer use StorePilot.
 - [ ] **Partial refunds** (one item or one shop in an order) are not supported; only whole orders.
 - [ ] **Agree flash sales with shops;** the discount comes out of their earnings. Sorting and price filters use the
   normal price.
+
+## Seller registration
+
+- [ ] **Set up text messages:** an Africa’s Talking account, `SMS_USERNAME` and `SMS_API_KEY` (and a sender name),
+  then send a real code. Without them sellers cannot register on a live site.
+- [ ] **Verify existing shops:** shops made before this have no verified number.
+- [ ] **Decide what else to check before approving a shop** (national ID, KRA PIN, business permit); a phone number alone
+  does not prove who someone is.

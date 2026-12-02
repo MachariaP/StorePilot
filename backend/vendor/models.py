@@ -1,4 +1,5 @@
 from django.db import models
+from shortuuid.django_fields import ShortUUIDField
 
 from backend.slugs import unique_slug
 from userauths.models import User
@@ -13,6 +14,11 @@ class Vendor(models.Model):
     active = models.BooleanField(default=False)
     date = models.DateTimeField(auto_now_add=True)
     slug = models.SlugField(unique=True, max_length=500, blank=True)
+    # The platform's own name for the shop. It stays the same whatever the shop renames itself to
+    code = ShortUUIDField('Shop ID', length=6, max_length=9, prefix='SP-', unique=True, editable=False,
+                          alphabet='23456789ABCDEFGHJKLMNPQRSTUVWXYZ')
+    # Proved by text message at registration. Only staff can change it
+    verified_phone = models.CharField(max_length=12, unique=True, null=True, blank=True)
 
     class Meta:
         verbose_name_plural = 'Vendors'
@@ -25,6 +31,17 @@ class Vendor(models.Model):
         if not self.slug:
             self.slug = unique_slug(self, self.name)
         super().save(*args, **kwargs)
+
+
+class PhoneCode(models.Model):
+    """The latest code sent to a number, and how often it has been asked for."""
+
+    phone = models.CharField(max_length=12, unique=True)
+    code = models.CharField(max_length=128)  # hashed
+    sent = models.DateTimeField()
+    window_start = models.DateTimeField(null=True)
+    sends = models.PositiveSmallIntegerField(default=0)
+    tries = models.PositiveSmallIntegerField(default=0)
 
 
 class Payout(models.Model):

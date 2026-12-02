@@ -103,6 +103,7 @@ test('the shop form starts filled and says when approval is pending', () => {
   for (const text of ['value="Mine"', 'awaiting approval']) expect(html).toContain(text)
   expect(html).not.toContain('href="/shop/mine"') // the public page appears once approved
   expect(render(<ShopForm shop={{ name: 'Mine', slug: 'mine', active: true }} />)).toContain('href="/shop/mine"')
+  expect(render(<ShopForm shop={{ name: 'Mine', code: 'SP-ABC234' }} />)).toContain('SP-ABC234')
 })
 
 test('the shop page shows the shop', () => {

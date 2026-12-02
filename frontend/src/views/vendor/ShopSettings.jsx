@@ -27,6 +27,8 @@ export const ShopForm = ({ shop, onSaved }) => {
 
   return (
     <form onSubmit={submit}>
+      {shop.code && <p className="mb-1">Shop ID: <strong>{shop.code}</strong> (permanent)</p>}
+      {shop.verified_phone && <p>Verified number: +{shop.verified_phone}</p>}
       {!shop.active && <p className="alert alert-warning">Your shop is awaiting approval.</p>}
       {shop.active && <p><Link to={`/shop/${shop.slug}`}>View your shop page</Link></p>}
       <label className="form-label w-100">Shop picture

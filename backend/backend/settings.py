@@ -209,7 +209,7 @@ CONTACT_EMAIL = os.environ.get('CONTACT_EMAIL', '')  # where the contact form's 
 PASSWORD_RESET_TIMEOUT = 60 * 60  # reset links last one hour
 
 REST_FRAMEWORK = {
-    'DEFAULT_THROTTLE_RATES': {'login': '10/min', 'register': '10/hour', 'contact': '5/hour', 'password_reset': '5/hour', 'coupon': '30/hour', 'mpesa': '10/hour'},
+    'DEFAULT_THROTTLE_RATES': {'login': '10/min', 'register': '10/hour', 'contact': '5/hour', 'password_reset': '5/hour', 'coupon': '30/hour', 'mpesa': '10/hour', 'sms': '10/hour'},
     # Proxies in front of the app, so rate limits see the visitor and cannot be dodged with a forged header
     'NUM_PROXIES': int(os.environ.get('DJANGO_NUM_PROXIES', '0' if DEBUG else '1')),
 }
@@ -226,6 +226,12 @@ MPESA_SHORTCODE = os.environ.get('MPESA_SHORTCODE', '')
 MPESA_PASSKEY = os.environ.get('MPESA_PASSKEY', '')
 # https://YOUR-API/api/v1/payment-callback/ so payments are checked as soon as Safaricom reports them
 MPESA_CALLBACK_URL = os.environ.get('MPESA_CALLBACK_URL', '')
+
+# Text messages (Africa's Talking). For its sandbox: SMS_USERNAME=sandbox and the sandbox address
+SMS_USERNAME = os.environ.get('SMS_USERNAME', '')
+SMS_API_KEY = os.environ.get('SMS_API_KEY', '')
+SMS_SENDER_ID = os.environ.get('SMS_SENDER_ID', '')  # optional registered sender name
+SMS_URL = os.environ.get('SMS_URL', 'https://api.africastalking.com/version1/messaging')
 
 # Percentage of each cart line's subtotal charged to the buyer as the platform fee
 SERVICE_FEE_PERCENT = os.environ.get('SERVICE_FEE_PERCENT', '10')
