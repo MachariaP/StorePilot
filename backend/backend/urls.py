@@ -36,10 +36,12 @@ schema_view = get_schema_view(
 )
 
 urlpatterns = [
-    path('', schema_view.with_ui('swagger', cache_timeout=0), name='schema-swagger-ui'),
     path('admin/', admin.site.urls),
     path('api/v1/', include('api.urls')),
 ]
+
+if settings.API_DOCS:
+    urlpatterns.append(path('', schema_view.with_ui('swagger', cache_timeout=0), name='schema-swagger-ui'))
 
 # Served by Django only while DEBUG is on; production needs a web server or storage service
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
