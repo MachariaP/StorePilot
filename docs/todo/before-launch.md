@@ -30,7 +30,7 @@ Work to finish before real customers or a buyer use StorePilot.
   Implemented: 2026-12-02, `feat/s3-media` and `feat/production-settings`
 - [x] **Run under a production server** (Gunicorn), not `runserver`.
   Implemented: 2026-12-02, `feat/production-settings`
-- [ ] **Upgrade Node.js** to a supported LTS release (the development machine has Node 20).
+- [ ] **Upgrade Node.js** on the development machine to a supported LTS release (it has Node 20; Netlify is set to 22).
 
 ## Product
 

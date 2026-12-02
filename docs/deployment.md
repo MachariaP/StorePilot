@@ -60,3 +60,15 @@ python3 -c "import secrets; print(secrets.token_urlsafe(64))"
 - [ ] Turn on backups, and try restoring one.
 
 The hosted database starts empty. Do not point your own computer at it for everyday work.
+
+## 5. Netlify: the website
+
+- [ ] Create a site from the GitHub repository with **base directory** `frontend`. `frontend/netlify.toml` sets the build.
+- [ ] Add `VITE_API_URL` = `https://YOUR-API-DOMAIN/api/v1/` (with the trailing slash) before the first build. Without it the website looks for the API on the visitor's own computer.
+- [ ] Put the site's address into `CORS_ALLOWED_ORIGINS` and `FRONTEND_URL` on Railway, and redeploy the API.
+
+## 6. After it is online
+
+- [ ] Run through [todo/setup-and-testing.md](todo/setup-and-testing.md) on the live site, still with **test** payment keys.
+- [ ] Finish [todo/before-launch.md](todo/before-launch.md) before real customers or money.
+- [ ] Once HTTPS works everywhere, raise `DJANGO_HSTS_SECONDS` (for example to `31536000`).
