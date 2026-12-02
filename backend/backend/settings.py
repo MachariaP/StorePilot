@@ -163,3 +163,5 @@ JAZZMIN_UI_TWEAKS = {
     'brand_colour': 'navbar-purple',
     'accent': 'accent-teal',
 }
+
+AUTH_USER_MODEL = 'userauths.User'

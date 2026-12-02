@@ -45,3 +45,16 @@ Theory only; no code changes.
 | `npm install --global yarn` | Yarn 1 run with `npx yarn@1` | No global install needed |
 | React Router DOM pinned to an early 6.x release | Latest 6.x | Same API line, with fixes |
 | Date library, `jwt-decode`, `js-cookie`, `axios`, `zustand` | `dayjs` and current releases of the rest | `jwt-decode` 4 uses `import { jwtDecode }` |
+
+## Lecture 12: Custom User and Profile Model
+
+No transcript appeared for this lecture, so the models were copied from video frames.
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Username copied from the part of the email before `@` | Same, with a number added if taken | Otherwise `jane@a.com` and `jane@b.com` crash on the second signup |
+| `Profile.user` is a `ForeignKey` | `OneToOneField` | A user has exactly one profile |
+| Short ID with a custom alphabet | Default `shortuuid` alphabet | The setting was only partly visible in the video |
+
+`default/default-user.jpg` still has to be added under `backend/media/`.
+**Existing local database:** delete `backend/db.sqlite3`, run `migrate`, then `createsuperuser` again.
