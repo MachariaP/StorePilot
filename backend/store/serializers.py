@@ -126,11 +126,16 @@ class CartOrderSerializer(ReadOnlySerializer):
     """Holds contact details: only serve an order to its buyer or its vendors."""
 
     items = CartOrderItemSerializer(many=True)
+    refund = serializers.SerializerMethodField()
 
     class Meta:
         model = CartOrder
         fields = ['id', 'oid', 'vendor', 'items', *AMOUNTS, 'initial_total', 'saved', 'payment_status',
-                  'order_status', 'full_name', 'email', 'mobile', 'address', 'city', 'state', 'country', 'date']
+                  'order_status', 'full_name', 'email', 'mobile', 'address', 'city', 'state', 'country', 'date', 'refund']
+
+    def get_refund(self, order):
+        latest = next(iter(order.refunds.all()), None)  # newest first
+        return latest and {'status': latest.status, 'response': latest.response}
 
 
 class ReviewerSerializer(ReadOnlySerializer):
@@ -241,3 +246,7 @@ class ProductFilterSerializer(serializers.Serializer):
     max_price = serializers.DecimalField(required=False, max_digits=12, decimal_places=2, min_value=0)
     in_stock = serializers.BooleanField(required=False)
     sort = serializers.ChoiceField(required=False, choices=['featured', 'newest', 'price', '-price', 'rating'])
+
+
+class RefundInput(serializers.Serializer):
+    reason = serializers.CharField(max_length=1000)

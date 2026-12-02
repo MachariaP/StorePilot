@@ -58,6 +58,7 @@ export const OrderView = ({ order, onChange }) => {
           </>
         )}
         {order.payment_status === 'paid' && <p className="alert alert-success mt-3">This order is paid.</p>}
+        {order.payment_status === 'refunded' && <p className="alert alert-secondary mt-3">This order was cancelled and refunded.</p>}
       </div>
     </div>
   )

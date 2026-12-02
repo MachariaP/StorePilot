@@ -107,3 +107,17 @@ class SummaryTests(CustomerTestCase):
         CartOrder.objects.create(buyer=self.other, payment_status='paid')
         Notification.objects.create(user=self.user)
         self.assertEqual(self.get('/api/v1/customer/summary/').json(), {'orders': 1, 'wishlist': 0, 'notifications': 1})
+
+
+class RefundRequestTests(CustomerTestCase):
+    def ask(self, order, user=None):
+        return self.client.post(f'/api/v1/customer/orders/{order.oid}/refund/', {'reason': 'Broken'}, **self.auth(user))
+
+    def test_only_my_paid_order_and_one_open_request(self):
+        order = CartOrder.objects.create(buyer=self.user, payment_status='paid')
+        self.assertEqual(self.ask(order, self.other).status_code, 404)
+        self.assertEqual(self.ask(order).status_code, 201)
+        self.assertEqual(self.ask(order).status_code, 400)
+        data = self.get(f'/api/v1/customer/orders/{order.oid}/').json()
+        self.assertEqual((data['refund']['status'], data['payment_status']), ('requested', 'paid'))
+        self.assertEqual(self.ask(CartOrder.objects.create(buyer=self.user)).status_code, 404)

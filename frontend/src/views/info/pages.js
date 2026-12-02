@@ -15,6 +15,7 @@ export const PAGES = {
       ['Do I need an account?', 'No. You can order as a guest. An account keeps your orders, invoices, wishlist and notifications together.'],
       ['Where is my order?', 'Each item shows whether it is pending, shipped or delivered, with a tracking number if the shop gave one. We email you when it is sent.'],
       ['I paid but the order says unpaid', 'Open the order’s checkout page and press the same pay button again; an earlier payment is confirmed without charging twice. If not, contact us.'],
+      ['How do I cancel or return an order?', 'Open the paid order under My account and choose “Cancel or return this order”. Guests can use the contact page.'],
       ['I forgot my password', 'Use “Forgot password” on the log in page.'],
     ],
   },

@@ -192,7 +192,7 @@ def visible_orders(user):
 def with_order_details(orders):
     """Everything the order serializer reads, fetched up front."""
     return orders.prefetch_related(
-        'vendor', 'items__product__category', 'items__product__vendor', 'items__product__gallery',
+        'refunds', 'vendor', 'items__product__category', 'items__product__vendor', 'items__product__gallery',
         'items__product__specifications', 'items__product__sizes', 'items__product__colors',
         'items__product__reviews')
 

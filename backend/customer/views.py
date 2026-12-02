@@ -1,11 +1,14 @@
 """The signed-in customer's own data. Who is asking always comes from the login token."""
+from django.conf import settings
+from django.core.mail import send_mail
+from django.db import transaction
 from rest_framework import generics, serializers, status
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework_simplejwt.authentication import JWTAuthentication
 
-from store.models import CartOrder, Notification, Product, Wishlist
-from store.serializers import CartOrderSerializer, NotificationSerializer, WishlistSerializer
+from store.models import CartOrder, Notification, Product, RefundRequest, Wishlist
+from store.serializers import CartOrderSerializer, RefundInput, NotificationSerializer, WishlistSerializer
 from store.views import with_order_details
 from userauths.models import User
 
@@ -26,7 +29,8 @@ class PaidOrders(Mine):
 
     def get_queryset(self):
         return with_order_details(CartOrder.objects.filter(
-            buyer=self.me, payment_status=CartOrder.PaymentStatus.PAID))
+            buyer=self.me,
+            payment_status__in=[CartOrder.PaymentStatus.PAID, CartOrder.PaymentStatus.REFUNDED]))
 
 
 class OrderListAPIView(PaidOrders, generics.ListAPIView):
@@ -35,6 +39,29 @@ class OrderListAPIView(PaidOrders, generics.ListAPIView):
 
 class OrderDetailAPIView(PaidOrders, generics.RetrieveAPIView):
     lookup_field = 'oid'
+
+
+class RefundRequestAPIView(Mine, generics.GenericAPIView):
+    """Ask to cancel or return one of my paid orders: POST reason."""
+
+    serializer_class = RefundInput
+    lookup_field = 'oid'
+
+    def get_queryset(self):
+        return CartOrder.objects.filter(buyer=self.me, payment_status=CartOrder.PaymentStatus.PAID)
+
+    def post(self, request, oid):
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        order = self.get_object()
+        if order.refunds.filter(status=RefundRequest.Status.REQUESTED).exists():
+            raise serializers.ValidationError({'reason': 'You already have a request waiting.'})
+        order.refunds.create(**serializer.validated_data)
+        if settings.CONTACT_EMAIL:
+            transaction.on_commit(lambda: send_mail(
+                f'Refund requested for order {order.oid}', 'Decide it in the admin under Refund requests.',
+                None, [settings.CONTACT_EMAIL]), robust=True)
+        return Response({'message': 'We have your request and will answer by email.'}, status=status.HTTP_201_CREATED)
 
 
 class WishlistInputSerializer(serializers.Serializer):
