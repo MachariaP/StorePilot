@@ -48,9 +48,9 @@ npx yarn@1 test                   # frontend tests
 
 Run the backend alongside it. To use other addresses, see the `.env.example` files in `backend/` and `frontend/`.
 
-## Before production
+## Before launch
 
-`DEBUG` is still on, the login endpoint has no rate limit, and there is no server-side logout, the API docs are public, and login tokens are kept in cookies that scripts can read.
+StorePilot is not ready for production. See the checklist in [docs/todo/before-launch.md](docs/todo/before-launch.md).
 
 ## Differences from the course
 
