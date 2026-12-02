@@ -3,7 +3,7 @@ import { useCountryStore } from '../../store/country'
 import { addToCart } from '../../utils/addToCart'
 import { notify } from '../../utils/toast'
 
-const AddToCart = ({ product, choice }) => {
+const AddToCart = ({ product, choice, small = false }) => {
   const country = useCountryStore((state) => state.country)
   const [error, setError] = useState(null)
   const [busy, setBusy] = useState(false)
@@ -29,7 +29,7 @@ const AddToCart = ({ product, choice }) => {
 
   return (
     <div className="mb-3">
-      <button type="button" className="btn btn-primary" disabled={busy || !product.in_stock} onClick={add}>
+      <button type="button" className={`btn btn-primary${small ? ' btn-sm' : ''}`} disabled={busy || !product.in_stock} onClick={add}>
         {busy ? (
           <><span className="spinner-border spinner-border-sm me-2" aria-hidden="true" />Adding…</>
         ) : added ? (

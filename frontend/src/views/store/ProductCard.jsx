@@ -1,12 +1,12 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useCurrencyStore } from '../../store/currency'
 import { discount } from '../../utils/discount'
 import { money } from '../../utils/money'
 import Stars from '../Stars'
 import AddToCart from './AddToCart'
-import ProductOptions from './ProductOptions'
 import WishlistButton from './WishlistButton'
+
+const NO_CHOICE = { size: '', color: '', qty: 1 }
 
 export const Price = ({ product }) => {
   const currency = useCurrencyStore((state) => state.currency)
@@ -22,33 +22,30 @@ export const Price = ({ product }) => {
 
 const ProductCard = ({ product, onWishlist }) => {
   const to = `/detail/${product.slug}`
-  const [choice, setChoice] = useState({ size: '', color: '', qty: 1 })
-  const size = product.size.find((item) => item.name === choice.size)
-  const shown = size && Number(size.price) > 0 ? { ...product, price: size.price } : product
-  const off = discount(shown)
+  const off = discount(product)
+  // A size or colour has to be chosen on the product page
+  const hasOptions = product.size.length > 0 || product.color.length > 0
   return (
-    <article className="card h-100 product-card text-center position-relative">
-      {off > 0 && <span className="badge text-bg-danger off-badge">{off}% off</span>}
+    <article className="card h-100 product-card position-relative">
+      {off > 0 && <span className="badge off-badge">-{off}%</span>}
       <Link to={to} tabIndex={-1} aria-hidden="true">
         <img src={product.image} alt="" loading="lazy" />
       </Link>
-      <div className="card-body d-flex flex-column">
-        {product.vendor && (
-          <p className="small text-secondary mb-1">By <Link to={`/shop/${product.vendor.slug}`}>{product.vendor.name}</Link></p>
-        )}
-        <h3 className="h6 mb-1"><Link to={to}>{product.title}</Link></h3>
+      <div className="card-body p-2 d-flex flex-column">
+        <h3 className="small mb-1"><Link to={to}>{product.title}</Link></h3>
+        <Price product={product} />
         {product.rating_count > 0 && (
-          <p className="small mb-1"><Stars rating={product.product_rating} /> <span className="text-secondary">({product.rating_count})</span></p>
+          <p className="small mb-0"><Stars rating={product.product_rating} /> <span className="text-secondary">({product.rating_count})</span></p>
         )}
-        <Price product={shown} />
-        <details className="text-start mt-2 small">
-          <summary>Choose options</summary>
-          <div className="pt-2">
-            <ProductOptions product={product} choice={choice} onChange={setChoice} />
+        {product.vendor && (
+          <p className="small text-secondary mb-2">By <Link to={`/shop/${product.vendor.slug}`}>{product.vendor.name}</Link></p>
+        )}
+        <div className="mt-auto d-flex gap-1 align-items-start">
+          <div className="flex-grow-1 d-grid">
+            {hasOptions && product.in_stock
+              ? <Link className="btn btn-primary btn-sm mb-3" to={to}>Choose options</Link>
+              : <AddToCart product={product} choice={NO_CHOICE} small />}
           </div>
-        </details>
-        <div className="mt-auto pt-3 d-flex gap-2 align-items-start justify-content-center">
-          <AddToCart product={product} choice={choice} />
           <WishlistButton product={product} onChange={onWishlist} />
         </div>
       </div>

@@ -6,7 +6,7 @@ import { ProductView } from './ProductDetail'
 import { ReviewList } from './ProductReviews'
 import SearchBox from '../base/SearchBox'
 import { browsePath, Filters } from './Browse'
-import { Categories } from './Products'
+import { Categories, Deals } from './Products'
 import Search from './Search'
 
 const product = {
@@ -18,7 +18,8 @@ const render = (element) => renderToStaticMarkup(<MemoryRouter>{element}</Memory
 test('product card links to the product and shows the saving', () => {
   const html = render(<ProductCard product={product} />)
   expect(html).toContain('href="/detail/red-mug"')
-  expect(html).toContain('Add to cart')
+  expect(html).toContain('Choose options') // this one comes in sizes
+  expect(render(<ProductCard product={{ ...product, size: [] }} />)).toContain('Add to cart')
   expect(html).toMatch(/Ksh\s20\.00/i)
   expect(html).toContain('<s ')
   expect(render(<ProductCard product={{ ...product, old_price: '0.00' }} />)).not.toContain('<s ')
@@ -66,4 +67,11 @@ test('categories lead to their own pages, which filter and page on the server', 
 test('the product page has tabs, a rating line and a discount', () => {
   const html = render(<ProductView product={{ ...product, product_rating: '4.00', rating_count: 2, gallery: [], specification: [], color: [], vendor: null }} />)
   for (const text of ['role="tablist"', '4 out of 5 stars', '2 reviews', '43% off']) expect(html).toContain(text)
+})
+
+test('deals show only discounted products, biggest saving first', () => {
+  const html = render(<Deals products={[{ ...product, id: 1, title: 'Small', price: '90', old_price: '100' },
+    { ...product, id: 2, title: 'Full price', old_price: '0' }, { ...product, id: 3, title: 'Big', price: '50', old_price: '100' }]} />)
+  expect(html.indexOf('Big')).toBeLessThan(html.indexOf('Small'))
+  expect(html).not.toContain('Full price')
 })
