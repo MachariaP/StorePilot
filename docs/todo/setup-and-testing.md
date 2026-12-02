@@ -1,0 +1,51 @@
+# Setup and testing still to do
+
+Features that are built but have only been tested with the outside service simulated.
+Tick each item when done. Wider launch work is in [before-launch.md](before-launch.md).
+
+Put settings in `backend/.env` (never commit it or paste keys into chats), then restart
+the Django server. The names are listed in `backend/.env.example`.
+
+## Shop data (the development database is empty)
+
+- [ ] In the admin, add a category, a vendor, a few published products with stock, a coupon and Kenya's tax rate.
+
+## M-Pesa (sandbox)
+
+Set `MPESA_CONSUMER_KEY`, `MPESA_CONSUMER_SECRET`, `MPESA_SHORTCODE` and `MPESA_PASSKEY`
+from a sandbox app at <https://developer.safaricom.co.ke>, and `MPESA_CALLBACK_URL` to a
+public `https` address on a domain you control. `MPESA_BASE_URL` already points to the sandbox.
+
+- [ ] Pay an order and enter the PIN: the order shows as paid.
+- [ ] Cancel the prompt: checkout says the payment did not go through, and a second try works.
+- [ ] Ignore the prompt until it expires.
+- [ ] While a prompt is waiting, try to apply a coupon: it is refused.
+- [ ] Close the page after entering the PIN, reopen checkout and press **Pay with M-Pesa**: the order is confirmed without a second charge.
+- [ ] Check that the result codes Safaricom returns match those in `backend/store/mpesa.py`.
+
+## Stripe (test mode)
+
+Set `STRIPE_SECRET_KEY` to a test key (`sk_test_...`).
+
+- [ ] Pay with card `4242 4242 4242 4242`, any future date and any CVC: you return to the success page and the order is paid.
+- [ ] Press back on Stripe's page: you return to checkout and the order is unpaid.
+- [ ] Try a declined card, `4000 0000 0000 0002`.
+- [ ] Apply a coupon after opening the payment page: the old page can no longer be paid.
+
+## Email
+
+Set `EMAIL_BACKEND=django.core.mail.backends.smtp.EmailBackend`, `EMAIL_HOST`, `EMAIL_PORT`,
+`EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, `DEFAULT_FROM_EMAIL` and `FRONTEND_URL`.
+Until then, emails are printed in the Django server terminal.
+
+- [ ] After a payment, the buyer and each vendor receive their email, and it looks right on a phone.
+- [ ] A password reset email arrives and its link works.
+
+## After payment
+
+- [ ] Notifications for the buyer and vendors appear under **Notifications** in the admin.
+
+## Full journey in the browser
+
+- [ ] As a guest: browse, add to cart, create an order, apply a coupon, pay.
+- [ ] The same while signed in; confirm another account cannot open the order.
