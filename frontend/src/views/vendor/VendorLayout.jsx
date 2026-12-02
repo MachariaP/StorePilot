@@ -4,6 +4,7 @@ export const LINKS = [
   ['dashboard', 'Dashboard', 'fa-gauge'],
   ['products', 'Products', 'fa-box'],
   ['orders', 'Orders', 'fa-bag-shopping'],
+  ['earnings', 'Earnings', 'fa-sack-dollar'],
   // vendor links
 ]
 

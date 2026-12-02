@@ -892,3 +892,9 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | Video | StorePilot | Why |
 |---|---|---|
 | Buyer's totals, tax and fee shown to the vendor | The shop's goods, shipping, discount and earnings | That is what concerns the shop |
+
+## Lecture 118: Earnings Page
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Chart.js line chart | The same plain bars and a table | |
