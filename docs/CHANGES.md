@@ -886,3 +886,9 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | Filter buttons changing the address | A status menu | |
 | Add, edit and delete buttons | Arrive with Section 33 | No buttons that do nothing |
 | A new field added to order items on camera | Not needed | |
+
+## Lecture 117: Vendor Orders
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Buyer's totals, tax and fee shown to the vendor | The shop's goods, shipping, discount and earnings | That is what concerns the shop |
