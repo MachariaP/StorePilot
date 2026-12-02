@@ -617,3 +617,11 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | Order ID read before the order had loaded (fixed on camera) | Taken from the address | |
 | A separate screen for each message | Paid shows the order; anything else shows the reason, "Check again" and a way back | The shopper is never stuck |
 | "Already paid" shown differently from success | Both show the paid order | A reload should not look like a problem |
+
+## Lecture 80: Notifications
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Notification function inside the views file | Its own module, called when an order is first marked paid | Reusable, and sent only once |
+| Database error on a missing vendor, fixed on camera with a migration | The model already allows an empty user or vendor | |
+| Notification model registered in the admin | Registered earlier | |
