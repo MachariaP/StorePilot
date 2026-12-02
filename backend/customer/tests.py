@@ -1,4 +1,10 @@
-from django.test import TestCase
+import tempfile
+from io import BytesIO
+
+from django.core.files.uploadedfile import SimpleUploadedFile
+from django.test import TestCase, override_settings
+from django.test.client import BOUNDARY, MULTIPART_CONTENT, encode_multipart
+from PIL import Image
 from rest_framework_simplejwt.tokens import RefreshToken
 
 from store.models import CartOrder, Notification, Product
@@ -71,3 +77,25 @@ class NotificationTests(CustomerTestCase):
         self.assertEqual(self.get(url).json(), [])
         theirs.refresh_from_db()
         self.assertFalse(theirs.seen)
+
+
+@override_settings(MEDIA_ROOT=tempfile.mkdtemp())
+class ProfileUpdateTests(CustomerTestCase):
+    def patch(self, **data):
+        return self.client.patch('/api/v1/user/profile/', encode_multipart(BOUNDARY, data),
+                                 content_type=MULTIPART_CONTENT, **self.auth())
+
+    def test_changes_my_details_and_picture_only(self):
+        picture = BytesIO()
+        Image.new('RGB', (4, 4)).save(picture, 'PNG')
+        pid = self.user.profile.pid
+        response = self.patch(full_name='Ann', city='Nairobi', pid='hijack', user=self.other.id,
+                              image=SimpleUploadedFile('me.png', picture.getvalue()))
+        self.assertEqual(response.status_code, 200)
+        profile = type(self.user.profile).objects.get(user=self.user)
+        self.assertEqual((profile.full_name, profile.city, profile.pid), ('Ann', 'Nairobi', pid))
+        self.assertIn('me', profile.image.name)
+
+    def test_refuses_what_is_not_a_small_picture(self):
+        for name, body in (('x.png', b'<script>'), ('x.svg', b'<svg/>'), ('big.png', b'0' * 3_000_000)):
+            self.assertEqual(self.patch(image=SimpleUploadedFile(name, body)).status_code, 400)

@@ -52,7 +52,8 @@ Work to finish before real customers or a buyer use StorePilot.
 - [ ] **Decide whether products of inactive vendors are shown.** New vendors start inactive, and their published products are currently public.
 - [ ] **Paginate the product list** before the catalogue grows large.
 - [ ] **Add default pictures** `vendor.jpg`, `category.jpg` and `product.jpg` under `backend/media/`.
-- [ ] **Restrict uploaded file types and sizes** before vendors can upload; the models accept any file.
+- [ ] **Restrict uploaded file types and sizes** before vendors can upload; the models accept any file. Profile pictures are already checked.
+- [ ] **Limit request size at the web server** and delete replaced profile pictures.
 - [ ] **Design the brand:** a logo, colours and real footer content. The current layout is plain Bootstrap.
 - [ ] **Connect a real email service** so reset links and order emails reach people: set the SMTP settings in `.env`, `DEFAULT_FROM_EMAIL` and `FRONTEND_URL`. Today they are only printed in the server terminal.
 - [ ] **Send email in the background and retry failures;** today a failed order email is only logged.
