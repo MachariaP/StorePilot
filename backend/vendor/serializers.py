@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from store.models import CartOrder, CartOrderItem
+from store.models import CartOrder, CartOrderItem, Review
 
 
 class VendorItemSerializer(serializers.ModelSerializer):
@@ -39,3 +39,17 @@ class VendorOrderSerializer(serializers.ModelSerializer):
 
     def get_earned(self, order):
         return f'{self._sum(order, "subtotal") + self._sum(order, "shipping_amount") - self._sum(order, "saved"):.2f}'
+
+
+class VendorReviewSerializer(serializers.ModelSerializer):
+    product = serializers.CharField(source='product.title', read_only=True)
+    writer = serializers.SerializerMethodField()
+    reply = serializers.CharField(max_length=2000, allow_blank=True)
+
+    class Meta:
+        model = Review
+        fields = ['id', 'product', 'writer', 'review', 'rating', 'reply', 'active', 'date']
+        read_only_fields = ['review', 'rating', 'active', 'date']  # a shop may only reply
+
+    def get_writer(self, review):
+        return review.profile.full_name if review.profile else 'A shopper'

@@ -1,7 +1,7 @@
 from django.test import TestCase
 from rest_framework_simplejwt.tokens import RefreshToken
 
-from store.models import CartOrder, CartOrderItem, Product
+from store.models import CartOrder, CartOrderItem, Product, Review
 from userauths.models import User
 
 from .models import Vendor
@@ -63,3 +63,20 @@ class ProductAndOrderTests(VendorTestCase):
         CartOrder.objects.update(payment_status='pending')
         self.assertEqual(self.get(f'vendor/orders/{self.order.oid}/').status_code, 404)
         self.assertEqual(self.get('vendor/orders/').json(), [])
+
+
+class EarningAndReviewTests(VendorTestCase):
+    def test_product_filter_and_earnings(self):
+        self.assertEqual(self.get('vendor/products/?status=draft').json(), [])
+        data = self.get('vendor/earnings/').json()
+        self.assertEqual((data['total'], data['last_30_days'], data['months'][0]['sales']), ('210.00', '210.00', 2))
+
+    def test_a_shop_can_only_reply_to_reviews_of_its_products(self):
+        review = Review.objects.create(user=self.shopper, product=self.mug, review='Ok', rating=2)
+        url = f'vendor/reviews/{review.id}/'
+        self.assertEqual(self.send('patch', url, {'reply': 'Sorry', 'rating': 5, 'active': True}).status_code, 200)
+        review.refresh_from_db()
+        self.assertEqual((review.reply, review.rating, review.active), ('Sorry', 2, False))
+        self.assertEqual(self.send('patch', url, {'reply': 'x'}, self.rival).status_code, 404)
+        self.assertEqual(self.send('delete', url).status_code, 405)
+        self.assertEqual(self.get('vendor/reviews/', self.rival).json(), [])
