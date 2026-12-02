@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /cart
+Disallow: /checkout/
+Disallow: /payment-success/
+Disallow: /customer/
+Disallow: /vendor/
+Disallow: /create-new-password

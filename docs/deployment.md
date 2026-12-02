@@ -78,3 +78,10 @@ The hosted database starts empty. Do not point your own computer at it for every
 - [ ] In Stripe, add a webhook for `checkout.session.completed` pointing to `https://YOUR-API/api/v1/stripe-webhook/`, and set `STRIPE_WEBHOOK_SECRET`.
 - [ ] Set `MPESA_CALLBACK_URL` to `https://YOUR-API/api/v1/payment-callback/`.
 - [ ] Schedule `python manage.py reconcile_payments` every 5 minutes (a Railway cron service), with the same settings as the API.
+
+## 8. Search engines
+
+- [ ] In `frontend/public/_redirects`, above the last line, add `/sitemap.xml  https://YOUR-API/api/v1/sitemap.xml  200`.
+- [ ] Add `Sitemap: https://YOUR-SITE/sitemap.xml` to `frontend/public/robots.txt`, then register the site with Google Search Console.
+
+Pages are built in the browser, so social networks show only the site-wide title and description.

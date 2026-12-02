@@ -10,6 +10,9 @@ from django.core import mail
 from django.core.cache import cache
 from django.test import SimpleTestCase, TestCase
 
+from store.models import Product
+from vendor.models import Vendor
+
 
 def load_settings(**env):
     """Read the settings afresh in a clean process with only these variables set."""
@@ -208,3 +211,16 @@ class ContactTests(TestCase):
             self.assertEqual(self.send(to='victim@a.com').status_code, 200)
             self.assertEqual(self.send(email='nonsense').status_code, 400)
         self.assertEqual([(m.to, m.reply_to) for m in mail.outbox], [(['owner@a.com'], ['ann@a.com'])])
+
+
+class SitemapTests(TestCase):
+    def test_lists_only_what_the_public_can_see(self):
+        owner = get_user_model().objects.create_user(username='s', email='s@a.com')
+        shop = Vendor.objects.create(user=owner, name='Shop', active=True)
+        Product.objects.create(title='Seen', vendor=shop, status='published')
+        Product.objects.create(title='Hidden', vendor=shop, status='draft')
+        with self.settings(FRONTEND_URL='https://shop.test'):
+            text = self.client.get('/api/v1/sitemap.xml').content.decode()
+        self.assertIn('<loc>https://shop.test/detail/seen</loc>', text)
+        self.assertIn('/shop/shop', text)
+        self.assertNotIn('hidden', text)

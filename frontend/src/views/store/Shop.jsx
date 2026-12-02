@@ -2,6 +2,7 @@ import { useParams } from 'react-router-dom'
 import useGet from '../../utils/useGet'
 import Loaded from '../Loaded'
 import ProductGrid from './ProductGrid'
+import usePageMeta from '../../utils/usePageMeta'
 
 export const ShopHeader = ({ shop }) => (
   <header className="text-center mb-4">
@@ -18,6 +19,7 @@ const Shop = () => {
   const { slug } = useParams()
   const shop = useGet(`shop/${encodeURIComponent(slug)}/`)
   const products = useGet(`shop/${encodeURIComponent(slug)}/products/`)
+  usePageMeta(shop.data?.name ?? 'Shop')
 
   return (
     <main className="container py-4 flex-grow-1">
