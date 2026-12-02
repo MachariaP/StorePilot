@@ -131,3 +131,15 @@ Before going live, add rate limiting to the login endpoint.
 | Video | StorePilot | Why |
 |---|---|---|
 | Backend address written in the file | `VITE_API_URL`, defaulting to the local server | Deploying needs no code change |
+
+## Lecture 24: Authentication Functions
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Each caller refreshes tokens itself | Simultaneous callers share one refresh | Refresh tokens work once; parallel requests would fail |
+| Restoring a session needs both cookies | A valid refresh cookie is enough | The access cookie expires sooner |
+| Cookies marked secure | Also `SameSite=Strict` | Limits cross-site use |
+| Refresh endpoint added here | Added in lecture 19 | |
+
+Tokens are in cookies readable by JavaScript, as in the course. HttpOnly cookies set by the server would be safer before launch.
+Success and error pop-ups come later in the course.
