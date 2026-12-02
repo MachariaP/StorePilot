@@ -380,3 +380,7 @@ Order data includes contact details: the views must only return it to the buyer 
 | Asks for location as soon as the page loads | Kenya by default, editable; location only on "Use my location" | No surprise permission prompts |
 | Exact coordinates sent to OpenStreetMap | Rounded to about 10 km | Only the country is needed |
 | Undefined country if refused | Message, and the shopper types it | |
+
+## Lecture 50: Current User
+
+No new code: the video decodes the refresh token to get the user ID. StorePilot already keeps the signed-in user in the auth store (`useAuthStore().user()`), and the cart API takes the account from the login token, so the browser never sends a user ID.
