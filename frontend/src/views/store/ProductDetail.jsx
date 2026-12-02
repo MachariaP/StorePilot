@@ -1,8 +1,16 @@
+import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import useGet from '../../utils/useGet'
 import { Price } from './ProductCard'
+import ProductOptions from './ProductOptions'
 
-export const ProductView = ({ product }) => (
+export const ProductView = ({ product }) => {
+  const [choice, setChoice] = useState({ size: '', color: '', qty: 1 })
+  // A size with its own price replaces the product price, as the cart does on the server
+  const size = product.size.find((item) => item.name === choice.size)
+  const shown = size && Number(size.price) > 0 ? { ...product, price: size.price } : product
+
+  return (
   <div className="row g-4">
     <div className="col-md-6">
       <img src={product.image} alt={product.title} className="img-fluid rounded mb-3" />
@@ -20,35 +28,12 @@ export const ProductView = ({ product }) => (
     <div className="col-md-6">
       <h1 className="h3">{product.title}</h1>
       {product.category && <p className="text-secondary">{product.category.title}</p>}
-      <Price product={product} />
+      <Price product={shown} />
       <p className={product.in_stock ? 'text-success' : 'text-danger'}>
         {product.in_stock ? 'In stock' : 'Out of stock'}
       </p>
       <p style={{ whiteSpace: 'pre-line' }}>{product.description}</p>
-      {product.size.length > 0 && (
-        <>
-          <h2 className="h6">Sizes</h2>
-          <ul className="list-inline">
-            {product.size.map((size) => (
-              <li key={size.id} className="list-inline-item badge text-bg-secondary p-2">{size.name}</li>
-            ))}
-          </ul>
-        </>
-      )}
-      {product.color.length > 0 && (
-        <>
-          <h2 className="h6">Colours</h2>
-          <ul className="list-inline">
-            {product.color.map((color) => (
-              <li key={color.id} className="list-inline-item">
-                <span className="d-inline-block rounded-circle border align-middle me-1" aria-hidden="true"
-                  style={{ width: 24, height: 24, backgroundColor: color.color_code }} />
-                {color.name}
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
+      <ProductOptions product={product} choice={choice} onChange={setChoice} />
     </div>
     {product.specification.length > 0 && (
       <div className="col-12">
@@ -63,7 +48,8 @@ export const ProductView = ({ product }) => (
       </div>
     )}
   </div>
-)
+  )
+}
 
 const ProductDetail = () => {
   const { slug } = useParams()
@@ -78,7 +64,7 @@ const ProductDetail = () => {
           {product.error.response?.status === 404 ? 'This product is not available.' : 'Could not load the product.'}
         </p>
       )}
-      {product.data && <ProductView product={product.data} />}
+      {product.data && <ProductView key={product.data.id} product={product.data} />}
     </main>
   )
 }

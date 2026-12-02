@@ -362,3 +362,13 @@ Order data includes contact details: the views must only return it to the buyer 
 | Service fee percentage written in the view | `SERVICE_FEE_PERCENT` setting, default 10 | A business decision, changeable without code |
 | Two copies of the code, for new and existing lines | One path, and a database rule of one line per product per cart | No duplicates |
 | Tax rate as any number | 0–100%, one per country | |
+
+## Lecture 48: Size, Colour and Quantity
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Hidden inputs read with DOM queries on click | Radio buttons held in React state | Simpler, and works with keyboard and screen readers |
+| "No size" / "no color" placeholders | Nothing selected until chosen | |
+| Quantity unlimited | Limited to the stock; disabled when out of stock | |
+| Price unchanged by size | Shows the size's own price | Matches what the cart charges |
+| Add to cart button that logs to the console | Added with the cart request in Section 18 | No button that does nothing |

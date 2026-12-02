@@ -32,4 +32,6 @@ test('product page shows pictures, specifications, sizes and colours', () => {
   )
   for (const text of ['/side.png', 'Made in', 'Kenya', 'XL', 'Green', 'Out of stock']) expect(html).toContain(text)
   expect(html).not.toContain('<script>')
+  expect(html).toContain('type="radio"')
+  expect(html).toContain('name="qty"')
 })
