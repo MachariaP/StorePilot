@@ -14,6 +14,7 @@ import { CouponTable } from './Coupons'
 
 import CouponForm from './CouponForm'
 
+import { SaleNotices } from './Notifications'
 // imports
 
 const render = (element) => renderToStaticMarkup(<MemoryRouter>{element}</MemoryRouter>)
@@ -80,4 +81,10 @@ test('the coupon form limits the discount', () => {
 test('a coupon links to its edit page and fills the form', () => {
   expect(render(<CouponTable coupons={[coupon]} />)).toContain('href="/vendor/coupons/1"')
   expect(render(<CouponForm coupon={coupon} />)).toContain('value="TEN"')
+})
+
+test('shows unread sale notices with counts', () => {
+  const data = { unread: 1, read: 2, total: 3, notifications: [{ id: 1, item: 'Mug', qty: 2, oid: 'abc123', date: '2026-12-02T10:00:00Z' }] }
+  const html = render(<SaleNotices data={data} />)
+  for (const text of ['New sale: Mug × 2', 'href="/vendor/orders/abc123"', 'Mark as read']) expect(html).toContain(text)
 })
