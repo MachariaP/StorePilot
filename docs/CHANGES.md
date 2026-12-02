@@ -856,3 +856,11 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | A separate product filter endpoint | `?status=` on the product list | |
 | "Monthly" revenue from one month ago | The last 30 days | Says what it counts |
 | A review can be updated in full | Only the reply can be written | A shop must not change its own ratings or approve reviews |
+
+## Lecture 113: Coupon APIs
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Vendor ID sent by the page | From the login; only your own coupons | Anyone could create or delete coupons for any shop |
+| No checks on a new coupon | 1 to 100 percent, and no repeated code in a shop | |
+| Separate statistics endpoint | The page counts the list it already has | Less code |

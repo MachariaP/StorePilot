@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from store.models import CartOrder, CartOrderItem, Review
+from store.models import CartOrder, CartOrderItem, Coupon, Review
 
 
 class VendorItemSerializer(serializers.ModelSerializer):
@@ -53,3 +53,15 @@ class VendorReviewSerializer(serializers.ModelSerializer):
 
     def get_writer(self, review):
         return review.profile.full_name if review.profile else 'A shopper'
+
+
+class VendorCouponSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Coupon
+        fields = ['id', 'code', 'discount', 'active', 'date']  # not who used it
+
+    def validate_code(self, code):
+        taken = Coupon.objects.filter(vendor=self.context['request'].user.vendor, code=code)
+        if taken.exclude(pk=getattr(self.instance, 'pk', None)).exists():
+            raise serializers.ValidationError('You already have a coupon with this code.')
+        return code
