@@ -16,6 +16,12 @@ class UserSerializer(serializers.ModelSerializer):
         fields = ['id', 'email', 'username', 'full_name', 'phone']
 
 
+def small_picture(image):
+    if image.size > 2 * 1024 * 1024:
+        raise serializers.ValidationError('Choose a picture under 2 MB.')
+    return image
+
+
 class ProfileSerializer(serializers.ModelSerializer):
     user = UserSerializer(read_only=True)
     image = serializers.ImageField(required=False)  # opens the file, so only real pictures get in
@@ -26,9 +32,7 @@ class ProfileSerializer(serializers.ModelSerializer):
         read_only_fields = ['pid', 'date']
 
     def validate_image(self, image):
-        if image.size > 2 * 1024 * 1024:
-            raise serializers.ValidationError('Choose a picture under 2 MB.')
-        return image
+        return small_picture(image)
 
 
 class MyTokenObtainPairSerializer(TokenObtainPairSerializer):

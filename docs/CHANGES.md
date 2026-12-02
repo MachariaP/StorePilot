@@ -871,3 +871,10 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 |---|---|---|
 | Separate unread, read and summary endpoints | One answer with the counts and the unread list | Less code |
 | Marked as read with a GET request, any shop's | A POST, only your own | |
+
+## Lecture 115: Shop APIs
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Any profile or shop updated by its database number | Only your own shop; the profile uses the account endpoint | Anyone could edit any shop |
+| Every field writable | Approval status and address name are read-only; pictures are checked | A shop must not approve itself |

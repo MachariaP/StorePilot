@@ -3,16 +3,20 @@ from datetime import timedelta
 
 from django.db.models import Count, F, Prefetch, Sum
 from django.db.models.functions import TruncMonth
+from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from rest_framework import generics, serializers
-from rest_framework.permissions import IsAuthenticated
+from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework_simplejwt.authentication import JWTAuthentication
 
 from store.models import CartOrder, CartOrderItem, Coupon, Notification, Product, Review
-from store.serializers import ProductSerializer
+from store.serializers import ProductSerializer, VendorSerializer
+from store.views import public_products
 
+from .models import Vendor
 from .serializers import (
+    ShopSerializer,
     VendorCouponSerializer,
     VendorNotificationSerializer,
     VendorOrderSerializer,
@@ -171,3 +175,30 @@ class NotificationSeenAPIView(MyShop, generics.GenericAPIView):
         notification.seen = True
         notification.save(update_fields=['seen'])
         return Response({'message': 'Marked as read.'})
+
+
+class ShopSettingsAPIView(MyShop, generics.RetrieveUpdateAPIView):
+    """Read or PATCH my shop."""
+
+    serializer_class = ShopSerializer
+    http_method_names = ['get', 'patch', 'head', 'options']
+
+    def get_object(self):
+        return self.shop
+
+
+class ShopAPIView(generics.RetrieveAPIView):
+    """A shop as the public sees it."""
+
+    queryset = Vendor.objects.all()
+    serializer_class = VendorSerializer
+    permission_classes = [AllowAny]
+    lookup_field = 'slug'
+
+
+class ShopProductsAPIView(generics.ListAPIView):
+    serializer_class = ProductSerializer
+    permission_classes = [AllowAny]
+
+    def get_queryset(self):
+        return public_products().filter(vendor=get_object_or_404(Vendor, slug=self.kwargs['slug']))
