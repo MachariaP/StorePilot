@@ -530,3 +530,11 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 |---|---|---|
 | Instructor's checkout template, with coupon and payment buttons | Own page; coupon and payment arrive with their sections | No buttons that do nothing |
 | Navigates to the checkout after ordering | Same | |
+
+## Lecture 71: Order Details at Checkout
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Read-only input boxes | Plain text | Clearly not editable |
+| Order lines added with a model method | Already in the order serializer | |
+| Coupon box moved here | Added in the coupon section | |

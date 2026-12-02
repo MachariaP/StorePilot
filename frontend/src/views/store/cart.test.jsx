@@ -2,6 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { MemoryRouter } from 'react-router-dom'
 import { expect, test } from 'vitest'
 import { CartView } from './Cart'
+import { OrderView } from './Checkout'
 
 const line = {
   id: 1, qty: 2, price: '45.00', subtotal: '90.00', size: 'XL', color: null,
@@ -26,4 +27,15 @@ test('lists what is in the cart', () => {
 
 test('says when the cart is empty', () => {
   expect(render(<CartView lines={[]} />)).toContain('Your cart is empty')
+})
+
+test('checkout shows the items, delivery details and totals', () => {
+  const order = {
+    ...totals, payment_status: 'pending', full_name: 'Ann', city: 'Nairobi',
+    items: [{ id: 1, qty: 2, size: 'XL', color: null, subtotal: '90.00', product: { title: 'Red Mug' } }],
+  }
+  const html = render(<OrderView order={order} />)
+  for (const text of ['Red Mug', 'Ann', 'Nairobi', 'Order summary', '118.40', 'Payment is not available yet']) {
+    expect(html).toContain(text)
+  }
 })
