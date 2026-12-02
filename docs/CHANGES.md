@@ -210,11 +210,12 @@ The wrapper and private route are connected to pages in Section 9.
 
 ## Lecture 32: Forgot Password Page
 
-The video would not load, so this page was built from what lectures 31 and 34 say about it. Compare it with the video when it plays.
+The page was first built while the video would not load, then checked against it: no changes needed.
 
-| Video (as described later) | StorePilot | Why |
+| Video | StorePilot | Why |
 |---|---|---|
-| Alerts, including "email does not exist" | One on-page message for every email | Matches the safer API |
+| Logs the response or error in the browser console (alerts added in lecture 34) | One on-page message for every email | Visible to users and reveals no accounts |
+| Button with a click handler, email in a `GET` address | Form submission with `POST` | Works with the Enter key and matches the safer API |
 
 ## Lecture 33: Password Change API
 

@@ -29,7 +29,8 @@ Work to finish before real customers or a buyer use StorePilot.
 ## Product
 
 - [ ] **Connect a real email service** so reset links reach users, and set `FRONTEND_URL`. Today they are only printed in the server terminal.
-- [ ] **Check the forgot password page against lecture 32,** whose video would not load.
+- [x] **Check the forgot password page against lecture 32,** whose video would not load at first.
+  Implemented: 2026-12-02, `docs/lecture-32-checked`
 - [ ] **Add the default profile picture** at `backend/media/default/default-user.jpg`, and make sure deployment includes it.
 - [ ] **Confirm resale rights** with the course instructor in writing, and check the licenses of any templates and libraries.
 - [ ] **Write your own terms of service and privacy policy.**
