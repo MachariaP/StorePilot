@@ -10,6 +10,7 @@ import { SaleView } from './OrderDetail'
 import { SalesTable } from './Orders'
 import { EarningsView } from './Earnings'
 import { ReviewReply } from './Reviews'
+import { CouponTable } from './Coupons'
 // imports
 
 const render = (element) => renderToStaticMarkup(<MemoryRouter>{element}</MemoryRouter>)
@@ -54,4 +55,12 @@ test('shows earnings by month', () => {
 test('a review can be answered and says when it is not public', () => {
   const html = render(<ReviewReply review={{ id: 1, product: 'Mug', rating: 2, writer: 'Ann', review: 'Ok', reply: 'Sorry', active: false }} />)
   for (const text of ['Awaiting approval', 'value="Sorry"', 'Reply to Ann']) expect(html).toContain(text)
+})
+
+const coupon = { id: 1, code: 'TEN', discount: 10, active: true }
+
+test('lists and counts coupons', () => {
+  const html = render(<CouponTable coupons={[coupon, { ...coupon, id: 2, code: 'OFF', active: false }]} />)
+  expect(html).toMatch(/Active<\/dt><dd[^>]*>1/)
+  for (const text of ['TEN', 'OFF', '10%']) expect(html).toContain(text)
 })
