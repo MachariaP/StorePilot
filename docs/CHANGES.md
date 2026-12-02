@@ -941,3 +941,9 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | Video | StorePilot | Why |
 |---|---|---|
 | A second profile form with its own functions | The customer settings form | One form to maintain |
+
+## Lecture 126: Shop Settings
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Second copy of the upload logic | A shared form-data helper | |

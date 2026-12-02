@@ -1,10 +1,9 @@
 import { errorText } from './errorText'
+import { toForm } from './toForm'
 import createClient from './useAxios'
 
 export const updateProfile = async (values, image) => {
-  const form = new FormData()
-  for (const [name, value] of Object.entries(values)) form.append(name, value)
-  if (image) form.append('image', image) // only a newly chosen picture is sent
+  const form = toForm(values, image)
   try {
     await createClient().patch('user/profile/', form, { timeout: 30000 })
     return { error: null }
