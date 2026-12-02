@@ -457,3 +457,9 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 |---|---|---|
 | Loop with floating-point addition | The database sums exact decimals | No rounding errors with money |
 | User ID in the address | From the login token | Carts stay private |
+
+## Lecture 61: Cart Summary
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Totals fetched in a second state | Lines and totals fetched together | They cannot disagree on screen |

@@ -7,12 +7,14 @@ const line = {
   id: 1, qty: 2, price: '45.00', subtotal: '90.00', size: 'XL', color: null,
   product: { title: 'Red Mug', slug: 'red-mug', image: '/mug.png' },
 }
+const totals = { subtotal: '90.00', shipping_amount: '5.00', tax_fee: '14.40', service_fee: '9.00', total: '118.40' }
 const render = (element) => renderToStaticMarkup(<MemoryRouter>{element}</MemoryRouter>)
 
 test('lists what is in the cart', () => {
-  const html = render(<CartView lines={[line]} />)
+  const html = render(<CartView lines={[line]} totals={totals} />)
   for (const text of ['Red Mug', 'Size: XL', '× 2', '90.00']) expect(html).toContain(text)
   expect(html).not.toContain('Colour:')
+  for (const text of ['Cart summary', '14.40', '118.40']) expect(html).toContain(text)
 })
 
 test('says when the cart is empty', () => {
