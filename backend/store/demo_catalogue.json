@@ -1,5 +1,5 @@
 {
- "note": "Development test data only. Pictures are CC0 photos linked from StockSnap, found through Openverse; they do not show real goods for sale.",
+ "note": "Development test data only. Photos are CC0, linked from StockSnap, found through Openverse. Safes use pictures drawn by the command. Neither shows real goods for sale.",
  "categories": {
   "Phones": [
    {
@@ -619,6 +619,196 @@
     "price": 900,
     "image": "https://cdn.stocksnap.io/img-thumbs/280h/2H0QPGDVGZ.jpg",
     "source": "https://stocksnap.io/photo/notebook-pen-2H0QPGDVGZ"
+   }
+  ],
+  "Furniture": [
+   {
+    "noun": "Safe",
+    "title": "Diplomat Home Safe",
+    "price": 18500,
+    "drawn": "medium",
+    "description": "Test listing with a drawn picture and a made-up price. Confirm the model, specifications and price with a supplier before selling."
+   },
+   {
+    "noun": "Safe",
+    "title": "Diplomat Office Safe",
+    "price": 32000,
+    "drawn": "large",
+    "description": "Test listing with a drawn picture and a made-up price. Confirm the model, specifications and price with a supplier before selling."
+   },
+   {
+    "noun": "Safe",
+    "title": "Diplomat Compact Safe",
+    "price": 11500,
+    "drawn": "small",
+    "description": "Test listing with a drawn picture and a made-up price. Confirm the model, specifications and price with a supplier before selling."
+   },
+   {
+    "noun": "Safe",
+    "title": "Diplomat Cabinet Safe",
+    "price": 54000,
+    "drawn": "tall",
+    "description": "Test listing with a drawn picture and a made-up price. Confirm the model, specifications and price with a supplier before selling."
+   },
+   {
+    "noun": "Armchair",
+    "price": 14500,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/SHE40GOPPL.jpg",
+    "source": "https://stocksnap.io/photo/vintage-chair-SHE40GOPPL"
+   },
+   {
+    "noun": "Sofa",
+    "price": 38000,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/1955WV3GCP.jpg",
+    "source": "https://stocksnap.io/photo/art-sofa-1955WV3GCP"
+   },
+   {
+    "noun": "Study Desk",
+    "price": 12000,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/N7FUTW0RY5.jpg",
+    "source": "https://stocksnap.io/photo/office-desk-N7FUTW0RY5"
+   },
+   {
+    "noun": "Dining Table",
+    "price": 22000,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/LTCQNB2L7A.jpg",
+    "source": "https://stocksnap.io/photo/dining-table-LTCQNB2L7A"
+   },
+   {
+    "noun": "Bookshelf",
+    "price": 9500,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/14B430281B.jpg",
+    "source": "https://stocksnap.io/photo/bookshelf-shelves-14B430281B"
+   },
+   {
+    "noun": "Bed",
+    "price": 27000,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/NNZ04PGNFD.jpg",
+    "source": "https://stocksnap.io/photo/bed-bedroom-NNZ04PGNFD"
+   }
+  ],
+  "Office Equipment": [
+   {
+    "noun": "Desktop Monitor",
+    "price": 21000,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/959IURDRGJ.jpg",
+    "source": "https://stocksnap.io/photo/seo-computer-959IURDRGJ"
+   },
+   {
+    "noun": "Desktop Monitor",
+    "price": 21000,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/QUU0AQABSN.jpg",
+    "source": "https://stocksnap.io/photo/home-office-QUU0AQABSN"
+   },
+   {
+    "noun": "Keyboard",
+    "price": 4500,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/XACD6BTT0S.jpg",
+    "source": "https://stocksnap.io/photo/keyboard-desk-XACD6BTT0S"
+   },
+   {
+    "noun": "Calculator",
+    "price": 1400,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/VVXW9WBTB8.jpg",
+    "source": "https://stocksnap.io/photo/calculator-numbers-VVXW9WBTB8"
+   },
+   {
+    "noun": "Calculator",
+    "price": 1400,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/JY874BSKKC.jpg",
+    "source": "https://stocksnap.io/photo/calculator-numbers-JY874BSKKC"
+   },
+   {
+    "noun": "Stationery Set",
+    "price": 750,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/RJBLEMYRRM.jpg",
+    "source": "https://stocksnap.io/photo/office-supplies-RJBLEMYRRM"
+   },
+   {
+    "noun": "Notepad",
+    "price": 350,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/971CF5BA76.jpg",
+    "source": "https://stocksnap.io/photo/office-supplies-971CF5BA76"
+   },
+   {
+    "noun": "Whiteboard Markers",
+    "price": 600,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/16VYGB9PG5.jpg",
+    "source": "https://stocksnap.io/photo/whiteboard-markers-16VYGB9PG5"
+   },
+   {
+    "noun": "Telephone Handset",
+    "price": 1900,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/3FVC73VWBH.jpg",
+    "source": "https://stocksnap.io/photo/red-telephone-3FVC73VWBH"
+   },
+   {
+    "noun": "Slide Projector",
+    "price": 16500,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/WME0F6N0MU.jpg",
+    "source": "https://stocksnap.io/photo/retro-film-WME0F6N0MU"
+   }
+  ],
+  "Home Equipment": [
+   {
+    "noun": "Desk Lamp",
+    "price": 2600,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/G8H5ZG3PAN.jpg",
+    "source": "https://stocksnap.io/photo/black-lamp-G8H5ZG3PAN"
+   },
+   {
+    "noun": "Floor Lamp",
+    "price": 5200,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/6QHJ61570D.jpg",
+    "source": "https://stocksnap.io/photo/lamp-light-6QHJ61570D"
+   },
+   {
+    "noun": "Wall Clock",
+    "price": 1600,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/SKT4GSYZMJ.jpg",
+    "source": "https://stocksnap.io/photo/clock-time-SKT4GSYZMJ"
+   },
+   {
+    "noun": "Wall Clock",
+    "price": 1600,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/PFD4T6FBTZ.jpg",
+    "source": "https://stocksnap.io/photo/wall-clock-PFD4T6FBTZ"
+   },
+   {
+    "noun": "Toaster",
+    "price": 3400,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/0UTZ00FWC6.jpg",
+    "source": "https://stocksnap.io/photo/toaster-toast-0UTZ00FWC6"
+   },
+   {
+    "noun": "Pouring Kettle",
+    "price": 3900,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/MD4L58LL1E.jpg",
+    "source": "https://stocksnap.io/photo/barista-pouring-MD4L58LL1E"
+   },
+   {
+    "noun": "Coffee Dripper",
+    "price": 2800,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/FOF15IYE9Q.jpg",
+    "source": "https://stocksnap.io/photo/mug-cup-FOF15IYE9Q"
+   },
+   {
+    "noun": "Sewing Machine",
+    "price": 15500,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/7ULBJPUFYB.jpg",
+    "source": "https://stocksnap.io/photo/sewing-machine-7ULBJPUFYB"
+   },
+   {
+    "noun": "Power Drill",
+    "price": 6800,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/L8IBQZYEAL.jpg",
+    "source": "https://stocksnap.io/photo/craftsman-drill-L8IBQZYEAL"
+   },
+   {
+    "noun": "Clothes Pegs",
+    "price": 250,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/OT1TVJWGWB.jpg",
+    "source": "https://stocksnap.io/photo/clothespins-clothesline-OT1TVJWGWB"
    }
   ]
  },

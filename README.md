@@ -34,7 +34,7 @@ cp .env.example .env              # then set DJANGO_SECRET_KEY (and STRIPE_SECRE
 venv/bin/python manage.py migrate
 venv/bin/python manage.py createsuperuser
 venv/bin/python manage.py seed_demo   # optional: demo shops, products and sales around that superuser
-venv/bin/python manage.py seed_catalogue   # optional: 100 more test products (--remove deletes them)
+venv/bin/python manage.py seed_catalogue   # optional: 130 more test products (--remove deletes them)
 venv/bin/python manage.py runserver
 ```
 

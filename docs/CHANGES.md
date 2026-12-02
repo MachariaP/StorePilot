@@ -1094,3 +1094,11 @@ StorePilot's own design with the same layout as the course demo, on Bootstrap, w
 | `seed_catalogue`: 100 test products with small pictures linked from StockSnap (CC0), removable in one command | Asked for, to try the shop with a full catalogue |
 | Flash sales set in the admin: prices drop while the sale runs, are what the cart charges, and return when it ends | A countdown must describe a real offer |
 | Animated offers banner (sale, best discounts, the shop), a flash sale strip with a live countdown, "Hot" and "Only N left" labels from real figures, and entrance animations that stop for reduced-motion settings | A livelier shop front, without invented urgency |
+
+## Furniture, office and home equipment categories
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Not in the course: Furniture (with four Diplomat safes), Office Equipment and Home Equipment test categories, 10 products each | Asked for |
+| Safe pictures are drawn by `seed_catalogue`; the other new pictures are CC0 StockSnap photos and some are only loose stand-ins | No usable free photo of a safe was found |
+| `seed_catalogue` adds only the categories not yet loaded | New categories reach an existing catalogue without reloading it |
