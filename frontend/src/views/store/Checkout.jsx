@@ -6,6 +6,7 @@ import CartSummary from './CartSummary'
 import CouponForm from './CouponForm'
 import MpesaForm from './MpesaForm'
 import PayButton from './PayButton'
+import usePageMeta from '../../utils/usePageMeta'
 
 const DETAILS = [
   ['full_name', 'Full name'], ['email', 'Email'], ['mobile', 'Mobile number'],
@@ -64,6 +65,7 @@ export const OrderView = ({ order, onChange }) => {
 
 const Checkout = () => {
   const { orderId } = useParams()
+  usePageMeta('Checkout')
   const order = useGet(`checkout/${encodeURIComponent(orderId)}/`, { auth: true })
 
   return (

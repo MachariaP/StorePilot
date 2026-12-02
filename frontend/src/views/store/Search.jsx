@@ -1,6 +1,7 @@
 import { useSearchParams } from 'react-router-dom'
 import useGet from '../../utils/useGet'
 import ProductGrid from './ProductGrid'
+import usePageMeta from '../../utils/usePageMeta'
 
 const Results = ({ query }) => {
   const products = useGet(`search/?query=${encodeURIComponent(query)}`)
@@ -18,6 +19,7 @@ const Results = ({ query }) => {
 const Search = () => {
   const [params] = useSearchParams()
   const query = (params.get('query') ?? '').trim()
+  usePageMeta('Search')
 
   return (
     <main className="container py-4 flex-grow-1">

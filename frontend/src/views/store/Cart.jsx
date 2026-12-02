@@ -4,6 +4,7 @@ import { fetchCart } from '../../utils/cartApi'
 import CartLine from './CartLine'
 import CartSummary from './CartSummary'
 import ShippingForm from './ShippingForm'
+import usePageMeta from '../../utils/usePageMeta'
 
 export const CartView = ({ lines, totals, onChange }) => {
   if (lines.length === 0) {
@@ -24,6 +25,7 @@ export const CartView = ({ lines, totals, onChange }) => {
 
 const Cart = () => {
   const [cart, setCart] = useState({ loading: true })
+  usePageMeta('Your cart')
 
   const load = useCallback(
     () =>

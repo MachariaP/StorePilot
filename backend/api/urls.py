@@ -56,6 +56,7 @@ urlpatterns = [
     path('customer/summary/', customer_views.SummaryAPIView.as_view()),
     path('vendor/register/', vendor_views.ShopRegisterAPIView.as_view()),
     path('contact/', api_views.ContactAPIView.as_view()),
+    path('sitemap.xml', api_views.sitemap),
     path('orders/', store_views.CreateOrderAPIView.as_view()),
     path('category/', store_views.CategoryListAPIView.as_view()),
     path('products/', store_views.ProductListAPIView.as_view()),

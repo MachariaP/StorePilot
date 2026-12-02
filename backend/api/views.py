@@ -1,9 +1,14 @@
 from django.conf import settings
 from django.core.mail import EmailMessage
+from django.http import HttpResponse
+from django.utils.html import escape
 from rest_framework import generics, serializers
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.throttling import ScopedRateThrottle
+
+from store.models import Category, Product
+from vendor.models import Vendor
 
 
 class ContactSerializer(serializers.Serializer):
@@ -30,3 +35,15 @@ class ContactAPIView(generics.GenericAPIView):
         EmailMessage('StorePilot contact form', f"From: {data['name']} <{data['email']}>\n\n{data['message']}",
                      to=[settings.CONTACT_EMAIL], reply_to=[data['email']]).send()
         return Response({'message': 'Thank you. We have your message.'})
+
+
+def sitemap(request):
+    """The website's public addresses, for search engines."""
+    paths = ['/', '/products', '/sell', '/help', '/about', '/contact']
+    paths += [f'/detail/{slug}' for slug in Product.on_sale().values_list('slug', flat=True)]
+    paths += [f'/category/{slug}' for slug in Category.objects.filter(active=True).values_list('slug', flat=True)]
+    paths += [f'/shop/{slug}' for slug in Vendor.objects.filter(active=True).values_list('slug', flat=True)]
+    urls = ''.join(f'<url><loc>{escape(settings.FRONTEND_URL + path)}</loc></url>' for path in paths)
+    return HttpResponse('<?xml version="1.0" encoding="UTF-8"?>'
+                        f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>',
+                        content_type='application/xml')

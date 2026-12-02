@@ -71,3 +71,9 @@ Until then, emails are printed in the Django server terminal.
 
 - [ ] As a guest: browse, add to cart, create an order, apply a coupon, pay.
 - [ ] The same while signed in; confirm another account cannot open the order.
+
+## Shop essentials
+
+- [ ] Ask to open a shop from **Sell on StorePilot**, approve it in the admin, and see its products appear.
+- [ ] Set `CONTACT_EMAIL`, send a message from the contact page and reply to it.
+- [ ] Change your password in settings and confirm another device is signed out.

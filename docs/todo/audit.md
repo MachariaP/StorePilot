@@ -101,6 +101,10 @@ Two ways to close the gap:
 
 ## 6. Expected of a commercial shop, missing in both or only here
 
+> **Phase 3 done on 2026-12-02:** category pages, filters, sorting and paging; vendor sign-up with approval;
+> password change; help, contact and draft policy pages; "page not found"; titles, descriptions, `robots.txt`
+> and sitemap. Still open: the rest of this table.
+
 | Area | Missing |
 |---|---|
 | Finding products | Category pages, filters, sorting, pagination; search matches titles only |

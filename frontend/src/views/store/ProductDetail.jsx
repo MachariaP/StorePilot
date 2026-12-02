@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { discount } from '../../utils/discount'
 import useGet from '../../utils/useGet'
+import usePageMeta from '../../utils/usePageMeta'
 import Stars from '../Stars'
 import AddToCart from './AddToCart'
 import DeliveryCountry from './DeliveryCountry'
@@ -94,6 +95,7 @@ export const ProductView = ({ product }) => {
 const ProductDetail = () => {
   const { slug } = useParams()
   const product = useGet(`products/${encodeURIComponent(slug)}/`)
+  usePageMeta(product.data?.title ?? 'Product', product.data?.description || undefined)
 
   return (
     <main className="container py-4 flex-grow-1">
