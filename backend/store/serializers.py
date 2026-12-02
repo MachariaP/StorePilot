@@ -199,3 +199,14 @@ class CartInputSerializer(serializers.Serializer):
         if attrs.get('color') and not product.colors.filter(name=attrs['color']).exists():
             raise serializers.ValidationError({'color': 'This product does not come in that colour.'})
         return attrs
+
+
+class OrderInputSerializer(serializers.Serializer):
+    cart_id = serializers.CharField(min_length=20, max_length=100)
+    full_name = serializers.CharField(max_length=100)
+    email = serializers.EmailField()
+    mobile = serializers.CharField(max_length=100)
+    address = serializers.CharField(max_length=100)
+    city = serializers.CharField(max_length=100)
+    state = serializers.CharField(max_length=100)
+    country = serializers.CharField(max_length=100)

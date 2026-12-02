@@ -498,3 +498,14 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | Seven separate states and a `switch` | One object updated by field name | Much less code |
 | "Proceed to checkout" logs to the console | Button disabled and labelled "coming soon" | Orders are built in the next section |
 | Coupon box on the page | Added with the coupon section | |
+
+## Lecture 67: Create Order API
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Totals copied from the cart | Every line priced again, with tax for the delivery country | Prices and stock may have changed |
+| User ID in the request (`0` for guests) | From the login token | Nobody can order as someone else |
+| A new order on every submit | The cart's unpaid order is updated | No pile of duplicates |
+| Short order ID | 22 random characters | It will let a guest open their order |
+| No checks | Empty cart, stock, availability and options checked | |
+| Buyer missing at first (fixed on camera) | Set | |

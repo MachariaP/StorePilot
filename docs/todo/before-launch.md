@@ -28,11 +28,14 @@ Work to finish before real customers or a buyer use StorePilot.
 
 ## Product
 
+- [ ] **Reduce stock when an order is paid;** nothing does yet, so the last item can be sold twice.
+- [ ] **Delete abandoned unpaid orders** after a while; they hold names, phone numbers and addresses.
 - [ ] **Finish checkout.** The cart collects delivery details but cannot place an order yet.
 - [ ] **Choose a location service for production,** or drop the button: the free OpenStreetMap lookup has strict usage limits. Mention it in the privacy policy.
 - [ ] **Decide the service fee** (default 10% of the subtotal, `SERVICE_FEE_PERCENT`) and tell buyers about it.
 - [ ] **Enter correct tax rates** (for example Kenyan VAT; confirm the rate with an accountant). Countries without a rate pay no tax.
-- [ ] **Recalculate tax from the delivery address at checkout;** the cart trusts the country the browser sends.
+- [x] **Recalculate tax from the delivery address at checkout.**
+  Implemented: 2026-12-02, `feat/create-order-api`
 - [ ] **Limit how fast carts can be created,** and clear out abandoned ones.
 - [x] **Choose the shop's currency:** Kenyan shillings, with a US dollar option.
   Implemented: 2026-12-02, `feat/currency-choice`
