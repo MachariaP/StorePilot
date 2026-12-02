@@ -3,6 +3,7 @@ import { MemoryRouter } from 'react-router-dom'
 import { expect, test } from 'vitest'
 import { errorText } from '../../utils/errorText'
 import Login from './Login'
+import Register from './Register'
 
 const render = (page) => renderToStaticMarkup(<MemoryRouter>{page}</MemoryRouter>)
 
@@ -15,4 +16,11 @@ test('login page has labelled fields', () => {
 test('turns API errors into readable text', () => {
   expect(errorText('No account')).toBe('No account')
   expect(errorText({ email: ['Taken.'], password: ['Too short.'] })).toBe('Taken. Too short.')
+})
+
+test('register page asks for every field the API needs', () => {
+  const html = render(<Register />)
+  for (const name of ['fullName', 'email', 'phone', 'password', 'password2']) {
+    expect(html).toContain(`name="${name}"`)
+  }
 })
