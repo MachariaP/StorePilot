@@ -3,6 +3,8 @@ import { discount } from '../../utils/discount'
 import useGet from '../../utils/useGet'
 import usePageMeta from '../../utils/usePageMeta'
 import Loaded from '../Loaded'
+import Countdown from './Countdown'
+import HeroBanner from './HeroBanner'
 import ProductCard from './ProductCard'
 import ProductGrid from './ProductGrid'
 
@@ -19,8 +21,25 @@ export const Categories = ({ categories }) => (
   </ul>
 )
 
+const bestDeals = (products) => products.filter((product) => discount(product) > 0).toSorted((a, b) => discount(b) - discount(a))
+
+export const FlashSale = ({ sale, onEnd }) => {
+  if (!sale?.products?.length) return null
+  return (
+    <section className="mb-3" aria-labelledby="flash">
+      <div className="panel-head flash-head d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <h2 id="flash"><i className="fa-solid fa-fire flame me-2" aria-hidden="true" />{sale.title}</h2>
+        <div className="d-flex align-items-center gap-2"><span className="small">Ends in</span><Countdown seconds={sale.seconds_left} onEnd={onEnd} /></div>
+      </div>
+      <div className="panel rounded-top-0">
+        <div className="deal-row">{sale.products.map((product) => <ProductCard key={product.id} product={product} />)}</div>
+      </div>
+    </section>
+  )
+}
+
 export const Deals = ({ products }) => {
-  const deals = products.filter((product) => discount(product) > 0).toSorted((a, b) => discount(b) - discount(a))
+  const deals = bestDeals(products)
   if (deals.length === 0) return null
   return (
     <section className="mb-3" aria-labelledby="deals">
@@ -38,6 +57,11 @@ export const Deals = ({ products }) => {
 const Products = () => {
   const products = useGet('products/?page=1&sort=featured')
   const categories = useGet('category/')
+  const sale = useGet('flash-sale/')
+  const ended = () => {
+    sale.reload() // normal prices are back
+    products.reload()
+  }
   usePageMeta('')
 
   return (
@@ -57,12 +81,7 @@ const Products = () => {
           </nav>
         )}
         <div className="col">
-          <section className="banner h-100 d-flex flex-column justify-content-center p-4 p-lg-5">
-            <p className="text-uppercase fw-semibold mb-2">Independent shops, one cart</p>
-            <h1 className="display-5 fw-bold">Shop from independent sellers</h1>
-            <p className="mb-4" style={{ maxWidth: '28rem' }}>Pay by M-Pesa or card, and follow your order to the door.</p>
-            <div><Link className="btn btn-light fw-bold px-4" to="/products">Shop now</Link></div>
-          </section>
+          <HeroBanner sale={sale.data} deals={bestDeals(products.data?.results ?? [])} onSaleEnd={ended} />
         </div>
         <div className="col-lg-2 d-none d-lg-flex flex-column gap-3">
           <Link className="panel promo flex-fill" to="/sell">
@@ -75,6 +94,7 @@ const Products = () => {
           </Link>
         </div>
       </div>
+      <FlashSale sale={sale.data} onEnd={ended} />
       <Loaded result={products} what="products">
         {(data) => (data.results.length === 0 ? <p className="panel text-center">No products here yet.</p> : (
           <>
