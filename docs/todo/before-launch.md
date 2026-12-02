@@ -28,6 +28,7 @@ Work to finish before real customers or a buyer use StorePilot.
 
 ## Product
 
+- [ ] **Choose the shop's currency;** prices are shown with `$`.
 - [ ] **Decide whether products of inactive vendors are shown.** New vendors start inactive, and their published products are currently public.
 - [ ] **Paginate the product list** before the catalogue grows large.
 - [ ] **Add default pictures** `vendor.jpg`, `category.jpg` and `product.jpg` under `backend/media/`.

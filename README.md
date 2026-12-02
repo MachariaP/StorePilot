@@ -5,8 +5,9 @@ A multi-vendor online store with a Django REST backend and a React frontend. Wor
 ## What works today
 
 - Sign-in by email, with a profile created for every user
+- Home page listing products and categories, and a page for each product
 - Public API for categories and products
-- Store data (managed in the admin; no shop pages yet): vendors, categories, products, carts, orders, reviews, FAQs, wishlists, notifications and coupons
+- Store data managed in the admin: vendors, categories, products, carts, orders, reviews, FAQs, wishlists, notifications and coupons
 - API registration, login and token refresh (JWT)
 - Interactive API documentation (Swagger)
 - Themed admin for managing users and profiles

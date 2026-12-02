@@ -7,6 +7,7 @@ import Logout from './views/auth/Logout'
 import Register from './views/auth/Register'
 import StoreFooter from './views/base/StoreFooter'
 import StoreHeader from './views/base/StoreHeader'
+import ProductDetail from './views/store/ProductDetail'
 import Products from './views/store/Products'
 
 function App() {
@@ -16,6 +17,7 @@ function App() {
         <StoreHeader />
         <Routes>
           <Route path="/" element={<Products />} />
+          <Route path="/detail/:slug" element={<ProductDetail />} />
           <Route path="/forgot-password" element={<ForgotPassword />} />
           <Route path="/create-new-password" element={<CreatePassword />} />
           <Route path="/login" element={<Login />} />
