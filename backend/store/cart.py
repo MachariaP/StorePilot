@@ -4,6 +4,7 @@ from decimal import ROUND_HALF_UP, Decimal
 from django.conf import settings
 
 from .models import Tax
+from .offers import percents, reduced
 
 
 def round_money(amount):
@@ -14,6 +15,9 @@ def price_line(line, size=None):
     """Fill in the amounts of a cart line from its product, chosen size and quantity."""
     product = line.product
     line.price = size.price if size and size.price > 0 else product.price
+    percent = percents().get(product.pk)
+    if percent:
+        line.price = reduced(line.price, percent)
     line.subtotal = round_money(line.price * line.qty)
     line.shipping_amount = round_money(product.shipping_amount * line.qty)
     tax = Tax.objects.filter(active=True, country__iexact=line.country or '').first()

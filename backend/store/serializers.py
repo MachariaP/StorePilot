@@ -25,6 +25,7 @@ from .models import (
     Specification,
     Wishlist,
 )
+from .offers import percents, reduced
 
 AMOUNTS = ['subtotal', 'shipping_amount', 'tax_fee', 'service_fee', 'total']
 
@@ -96,6 +97,22 @@ class ProductSerializer(ReadOnlySerializer):
             'featured', 'views', 'rating', 'product_rating', 'rating_count',
             'gallery', 'specification', 'size', 'color', 'date',
         ]
+
+    show_offers = True  # a shop editing its product must see the price it set
+
+    def to_representation(self, product):
+        data = super().to_representation(product)
+        if not self.show_offers:
+            return data
+        if 'offers' not in self.context:  # looked up once per response
+            self.context['offers'] = percents()
+        percent = self.context['offers'].get(product.pk)
+        data['sale_percent'] = percent or 0
+        if percent:
+            data['old_price'] = data['price']
+            data['price'] = f"{reduced(data['price'], percent):.2f}"
+            data['size'] = [{**size, 'price': f"{reduced(size['price'], percent):.2f}"} for size in data['size']]
+        return data
 
     def get_gallery(self, product):
         images = [image for image in product.gallery.all() if image.active]  # uses the prefetch
