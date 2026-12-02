@@ -898,3 +898,10 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | Video | StorePilot | Why |
 |---|---|---|
 | Chart.js line chart | The same plain bars and a table | |
+
+## Lecture 119: Vendor Reviews
+
+| Video | StorePilot | Why |
+|---|---|---|
+| A separate page to reply to each review | Reply boxes in the list | Fewer clicks, less code |
+| Replies not shown to shoppers yet | Shown under the review on the product page | |

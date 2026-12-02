@@ -19,6 +19,7 @@ export const ReviewList = ({ reviews }) => {
               {'★'.repeat(item.rating)}{'☆'.repeat(5 - item.rating)}
             </div>
             <p className="mb-0" style={{ whiteSpace: 'pre-line' }}>{item.review}</p>
+            {item.reply && <p className="mb-0 mt-2 ps-3 border-start"><strong>Shop’s reply:</strong> {item.reply}</p>}
           </div>
         </li>
       ))}
