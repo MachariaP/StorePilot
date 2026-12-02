@@ -74,3 +74,29 @@ class StripeCheckoutTests(TestCase):
             self.assertEqual(self.pay().status_code, 503)
         CartOrder.objects.update(payment_status='paid')
         self.assertEqual(self.pay().status_code, 400)
+
+    def verify(self, session_id='cs_1', **found):
+        CartOrder.objects.update(stripe_session_id='cs_1')
+        values = {'status': 'complete', 'payment_status': 'paid', 'client_reference_id': self.oid,
+                  'amount_total': 11055, 'currency': 'kes', **found}
+        with patch(SESSION + 'retrieve', return_value=session(**values)):
+            return self.client.post('/api/v1/payment-success/', {'order_id': self.oid, 'session_id': session_id})
+
+    def status(self):
+        return CartOrder.objects.get().payment_status
+
+    def test_marks_the_order_paid_once(self):
+        self.assertEqual(self.verify().json()['status'], 'paid')
+        self.assertEqual(self.status(), 'paid')
+        self.assertEqual(self.verify().json()['status'], 'already_paid')
+
+    def test_does_not_believe_a_payment_that_is_not_this_orders(self):
+        self.assertEqual(self.verify(session_id='cs_other').status_code, 400)
+        for wrong in ({'amount_total': 100}, {'currency': 'usd'}, {'client_reference_id': 'someone-else'}):
+            with self.assertLogs('store.payments'):
+                self.assertEqual(self.verify(**wrong).status_code, 400)
+        self.assertEqual(self.verify(status='open', payment_status='unpaid').json()['status'], 'unpaid')
+        self.assertEqual(self.verify(status='expired', payment_status='unpaid').json()['status'], 'cancelled')
+        CartOrder.objects.update(buyer=User.objects.create_user(username='m', email='m@a.com'))
+        self.assertEqual(self.verify().status_code, 404)
+        self.assertEqual(self.status(), 'pending')

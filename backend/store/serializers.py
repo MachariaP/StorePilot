@@ -215,3 +215,8 @@ class OrderInputSerializer(serializers.Serializer):
 class ApplyCouponSerializer(serializers.Serializer):
     order_id = serializers.CharField(max_length=22)
     coupon_code = serializers.CharField(max_length=1000)
+
+
+class VerifyPaymentSerializer(serializers.Serializer):
+    order_id = serializers.CharField(max_length=22)
+    session_id = serializers.CharField(max_length=1000)

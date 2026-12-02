@@ -589,3 +589,13 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | A form posted straight to the API | A button that asks the API for the payment page, then goes there | Members stay recognised |
 | Server address added as a second constant | The existing API client | |
 | Pay button on every order | Only on unpaid orders; paid orders also lose the change link | |
+
+## Lecture 77: Payment Verification API
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Any paid Stripe session marks any order paid | The session must be the order's latest, with its ID, amount and currency | A cheap payment cannot settle another or a larger order |
+| Order looked up with no checks | Same access rule as checkout | |
+| Checks for "processing", changed to "pending" on video in lecture 79 | Pending, from the start | New orders are pending |
+| Message text compared by the page | A short status code plus a message | Rewording cannot break the page |
+| Notifications and emails noted for later | Added with Section 26 | |
