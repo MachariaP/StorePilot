@@ -1055,3 +1055,4 @@ StorePilot's own design with the same layout as the course demo, on Bootstrap, w
 | Change | Why |
 |---|---|
 | One accent colour; header with Account and Vendor menus, Log in and Register buttons and a cart button; footer with columns that link only to real pages; own favicon | The site looked unfinished |
+| Home page with a heading, clickable categories and featured products first; cards show shop, rating, percent off, a heart beside the cart button, which confirms "Added to cart" | Closer to the demo and easier to browse |

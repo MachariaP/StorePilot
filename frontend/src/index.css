@@ -46,3 +46,15 @@ table, dd, .price { font-variant-numeric: tabular-nums; }
 .site-footer a { color: #e6e9f5; text-decoration: none; }
 .site-footer a:hover { text-decoration: underline; }
 .site-footer h2 { color: #fff; font-size: .95rem; letter-spacing: 0; }
+
+.hero { background: var(--sp-tint); }
+.product-card { border: 0; background: #fff; box-shadow: 0 1px 2px rgb(21 26 45 / .08), 0 6px 18px rgb(21 26 45 / .06); transition: transform .2s, box-shadow .2s; overflow: hidden; }
+.product-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgb(21 26 45 / .13); }
+.product-card img { aspect-ratio: 1; object-fit: cover; width: 100%; }
+.product-card h3 a { color: var(--sp-ink); text-decoration: none; }
+.off-badge { position: absolute; top: .75rem; left: .75rem; z-index: 1; }
+.category-link { text-decoration: none; color: var(--sp-ink); }
+.category-link img { object-fit: cover; border: 3px solid transparent; transition: border-color .2s, transform .2s; }
+.category-link:hover img { transform: scale(1.04); }
+.category-link[aria-current] img { border-color: var(--sp-accent); }
+.stars { color: #c98a0b; letter-spacing: .05em; }
