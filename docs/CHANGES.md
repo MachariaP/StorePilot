@@ -28,3 +28,7 @@ Each entry: what the video does, what this repo does, and why.
 | `media/` folder created in the project | Same, but ignored by Git | User uploads do not belong in the repository |
 | Collected-static folder name | `backend/staticfiles/` (ignored by Git) | The transcript is unclear on the exact name |
 | `urls.py` serves media and static | Same | Works only with `DEBUG` on; handle before deployment |
+
+## Local setup: `.env` file (not in the course so far)
+
+`backend/.env` holds `DJANGO_SECRET_KEY`, loaded with python-dotenv and ignored by Git. `backend/.env.example` lists the variables.
