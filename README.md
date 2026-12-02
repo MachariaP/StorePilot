@@ -33,6 +33,7 @@ venv/bin/pip install -r requirements.txt
 cp .env.example .env              # then set DJANGO_SECRET_KEY (and STRIPE_SECRET_KEY to take test payments)
 venv/bin/python manage.py migrate
 venv/bin/python manage.py createsuperuser
+venv/bin/python manage.py seed_demo   # optional: demo shops, products and sales around that superuser
 venv/bin/python manage.py runserver
 ```
 
