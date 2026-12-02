@@ -344,3 +344,12 @@ Order data includes contact details: the views must only return it to the buyer 
 | Course | StorePilot | Why |
 |---|---|---|
 | US dollars only | Shillings by default; shoppers can switch to a dollar estimate. Prices are entered in KES | The shop is mainly for Kenya |
+
+## Lecture 46: Cart API (part 1)
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Price and shipping sent by the browser | Taken from the product (or chosen size) on the server | Otherwise a buyer can set any price |
+| User ID sent by the browser | Taken from the login token | Prevents acting as someone else |
+| `GET` lists every cart | Only the cart named by `cart_id`, hiding other accounts' lines | Carts are private |
+| No checks | Published product, enough stock, real size and colour | |
