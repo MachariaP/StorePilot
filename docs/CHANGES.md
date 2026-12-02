@@ -878,3 +878,11 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 |---|---|---|
 | Any profile or shop updated by its database number | Only your own shop; the profile uses the account endpoint | Anyone could edit any shop |
 | Every field writable | Approval status and address name are read-only; pictures are checked | A shop must not approve itself |
+
+## Lecture 116: Vendor Products
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Filter buttons changing the address | A status menu | |
+| Add, edit and delete buttons | Arrive with Section 33 | No buttons that do nothing |
+| A new field added to order items on camera | Not needed | |
