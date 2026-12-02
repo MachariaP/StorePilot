@@ -431,3 +431,9 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 |---|---|---|
 | Show links depending on login | Already done since lecture 35 | |
 | Dashboard link to a page that does not exist | A small private dashboard page | No dead link; this is the first use of the private route |
+
+## Lecture 57: Cart Page
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Template page with contact, shipping, coupon and checkout fields | Page and header link only; each part is added when it works | No fields or buttons that do nothing |
