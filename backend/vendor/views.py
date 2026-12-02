@@ -9,10 +9,10 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework_simplejwt.authentication import JWTAuthentication
 
-from store.models import CartOrder, CartOrderItem, Product, Review
+from store.models import CartOrder, CartOrderItem, Coupon, Product, Review
 from store.serializers import ProductSerializer
 
-from .serializers import VendorOrderSerializer, VendorReviewSerializer
+from .serializers import VendorCouponSerializer, VendorOrderSerializer, VendorReviewSerializer
 
 # What a vendor earns from a line: goods and shipping, less their own coupon. Tax and the fee are not theirs
 EARNED = F('subtotal') + F('shipping_amount') - F('saved')
@@ -126,3 +126,19 @@ class ReviewDetailAPIView(MyReviews, generics.RetrieveUpdateAPIView):
     """Read one review of my products, or PATCH a reply."""
 
     http_method_names = ['get', 'patch', 'head', 'options']
+
+
+class MyCoupons(MyShop):
+    serializer_class = VendorCouponSerializer
+
+    def get_queryset(self):
+        return Coupon.objects.filter(vendor=self.shop)
+
+
+class CouponListAPIView(MyCoupons, generics.ListCreateAPIView):
+    def perform_create(self, serializer):
+        serializer.save(vendor=self.shop)
+
+
+class CouponDetailAPIView(MyCoupons, generics.RetrieveUpdateDestroyAPIView):
+    pass

@@ -1,7 +1,7 @@
 from django.test import TestCase
 from rest_framework_simplejwt.tokens import RefreshToken
 
-from store.models import CartOrder, CartOrderItem, Product, Review
+from store.models import CartOrder, CartOrderItem, Coupon, Product, Review
 from userauths.models import User
 
 from .models import Vendor
@@ -80,3 +80,17 @@ class EarningAndReviewTests(VendorTestCase):
         self.assertEqual(self.send('patch', url, {'reply': 'x'}, self.rival).status_code, 404)
         self.assertEqual(self.send('delete', url).status_code, 405)
         self.assertEqual(self.get('vendor/reviews/', self.rival).json(), [])
+
+
+class CouponTests(VendorTestCase):
+    def test_i_manage_only_my_coupons(self):
+        made = self.send('post', 'vendor/coupons/', {'code': 'TEN', 'discount': 10, 'vendor': self.other.id})
+        self.assertEqual(made.status_code, 201)
+        coupon = Coupon.objects.get()
+        self.assertEqual(coupon.vendor, self.shop)
+        url = f'vendor/coupons/{coupon.id}/'
+        for bad in ({'code': 'TEN', 'discount': 5}, {'code': 'A', 'discount': 0}, {'code': 'B', 'discount': 101}):
+            self.assertEqual(self.send('post', 'vendor/coupons/', bad).status_code, 400)
+        self.assertEqual(self.send('patch', url, {'code': 'TEN', 'active': False}).status_code, 200)
+        self.assertEqual(self.send('delete', url, user=self.rival).status_code, 404)
+        self.assertEqual(self.send('delete', url).status_code, 204)
