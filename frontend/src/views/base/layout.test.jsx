@@ -1,3 +1,4 @@
+import ErrorBoundary, { CrashScreen } from './ErrorBoundary'
 import Sell from '../Sell'
 import NotFound from './NotFound'
 import { renderToStaticMarkup } from 'react-dom/server'
@@ -27,4 +28,9 @@ test('visitors are told to sign in before opening a shop', () => {
   const html = renderToStaticMarkup(<MemoryRouter><Sell /></MemoryRouter>)
   expect(html).toContain('href="/register"')
   expect(html).not.toContain('name="mobile"')
+})
+
+test('a crash shows a way out instead of a blank page', () => {
+  expect(ErrorBoundary.getDerivedStateFromError()).toEqual({ failed: true })
+  expect(renderToStaticMarkup(<CrashScreen />)).toContain('Reload')
 })

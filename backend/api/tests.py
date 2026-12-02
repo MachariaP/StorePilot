@@ -1,13 +1,16 @@
 import json
+import logging
 import os
 import subprocess
 import sys
+from unittest.mock import patch
 from urllib.parse import parse_qs, urlsplit
 
 from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.core import mail
 from django.core.cache import cache
+from django.db import DatabaseError
 from django.test import SimpleTestCase, TestCase
 
 from store.models import Product
@@ -224,3 +227,19 @@ class SitemapTests(TestCase):
         self.assertIn('<loc>https://shop.test/detail/seen</loc>', text)
         self.assertIn('/shop/shop', text)
         self.assertNotIn('hidden', text)
+
+
+class HealthTests(TestCase):
+    def test_reports_whether_the_database_answers(self):
+        self.assertEqual(self.client.get('/api/v1/health/').json(), {'status': 'ok'})
+        with patch('api.views.connection.cursor', side_effect=DatabaseError('down')), self.assertLogs('api.views'):
+            response = self.client.get('/api/v1/health/')
+        self.assertEqual(response.status_code, 503)
+        self.assertNotIn('down', response.content.decode())
+
+
+class ErrorEmailTests(TestCase):
+    def test_serious_errors_reach_the_owner(self):
+        with self.settings(ADMINS=[('Owner', 'owner@a.com')], DEBUG=False):
+            logging.getLogger('store.payments').error('Order x is oversold')
+        self.assertEqual(mail.outbox[0].to, ['owner@a.com'])

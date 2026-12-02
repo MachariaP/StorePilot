@@ -1,6 +1,9 @@
+import logging
+
 from django.conf import settings
 from django.core.mail import EmailMessage
-from django.http import HttpResponse
+from django.db import DatabaseError, connection
+from django.http import HttpResponse, JsonResponse
 from django.utils.html import escape
 from rest_framework import generics, serializers
 from rest_framework.permissions import AllowAny
@@ -9,6 +12,8 @@ from rest_framework.throttling import ScopedRateThrottle
 
 from store.models import Category, Product
 from vendor.models import Vendor
+
+logger = logging.getLogger(__name__)
 
 
 class ContactSerializer(serializers.Serializer):
@@ -47,3 +52,14 @@ def sitemap(request):
     return HttpResponse('<?xml version="1.0" encoding="UTF-8"?>'
                         f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>',
                         content_type='application/xml')
+
+
+def health(request):
+    """For the host and uptime monitors: is the app running and can it reach its database?"""
+    try:
+        with connection.cursor() as cursor:
+            cursor.execute('SELECT 1')
+    except DatabaseError:
+        logger.exception('Health check cannot reach the database')
+        return JsonResponse({'status': 'database unavailable'}, status=503)
+    return JsonResponse({'status': 'ok'})
