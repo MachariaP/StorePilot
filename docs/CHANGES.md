@@ -976,3 +976,10 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | Vendor ID in the request | The shop from the login | Nobody can add products to another shop |
 | Any file as a picture | Real pictures under 2 MB, at most 8 extra | |
 | Any status, for any shop | Publishing needs an approved shop; new products default to draft | Unchecked shops cannot put goods on sale |
+
+## Lecture 131: Saving a New Product
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Every field appended by hand | One helper builds the form | |
+| Errors logged in the console | The reason shown under the form | |

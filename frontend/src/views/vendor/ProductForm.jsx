@@ -1,4 +1,7 @@
 import { useState } from 'react'
+import { productForm } from '../../utils/productForm'
+import { send } from '../../utils/send'
+import { notify } from '../../utils/toast'
 import useGet from '../../utils/useGet'
 import Rows from './Rows'
 
@@ -24,16 +27,29 @@ export const startingValues = (product) =>
   Object.fromEntries(Object.keys(EMPTY).map((name) =>
     [name, product ? (name === 'category' ? product.category?.id : product[name]) ?? '' : EMPTY[name]]))
 
-const ProductForm = ({ product }) => {
+const ProductForm = ({ product, onSaved }) => {
   const [values, setValues] = useState(() => startingValues(product))
   const [image, setImage] = useState(null)
   const [gallery, setGallery] = useState([])
   const [details, setDetails] = useState(() => startingDetails(product))
   const categories = useGet('category/')
+  const [error, setError] = useState(null)
+  const [busy, setBusy] = useState(false)
   const change = ({ target }) => setValues((old) => ({ ...old, [target.name]: target.value }))
 
+  const submit = async (event) => {
+    event.preventDefault()
+    setBusy(true)
+    setError(null)
+    const result = await send('post', 'vendor/products/', productForm(values, details, image, gallery), 'Could not save the product.')
+    setBusy(false)
+    if (result.error) return setError(result.error)
+    notify('Product saved')
+    onSaved?.()
+  }
+
   return (
-    <form>
+    <form onSubmit={submit}>
       <label className="form-label w-100">Title
         <input className="form-control mt-1" name="title" maxLength="100" required value={values.title} onChange={change} />
       </label>
@@ -73,7 +89,8 @@ const ProductForm = ({ product }) => {
           onChange={(event) => setGallery([...event.target.files])} />
       </label>
       {gallery.length > 0 && <p className="small text-secondary">Chosen: {gallery.map((file) => file.name).join(', ')}</p>}
-      <button type="submit" className="btn btn-primary" disabled>Saving is coming soon</button>
+      {error && <p role="alert" className="alert alert-danger">{error}</p>}
+      <button type="submit" className="btn btn-primary" disabled={busy}>{busy ? 'Saving…' : 'Save product'}</button>
     </form>
   )
 }
