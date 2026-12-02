@@ -1004,3 +1004,11 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | Video | StorePilot | Why |
 |---|---|---|
 | First push made in this lecture, static files removed later | The code has been on GitHub from the start, with ignored files kept out | |
+
+## Lecture 135: Files on Amazon S3
+
+| Video | StorePilot | Why |
+|---|---|---|
+| `boto3` with old storage settings | `django-storages`, switched on only when a bucket is named | Local development needs no AWS account |
+| Public access unblocked completely; a user with full S3 access | A read-only public policy and a user limited to the one bucket | A leaked key cannot touch anything else |
+| Static files on S3 too | Static files served by the app (lecture 136); S3 holds uploads | The video notes the website's own files are hosted elsewhere |
