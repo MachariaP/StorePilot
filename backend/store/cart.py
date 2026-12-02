@@ -1,0 +1,15 @@
+"""Cart pricing. Every amount comes from the database, never from the browser."""
+from decimal import ROUND_HALF_UP, Decimal
+
+
+def round_money(amount):
+    return amount.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
+
+
+def price_line(line, size=None):
+    """Fill in the amounts of a cart line from its product, chosen size and quantity."""
+    product = line.product
+    line.price = size.price if size and size.price > 0 else product.price
+    line.subtotal = round_money(line.price * line.qty)
+    line.shipping_amount = round_money(product.shipping_amount * line.qty)
+    line.total = line.subtotal + line.shipping_amount + line.service_fee + line.tax_fee

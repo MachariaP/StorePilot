@@ -149,6 +149,10 @@ class Cart(Amounts):
     cart_id = models.CharField(max_length=1000, db_index=True)
     date = models.DateTimeField(auto_now_add=True)
 
+    class Meta:
+        ordering = ['date']
+        constraints = [models.UniqueConstraint(fields=['cart_id', 'product'], name='one_line_per_product')]
+
     def __str__(self):
         return f'{self.cart_id} - {self.product.title}'
 

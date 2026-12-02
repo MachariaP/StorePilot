@@ -171,3 +171,28 @@ class NotificationSerializer(ReadOnlySerializer):
     class Meta:
         model = Notification
         fields = ['id', 'order', 'order_item', 'seen', 'date']
+
+
+class CartInputSerializer(serializers.Serializer):
+    """What a shopper may choose. Prices and the account are not accepted from the browser."""
+
+    cart_id = serializers.CharField(min_length=20, max_length=100)  # unguessable, made by the frontend
+    product_id = serializers.PrimaryKeyRelatedField(
+        queryset=Product.objects.filter(status=Product.Status.PUBLISHED), source='product')
+    qty = serializers.IntegerField(min_value=1)
+    size = serializers.CharField(required=False, allow_blank=True, max_length=100)
+    color = serializers.CharField(required=False, allow_blank=True, max_length=100)
+    country = serializers.CharField(required=False, allow_blank=True, max_length=100)
+
+    def validate(self, attrs):
+        product = attrs['product']
+        if attrs['qty'] > product.stock_qty:
+            raise serializers.ValidationError({'qty': f'Only {product.stock_qty} in stock.'})
+        attrs['chosen_size'] = None
+        if attrs.get('size'):
+            attrs['chosen_size'] = product.sizes.filter(name=attrs['size']).first()
+            if not attrs['chosen_size']:
+                raise serializers.ValidationError({'size': 'This product does not come in that size.'})
+        if attrs.get('color') and not product.colors.filter(name=attrs['color']).exists():
+            raise serializers.ValidationError({'color': 'This product does not come in that colour.'})
+        return attrs
