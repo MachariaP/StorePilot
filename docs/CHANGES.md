@@ -929,3 +929,9 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | Video | StorePilot | Why |
 |---|---|---|
 | A second copy of the form | The same form for new and existing coupons | |
+
+## Lecture 124: Vendor Notifications
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Order item fields read from the first array entry | The API sends the item name and quantity directly | |
