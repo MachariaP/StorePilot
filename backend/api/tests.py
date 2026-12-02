@@ -1,4 +1,6 @@
 from django.contrib.auth import get_user_model
+from django.core import mail
+from django.core.cache import cache
 from django.test import TestCase
 
 
@@ -52,3 +54,22 @@ class CorsTests(TestCase):
 
         self.assertEqual(allowed('http://localhost:5173'), 'http://localhost:5173')
         self.assertIsNone(allowed('https://evil.example'))
+
+
+class PasswordResetRequestTests(TestCase):
+    url = '/api/v1/user/password-reset/'
+
+    def setUp(self):
+        cache.clear()  # rate-limit counters
+
+    def test_sends_a_link_without_revealing_accounts(self):
+        get_user_model().objects.create_user(username='pat', email='pat@a.com', password='a-long-test-passphrase')
+        known = self.client.post(self.url, {'email': 'pat@a.com'})
+        unknown = self.client.post(self.url, {'email': 'nobody@a.com'})
+        self.assertEqual((known.status_code, known.json()), (unknown.status_code, unknown.json()))
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertIn('/create-new-password?uidb64=', mail.outbox[0].body)
+
+    def test_requests_are_rate_limited(self):
+        codes = [self.client.post(self.url, {'email': 'x@a.com'}).status_code for _ in range(6)]
+        self.assertEqual(codes[-1], 429)

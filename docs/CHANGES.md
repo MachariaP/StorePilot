@@ -197,3 +197,13 @@ The wrapper and private route are connected to pages in Section 9.
 |---|---|---|
 | Fixes a naming bug in `logout` on camera | Not present | |
 | Placeholder page says "Home page" or "Dashboard" | Shows the StorePilot name, or the signed-in username | |
+
+## Lecture 31: Password Reset Request
+
+| Video | StorePilot | Why |
+|---|---|---|
+| `GET` with the email in the address, returning the user | `POST`, returning only a message | Keeps emails out of logs and exposes no account data |
+| Says when an email does not exist | Same answer for every email | Stops people discovering who has an account |
+| Six-character code stored in a new `otp` field, no expiry | Django's signed reset token: one hour, single use, nothing stored | A short code can be guessed |
+| Link printed with `print` | Sent through Django email, printed in the terminal for now | A real email service only needs settings |
+| No limit | 5 requests per hour per visitor | Prevents email flooding |
