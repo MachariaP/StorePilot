@@ -728,3 +728,10 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | Video | StorePilot | Why |
 |---|---|---|
 | Any profile by user ID | Only your own, from the token | Profiles hold addresses and email |
+
+## Lecture 95: Profile on the Account Page
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Profile fetched again in the sidebar and the page | Fetched once by the layout | |
+| Login kept being lost; the app wrapper added on camera | Already wraps the app | |

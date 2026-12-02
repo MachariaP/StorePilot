@@ -1,11 +1,11 @@
-import { useAuthStore } from '../../store/auth'
+import { useOutletContext } from 'react-router-dom'
 
 const Account = () => {
-  const username = useAuthStore((state) => state.user().username)
+  const profile = useOutletContext()
 
   return (
     <>
-      <h1 className="h3">Hi {username}</h1>
+      <h1 className="h3">Hi {profile.data?.full_name}</h1>
       <p>See your account and orders here.</p>
     </>
   )
