@@ -1,7 +1,7 @@
 from django.test import TestCase
 
 from .models import Profile, User
-from .serializers import MyTokenObtainPairSerializer, ProfileSerializer
+from .serializers import MyTokenObtainPairSerializer, ProfileSerializer, RegisterSerializer
 
 
 class UserModelTests(TestCase):
@@ -41,3 +41,20 @@ class TokenTests(TestCase):
         user = User.objects.create_user(username='kim', email='kim@a.com')
         token = MyTokenObtainPairSerializer.get_token(user)
         self.assertEqual((token['email'], token['username'], token['vendor_id']), ('kim@a.com', 'kim', 0))
+
+
+class RegisterTests(TestCase):
+    data = {'full_name': 'Ann', 'email': 'ann@a.com', 'phone': '0700',
+            'password': 'a-long-test-passphrase', 'password2': 'a-long-test-passphrase'}
+
+    def test_register_hashes_password(self):
+        serializer = RegisterSerializer(data=self.data)
+        self.assertTrue(serializer.is_valid(), serializer.errors)
+        user = serializer.save()
+        self.assertTrue(user.check_password(self.data['password']))
+        self.assertEqual(user.username, 'ann')
+        self.assertNotIn('password', serializer.data)
+
+    def test_rejects_mismatched_and_weak_passwords(self):
+        for change in ({'password2': 'different-passphrase'}, {'password': '123', 'password2': '123'}):
+            self.assertFalse(RegisterSerializer(data={**self.data, **change}).is_valid())

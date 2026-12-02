@@ -1,3 +1,4 @@
+from django.contrib.auth.password_validation import validate_password
 from rest_framework import serializers
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 
@@ -29,3 +30,25 @@ class MyTokenObtainPairSerializer(TokenObtainPairSerializer):
         vendor = getattr(user, 'vendor', None)  # the Vendor model arrives later in the course
         token['vendor_id'] = vendor.id if vendor else 0
         return token
+
+
+class RegisterSerializer(serializers.ModelSerializer):
+    password = serializers.CharField(write_only=True, validators=[validate_password])
+    password2 = serializers.CharField(write_only=True)
+
+    class Meta:
+        model = User
+        fields = ['full_name', 'email', 'phone', 'password', 'password2']
+
+    def validate(self, attrs):
+        if attrs['password'] != attrs['password2']:
+            raise serializers.ValidationError({'password': 'Passwords do not match.'})
+        return attrs
+
+    def create(self, validated_data):
+        del validated_data['password2']
+        password = validated_data.pop('password')
+        user = User(**validated_data)  # the model fills in the username
+        user.set_password(password)
+        user.save()
+        return user
