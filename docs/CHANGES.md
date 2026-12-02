@@ -1093,3 +1093,4 @@ StorePilot's own design with the same layout as the course demo, on Bootstrap, w
 | Marketplace layout in the style of large Kenyan shops: orange accent, wide search, category bar, banner, deals strip and compact cards; sizes and colours are chosen on the product page | Asked for after phase 5; StorePilot keeps its own name and mark |
 | `seed_catalogue`: 100 test products with small pictures linked from StockSnap (CC0), removable in one command | Asked for, to try the shop with a full catalogue |
 | Flash sales set in the admin: prices drop while the sale runs, are what the cart charges, and return when it ends | A countdown must describe a real offer |
+| Animated offers banner (sale, best discounts, the shop), a flash sale strip with a live countdown, "Hot" and "Only N left" labels from real figures, and entrance animations that stop for reduced-motion settings | A livelier shop front, without invented urgency |

@@ -28,12 +28,14 @@ const ProductCard = ({ product, onWishlist }) => {
   return (
     <article className="card h-100 product-card position-relative">
       {off > 0 && <span className="badge off-badge">-{off}%</span>}
+      {product.sale_percent > 0 && <span className="badge text-bg-danger flash-badge"><i className="fa-solid fa-fire flame me-1" aria-hidden="true" />Hot</span>}
       <Link to={to} tabIndex={-1} aria-hidden="true">
         <img src={product.image} alt="" loading="lazy" />
       </Link>
       <div className="card-body p-2 d-flex flex-column">
         <h3 className="small mb-1"><Link to={to}>{product.title}</Link></h3>
         <Price product={product} />
+        {product.in_stock && product.stock_qty <= 5 && <p className="small text-danger mb-0">Only {product.stock_qty} left</p>}
         {product.rating_count > 0 && (
           <p className="small mb-0"><Stars rating={product.product_rating} /> <span className="text-secondary">({product.rating_count})</span></p>
         )}

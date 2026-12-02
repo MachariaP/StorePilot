@@ -6,7 +6,8 @@ import { ProductView } from './ProductDetail'
 import { ReviewList } from './ProductReviews'
 import SearchBox from '../base/SearchBox'
 import { browsePath, Filters } from './Browse'
-import { Categories, Deals } from './Products'
+import { buildSlides } from './HeroBanner'
+import { Categories, Deals, FlashSale } from './Products'
 import Search from './Search'
 
 const product = {
@@ -74,4 +75,13 @@ test('deals show only discounted products, biggest saving first', () => {
     { ...product, id: 2, title: 'Full price', old_price: '0' }, { ...product, id: 3, title: 'Big', price: '50', old_price: '100' }]} />)
   expect(html.indexOf('Big')).toBeLessThan(html.indexOf('Small'))
   expect(html).not.toContain('Full price')
+})
+
+test('a running sale leads the banner with its countdown; without one nothing is claimed', () => {
+  const sale = { title: 'Flash sale', percent: 30, seconds_left: 3600, products: [{ ...product, size: [], sale_percent: 30 }] }
+  expect(buildSlides(sale, []).map((slide) => slide.key)).toEqual(['sale', 'shop'])
+  expect(buildSlides({ products: [] }, []).map((slide) => slide.key)).toEqual(['shop'])
+  const html = render(<FlashSale sale={sale} />)
+  for (const text of ['role="timer"', 'Ends in 01 hrs 00 min 00 sec', '>Hot<']) expect(html).toContain(text)
+  expect(render(<FlashSale sale={{ products: [] }} />)).toBe('')
 })
