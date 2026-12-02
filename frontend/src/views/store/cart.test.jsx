@@ -63,3 +63,9 @@ test('payment page waits for the check and offers a way back when it fails', () 
   expect(html).toContain('href="/checkout/abc"')
   expect(html).not.toContain('your order is paid')
 })
+
+test('a paid order shows how delivery is going', () => {
+  const order = { ...totals, payment_status: 'paid', items: [{ id: 1, qty: 1, subtotal: '1', product: { title: 'Mug' }, delivery_status: 'shipped', courier: 'G4S', tracking_number: 'T1' }] }
+  const html = render(<OrderView order={order} />)
+  for (const text of ['shipped', 'G4S', 'tracking T1']) expect(html).toContain(text)
+})

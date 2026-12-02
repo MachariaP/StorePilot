@@ -2,6 +2,7 @@ import json
 import tempfile
 from io import BytesIO
 
+from django.core import mail
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase, override_settings
 from django.test.client import BOUNDARY, MULTIPART_CONTENT, encode_multipart
@@ -201,3 +202,29 @@ class ProductWriteTests(VendorTestCase):
         self.assertEqual(sold.status_code, 400)
         self.assertIn('Disabled', sold.content.decode())
         self.assertTrue(Product.objects.filter(pk=self.mug.pk).exists())
+
+
+class DeliveryTests(VendorTestCase):
+    def patch(self, status, user=None, **extra):
+        return self.send('patch', f'vendor/orders/{self.order.oid}/', {'delivery_status': status, **extra}, user)
+
+    def test_each_shop_moves_only_its_own_lines(self):
+        CartOrder.objects.update(email='ann@a.com')
+        with self.captureOnCommitCallbacks(execute=True):
+            response = self.patch('shipped', courier='G4S', tracking_number='T1')
+            self.patch('shipped')
+        self.assertEqual(response.json()['items'][0]['tracking_number'], 'T1')
+        self.assertEqual([m.to for m in mail.outbox], [['ann@a.com']])
+        self.assertEqual(set(CartOrderItem.objects.values_list('delivery_status', flat=True)), {'shipped', 'pending'})
+        self.patch('delivered')
+        self.assertEqual(CartOrder.objects.get().order_status, 'pending')  # the other shop has not delivered
+        self.patch('delivered', self.rival)
+        self.assertEqual(CartOrder.objects.get().order_status, 'fulfilled')
+
+    def test_refusals(self):
+        self.assertEqual(self.patch('lost').status_code, 400)
+        self.assertEqual(self.patch('shipped', self.shopper).status_code, 403)
+        CartOrder.objects.update(order_status='cancelled')
+        self.assertEqual(self.patch('shipped').status_code, 400)
+        CartOrder.objects.update(order_status='pending', payment_status='pending')
+        self.assertEqual(self.patch('shipped').status_code, 404)

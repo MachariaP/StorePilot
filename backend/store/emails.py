@@ -19,3 +19,8 @@ def send_vendor_sale(order, vendor):
     _send('vendor_sale', f'New sale on StorePilot: order {order.oid}', vendor.user.email,
           {'order': order, 'vendor': vendor, 'items': items,
            'goods': sum(item.subtotal for item in items), 'discount': sum(item.saved for item in items)})
+
+
+def send_shipped(order, vendor):
+    _send('order_shipped', f'Your StorePilot order {order.oid} is on its way', order.email,
+          {'order': order, 'vendor': vendor, 'items': order.items.filter(vendor=vendor).select_related('product')})

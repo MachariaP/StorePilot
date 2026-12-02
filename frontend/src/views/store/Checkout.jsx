@@ -24,6 +24,13 @@ export const OrderView = ({ order, onChange }) => {
               <div>
                 <div>{item.product.title} × {item.qty}</div>
                 <div className="small text-secondary">{[item.size, item.color].filter(Boolean).join(', ')}</div>
+                {order.payment_status === 'paid' && item.delivery_status && (
+                  <div className="small">
+                    <span className="text-capitalize">{item.delivery_status}</span>
+                    {item.courier && ` · ${item.courier}`}
+                    {item.tracking_number && ` · tracking ${item.tracking_number}`}
+                  </div>
+                )}
               </div>
               <strong>{money(item.subtotal, currency)}</strong>
             </li>

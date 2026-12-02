@@ -4,6 +4,7 @@ import { money } from '../../utils/money'
 import useGet from '../../utils/useGet'
 import Loaded from '../Loaded'
 import StatCards from '../StatCards'
+import DeliveryForm from './DeliveryForm'
 
 export const SaleView = ({ order }) => {
   const currency = useCurrencyStore((state) => state.currency)
@@ -37,7 +38,14 @@ const OrderDetail = () => {
     <>
       <p><Link to="/vendor/orders">← All orders</Link></p>
       <h1 className="h3 mb-3">Order {orderId}</h1>
-      <Loaded result={order} what="the order">{(data) => <SaleView order={data} />}</Loaded>
+      <Loaded result={order} what="the order">
+        {(data) => (
+          <>
+            <SaleView order={data} />
+            <DeliveryForm order={data} onSaved={order.reload} />
+          </>
+        )}
+      </Loaded>
     </>
   )
 }

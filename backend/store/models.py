@@ -212,6 +212,14 @@ class CartOrder(Amounts):
 
 
 class CartOrderItem(Amounts):
+    class Delivery(models.TextChoices):
+        PENDING = 'pending', 'Pending'
+        SHIPPED = 'shipped', 'Shipped'
+        DELIVERED = 'delivered', 'Delivered'
+
+    delivery_status = models.CharField(max_length=20, choices=Delivery.choices, default=Delivery.PENDING)
+    courier = models.CharField(max_length=100, blank=True)
+    tracking_number = models.CharField(max_length=100, blank=True)
     order = models.ForeignKey(CartOrder, on_delete=models.CASCADE, related_name='items')
     # Protected: sales records must outlive attempts to delete what was sold
     product = models.ForeignKey(Product, on_delete=models.PROTECT)

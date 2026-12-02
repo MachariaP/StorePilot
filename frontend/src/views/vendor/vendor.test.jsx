@@ -21,6 +21,7 @@ import ProductForm, { startingValues } from './ProductForm'
 import Rows from './Rows'
 
 
+import DeliveryForm from './DeliveryForm'
 // imports
 
 const render = (element) => renderToStaticMarkup(<MemoryRouter>{element}</MemoryRouter>)
@@ -130,4 +131,9 @@ test('a product can be edited, with its pictures offered for removal', () => {
 test('a product can be deleted', () => {
   const product = { id: 1, pid: 'p1', title: 'Mug', price: '1', stock_qty: 1, status: 'draft' }
   expect(render(<ProductTable products={[product]} />)).toContain('aria-label="Delete Mug"')
+})
+
+test('the delivery form starts with the saved state', () => {
+  const html = render(<DeliveryForm order={{ oid: 'a', items: [{ delivery_status: 'shipped', tracking_number: 'T1' }] }} />)
+  for (const text of ['value="T1"', 'value="shipped" selected', 'Courier']) expect(html).toContain(text)
 })
