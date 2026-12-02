@@ -73,3 +73,8 @@ table, dd, .price { font-variant-numeric: tabular-nums; }
 .stat { border-radius: .8rem; padding: 1.25rem; color: #fff; }
 .stat dd { color: #fff; }
 .stat-0 { background: var(--sp-accent); } .stat-1 { background: #1d6b5b; } .stat-2 { background: #8e2f4c; }
+/* On phones the side menu becomes one scrolling row, so the page itself is not pushed off screen */
+@media (max-width: 767.98px) {
+  nav > .side:not(.text-center) { display: flex; overflow-x: auto; gap: .25rem; }
+  nav > .side:not(.text-center) a { white-space: nowrap; }
+}
