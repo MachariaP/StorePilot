@@ -953,3 +953,10 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | Video | StorePilot | Why |
 |---|---|---|
 | Reached from a button in settings | Also linked from each product ("Sold by") | |
+
+## Lecture 128: Product Form
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Dozens of separate handlers and states | One object for the fields, one change handler | Less code |
+| Instructor's tabbed template | One plain form | |
