@@ -1,6 +1,8 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useCurrencyStore } from '../../store/currency'
 import { money } from '../../utils/money'
+import ProductOptions from './ProductOptions'
 
 export const Price = ({ product }) => {
   const currency = useCurrencyStore((state) => state.currency)
@@ -16,6 +18,9 @@ export const Price = ({ product }) => {
 
 const ProductCard = ({ product }) => {
   const to = `/detail/${product.slug}`
+  const [choice, setChoice] = useState({ size: '', color: '', qty: 1 })
+  const size = product.size.find((item) => item.name === choice.size)
+  const shown = size && Number(size.price) > 0 ? { ...product, price: size.price } : product
   return (
     <div className="card h-100 shadow-sm text-center">
       <Link to={to} tabIndex={-1} aria-hidden="true">
@@ -24,7 +29,13 @@ const ProductCard = ({ product }) => {
       <div className="card-body">
         <h2 className="h6"><Link to={to}>{product.title}</Link></h2>
         {product.category && <p className="text-secondary small mb-1">{product.category.title}</p>}
-        <Price product={product} />
+        <Price product={shown} />
+        <details className="text-start mt-3">
+          <summary>Choose options</summary>
+          <div className="pt-2">
+            <ProductOptions product={product} choice={choice} onChange={setChoice} />
+          </div>
+        </details>
       </div>
     </div>
   )

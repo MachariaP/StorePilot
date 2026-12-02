@@ -21,14 +21,16 @@ const Choices = ({ legend, name, items, value, onChange }) => (
 
 // What the shopper picks; `choice` is { size, color, qty }
 const ProductOptions = ({ product, choice, onChange }) => {
+  // Radio groups need names that are unique when many products share a page
+  const group = (name) => `${name}-${product.id}`
   const set = (name) => (value) => onChange({ ...choice, [name]: value })
   return (
     <>
       {product.size.length > 0 && (
-        <Choices legend="Size" name="size" items={product.size} value={choice.size} onChange={set('size')} />
+        <Choices legend="Size" name={group('size')} items={product.size} value={choice.size} onChange={set('size')} />
       )}
       {product.color.length > 0 && (
-        <Choices legend="Colour" name="color" items={product.color} value={choice.color} onChange={set('color')} />
+        <Choices legend="Colour" name={group('color')} items={product.color} value={choice.color} onChange={set('color')} />
       )}
       <label className="form-label d-block mb-3" style={{ maxWidth: '8rem' }}>
         Quantity
