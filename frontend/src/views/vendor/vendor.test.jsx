@@ -13,6 +13,7 @@ import { ReviewReply } from './Reviews'
 import { CouponTable } from './Coupons'
 
 import CouponForm from './CouponForm'
+
 // imports
 
 const render = (element) => renderToStaticMarkup(<MemoryRouter>{element}</MemoryRouter>)
@@ -74,4 +75,9 @@ test('each coupon can be deleted', () => {
 test('the coupon form limits the discount', () => {
   const html = render(<CouponForm />)
   for (const text of ['name="code"', 'max="100"', 'type="checkbox"']) expect(html).toContain(text)
+})
+
+test('a coupon links to its edit page and fills the form', () => {
+  expect(render(<CouponTable coupons={[coupon]} />)).toContain('href="/vendor/coupons/1"')
+  expect(render(<CouponForm coupon={coupon} />)).toContain('value="TEN"')
 })

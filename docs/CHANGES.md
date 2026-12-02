@@ -923,3 +923,9 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | Video | StorePilot | Why |
 |---|---|---|
 | A pop-up window with the form | The form above the list | |
+
+## Lecture 123: Editing Coupons
+
+| Video | StorePilot | Why |
+|---|---|---|
+| A second copy of the form | The same form for new and existing coupons | |
