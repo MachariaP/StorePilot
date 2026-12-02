@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
 import useGet from '../../utils/useGet'
 import { OrderView } from '../store/Checkout'
+import RefundBox from './RefundBox'
 
 const OrderDetail = () => {
   const { orderId } = useParams()
@@ -16,6 +17,7 @@ const OrderDetail = () => {
         <>
           <p>Delivery status: <strong className="text-capitalize">{order.data.order_status}</strong></p>
           <OrderView order={order.data} />
+          <RefundBox order={order.data} onSent={order.reload} />
         </>
       )}
     </>

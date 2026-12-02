@@ -1,3 +1,4 @@
+import RefundBox from './RefundBox'
 import PasswordForm from './PasswordForm'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { MemoryRouter } from 'react-router-dom'
@@ -60,4 +61,10 @@ test('invoice lists what was charged', () => {
 test('changing the password asks for the old one', () => {
   const html = render(<PasswordForm />)
   for (const text of ['name="old_password"', 'name="repeat"', 'autoComplete="new-password"']) expect(html).toContain(text)
+})
+
+test('a paid order can be sent back, once at a time', () => {
+  expect(render(<RefundBox order={{ oid: 'a', payment_status: 'paid' }} />)).toContain('Cancel or return')
+  expect(render(<RefundBox order={{ oid: 'a', payment_status: 'paid', refund: { status: 'requested' } }} />)).toContain('being reviewed')
+  expect(render(<RefundBox order={{ oid: 'a', payment_status: 'refunded' }} />)).toBe('')
 })
