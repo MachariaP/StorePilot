@@ -79,7 +79,7 @@ Run the backend in one terminal and the frontend in another, then open <http://l
 
 ## Before launch
 
-Hosting steps are in [docs/deployment.md](docs/deployment.md).
+Hosting steps are in [docs/deployment.md](docs/deployment.md), and tax, live payments, refunds and payouts in [docs/todo/going-live-payments.md](docs/todo/going-live-payments.md).
 
 StorePilot is not ready for production. See the checklist in [docs/todo/before-launch.md](docs/todo/before-launch.md), and the settings and manual tests still open in [docs/todo/setup-and-testing.md](docs/todo/setup-and-testing.md).
 

@@ -43,7 +43,8 @@ Work to finish before real customers or a buyer use StorePilot.
   Implemented: 2026-12-02, `fix/stock-and-cart`
 - [ ] **Confirm how coupons affect tax.** Tax and the service fee are charged on the price before the discount; check with an accountant.
 - [ ] **Decide who may review.** Any signed-in user can; limiting it to buyers of the product would cut fake reviews.
-- [ ] **Pay vendors.** Earnings are shown (goods and shipping less their coupons) but nothing pays them out; decide how, and who remits tax.
+- [x] **Pay vendors.** Earnings are shown (goods and shipping less their coupons) but nothing pays them out; decide how, and who remits tax.
+  Implemented: 2026-12-02, `feat/vendor-payouts`
 - [x] **Let vendors mark orders as fulfilled;** only the admin can today.
   Implemented: 2026-12-02, `feat/delivery-status`
 - [ ] **Never load demo data on the live site;** `seed_demo` refuses while debug is off.
@@ -90,3 +91,4 @@ Work to finish before real customers or a buyer use StorePilot.
 - [ ] **Set `CONTACT_EMAIL`** (and real email settings) so the contact page works.
 - [ ] **Confirm payment options for your market.** M-Pesa and Stripe cards are built.
 - [ ] **Tell shop owners when they are approved,** and tell yourself when a shop is waiting; neither sends email yet.
+- [ ] **Partial refunds** (one item or one shop in an order) are not supported; only whole orders.
