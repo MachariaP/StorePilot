@@ -231,6 +231,11 @@ class CartOrderItem(Amounts):
     delivery_status = models.CharField(max_length=20, choices=Delivery.choices, default=Delivery.PENDING)
     courier = models.CharField(max_length=100, blank=True)
     tracking_number = models.CharField(max_length=100, blank=True)
+    payout = models.ForeignKey('vendor.Payout', on_delete=models.PROTECT, null=True, blank=True, editable=False,
+                               related_name='lines')
+    # Set once money already paid out for a refunded line has been taken back from a later payout
+    recovered_in = models.ForeignKey('vendor.Payout', on_delete=models.PROTECT, null=True, blank=True, editable=False,
+                                     related_name='recovered_lines')
     order = models.ForeignKey(CartOrder, on_delete=models.CASCADE, related_name='items')
     # Protected: sales records must outlive attempts to delete what was sold
     product = models.ForeignKey(Product, on_delete=models.PROTECT)

@@ -25,3 +25,24 @@ class Vendor(models.Model):
         if not self.slug:
             self.slug = unique_slug(self, self.name)
         super().save(*args, **kwargs)
+
+
+class Payout(models.Model):
+    """Money owed to a shop for delivered sales. Staff send it, then record the reference."""
+
+    class Status(models.TextChoices):
+        DUE = 'due', 'To be sent'
+        PAID = 'paid', 'Sent'
+
+    vendor = models.ForeignKey(Vendor, on_delete=models.PROTECT, related_name='payouts')
+    amount = models.DecimalField(max_digits=12, decimal_places=2, editable=False)
+    status = models.CharField(max_length=10, choices=Status.choices, default=Status.DUE, editable=False)
+    reference = models.CharField(max_length=100, blank=True, help_text='M-Pesa or bank reference of the transfer')
+    date = models.DateTimeField(auto_now_add=True)
+    paid_date = models.DateTimeField(null=True, blank=True, editable=False)
+
+    class Meta:
+        ordering = ['-date']
+
+    def __str__(self):
+        return f'{self.vendor}: KSh {self.amount}'
