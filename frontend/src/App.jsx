@@ -16,6 +16,7 @@ import StoreHeader from './views/base/StoreHeader'
 import Account from './views/customer/Account'
 import Dashboard from './views/vendor/Dashboard'
 import VendorLayout from './views/vendor/VendorLayout'
+import Payouts from './views/vendor/Payouts'
 import EditProduct from './views/vendor/EditProduct'
 import AddProduct from './views/vendor/AddProduct'
 import ShopSettings from './views/vendor/ShopSettings'
@@ -81,6 +82,7 @@ function App() {
             <Route path="shop" element={<ShopSettings />} />
             <Route path="products/new" element={<AddProduct />} />
             <Route path="products/:pid/edit" element={<EditProduct />} />
+            <Route path="payouts" element={<Payouts />} />
             {/* vendor pages */}
           </Route>
           <Route path="/customer" element={<PrivateRoute><CustomerLayout /></PrivateRoute>}>

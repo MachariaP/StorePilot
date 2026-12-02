@@ -37,3 +37,14 @@ class PayoutRuleTests(VendorTestCase):
         self.client.force_login(User.objects.create_superuser(username='a', email='a@a.com'))
         self.assertContains(self.client.get('/admin/vendor/vendor/'), 'Ready to pay')
         self.assertEqual(self.client.get('/admin/vendor/payout/').status_code, 200)
+
+
+class PayoutListTests(VendorTestCase):
+    def test_i_see_only_my_money(self):
+        self.assertEqual(self.get('vendor/payouts/').json()['waiting'], '210.00')
+        CartOrderItem.objects.update(delivery_status='delivered')
+        create_payout(self.shop)
+        data = self.get('vendor/payouts/').json()
+        self.assertEqual((data['ready'], [p['amount'] for p in data['history']]), ('0.00', ['210.00']))
+        self.assertEqual(self.get('vendor/payouts/', self.rival).json()['history'], [])
+        self.assertEqual(self.get('vendor/payouts/', self.shopper).status_code, 403)

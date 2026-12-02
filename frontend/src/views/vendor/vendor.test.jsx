@@ -22,6 +22,7 @@ import Rows from './Rows'
 
 
 import DeliveryForm from './DeliveryForm'
+import { PayoutView } from './Payouts'
 // imports
 
 const render = (element) => renderToStaticMarkup(<MemoryRouter>{element}</MemoryRouter>)
@@ -139,4 +140,9 @@ test('a product can be deleted', () => {
 test('the delivery form starts with the saved state', () => {
   const html = render(<DeliveryForm order={{ oid: 'a', items: [{ delivery_status: 'shipped', tracking_number: 'T1' }] }} />)
   for (const text of ['value="T1"', 'value="shipped" selected', 'Courier']) expect(html).toContain(text)
+})
+
+test('shows what is waiting, ready and sent', () => {
+  const html = render(<PayoutView data={{ waiting: '10.00', ready: '20.00', history: [{ id: 1, amount: '30.00', status: 'paid', reference: 'QX9', date: '2026-12-02T10:00:00Z' }] }} />)
+  for (const text of ['Waiting for delivery', '20.00', 'QX9', 'Sent']) expect(html).toContain(text)
 })
