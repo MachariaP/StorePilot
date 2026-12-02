@@ -98,11 +98,11 @@ class ProductSerializer(ReadOnlySerializer):
         ]
 
     def get_gallery(self, product):
-        images = product.gallery.filter(active=True)
+        images = [image for image in product.gallery.all() if image.active]  # uses the prefetch
         return GallerySerializer(images, many=True, context=self.context).data
 
     def get_rating_count(self, product):
-        return product.reviews.filter(active=True).count()
+        return sum(review.active for review in product.reviews.all())
 
 
 class CartSerializer(ReadOnlySerializer):

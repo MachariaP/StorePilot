@@ -302,3 +302,11 @@ Default pictures `vendor.jpg`, `category.jpg` and `product.jpg` still have to be
 | FAQ, review and coupon data in full | Asker emails, reviewer accounts and coupon users left out | Privacy |
 
 Order data includes contact details: the views must only return it to the buyer or the vendors involved.
+
+## Lecture 42: Category and Product Lists
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Lists every category and product | Only active categories and published products | Drafts must stay private |
+| One database query per related item | Related data loaded together | The list stays fast as the shop grows |
+| Explains `depth` | Nesting is explicit (lecture 41) | |
