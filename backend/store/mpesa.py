@@ -1,7 +1,7 @@
 """M-Pesa "STK push" (Safaricom Daraja): a payment prompt on the buyer's phone.
 
-Safaricom's callbacks are not signed, so they are ignored: an order is only marked paid after
-asking Safaricom about the request ID stored on it.
+Safaricom's callbacks are not signed, so their contents are not believed: they only prompt a check.
+An order is only marked paid after asking Safaricom about the request ID stored on it.
 """
 import base64
 import logging

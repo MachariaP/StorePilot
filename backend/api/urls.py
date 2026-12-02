@@ -48,6 +48,8 @@ urlpatterns = [
     path('vendor/shop/', vendor_views.ShopSettingsAPIView.as_view()),
     path('shop/<slug:slug>/', vendor_views.ShopAPIView.as_view()),
     path('shop/<slug:slug>/products/', vendor_views.ShopProductsAPIView.as_view()),
+    path('stripe-webhook/', store_views.StripeWebhookAPIView.as_view()),
+    path('payment-callback/', store_views.MpesaCallbackAPIView.as_view()),
     path('orders/', store_views.CreateOrderAPIView.as_view()),
     path('category/', store_views.CategoryListAPIView.as_view()),
     path('products/', store_views.ProductListAPIView.as_view()),

@@ -72,3 +72,9 @@ The hosted database starts empty. Do not point your own computer at it for every
 - [ ] Run through [todo/setup-and-testing.md](todo/setup-and-testing.md) on the live site, still with **test** payment keys.
 - [ ] Finish [todo/before-launch.md](todo/before-launch.md) before real customers or money.
 - [ ] Once HTTPS works everywhere, raise `DJANGO_HSTS_SECONDS` (for example to `31536000`).
+
+## 7. Never lose a payment
+
+- [ ] In Stripe, add a webhook for `checkout.session.completed` pointing to `https://YOUR-API/api/v1/stripe-webhook/`, and set `STRIPE_WEBHOOK_SECRET`.
+- [ ] Set `MPESA_CALLBACK_URL` to `https://YOUR-API/api/v1/payment-callback/`.
+- [ ] Schedule `python manage.py reconcile_payments` every 5 minutes (a Railway cron service), with the same settings as the API.

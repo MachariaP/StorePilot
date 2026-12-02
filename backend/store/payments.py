@@ -1,10 +1,12 @@
 """Payments: Stripe's hosted card page and M-Pesa prompts. The amount always comes from the order."""
 import logging
+from datetime import timedelta
 
 import stripe
 from django.conf import settings
 from django.db import transaction
-from rest_framework.exceptions import ValidationError
+from django.utils import timezone
+from rest_framework.exceptions import APIException, ValidationError
 
 from . import mpesa
 from .errors import PaymentError, PaymentsOff
@@ -173,3 +175,21 @@ def verify_payment(order, session_id):
         raise ValidationError({'session_id': 'This payment does not match the order. Please contact us.'})
     _mark_paid(order)
     return 'paid'
+
+
+def reconcile(days=30):
+    """Ask Stripe and Safaricom about unpaid orders that had a payment started. Returns how many were paid."""
+    waiting = (CartOrder.objects.filter(payment_status=CartOrder.PaymentStatus.PENDING,
+                                        date__gte=timezone.now() - timedelta(days=days))
+               .exclude(mpesa_request_id='', stripe_session_id=''))
+    paid = 0
+    for order in waiting:
+        try:
+            if order.mpesa_request_id:
+                result = check_mpesa(order)
+            else:
+                result = verify_payment(order, order.stripe_session_id)
+            paid += result == 'paid'
+        except APIException:  # one order's problem must not stop the others
+            logger.exception('Could not check order %s', order.oid)
+    return paid

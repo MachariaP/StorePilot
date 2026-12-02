@@ -21,7 +21,13 @@ def reply(data, ok=True):
 
 @override_settings(MPESA_CONSUMER_KEY='k', MPESA_CONSUMER_SECRET='s', MPESA_SHORTCODE='174379',
                    MPESA_PASSKEY='p', MPESA_CALLBACK_URL='https://shop.test/cb', SERVICE_FEE_PERCENT='10')
-class MpesaTests(TestCase):
+class MpesaFixture(TestCase):
+    def sent(self):
+        return reply(SENT)
+
+    def answer(self, code):
+        return reply({'ResultCode': code})
+
     def setUp(self):
         cache.clear()
         vendor = Vendor.objects.create(user=User.objects.create_user(username='v', email='v@a.com'), name='Shop')
@@ -44,6 +50,10 @@ class MpesaTests(TestCase):
     def check(self):
         return self.client.post(f'/api/v1/mpesa/{self.oid}/status/')
 
+
+@override_settings(MPESA_CONSUMER_KEY='k', MPESA_CONSUMER_SECRET='s', MPESA_SHORTCODE='174379',
+                   MPESA_PASSKEY='p', MPESA_CALLBACK_URL='https://shop.test/cb', SERVICE_FEE_PERCENT='10')
+class MpesaTests(MpesaFixture):
     def test_prompts_for_whole_shillings_and_marks_paid_once(self):
         response, post = self.call(self.pay, reply(SENT))
         self.assertEqual(response.json(), {'status': 'sent'})
