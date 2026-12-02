@@ -78,3 +78,12 @@ export const setUser = async () => {
   if (!access || isAccessTokenExpired(access)) await refreshTokens()
   else setAuthUser(access, refresh)
 }
+
+export const requestPasswordReset = async (email) => {
+  try {
+    const { data } = await apiInstance.post('user/password-reset/', { email })
+    return { data, error: null }
+  } catch (error) {
+    return { data: null, error: errorFrom(error) }
+  }
+}

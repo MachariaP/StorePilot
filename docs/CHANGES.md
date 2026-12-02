@@ -207,3 +207,11 @@ The wrapper and private route are connected to pages in Section 9.
 | Six-character code stored in a new `otp` field, no expiry | Django's signed reset token: one hour, single use, nothing stored | A short code can be guessed |
 | Link printed with `print` | Sent through Django email, printed in the terminal for now | A real email service only needs settings |
 | No limit | 5 requests per hour per visitor | Prevents email flooding |
+
+## Lecture 32: Forgot Password Page
+
+The video would not load, so this page was built from what lectures 31 and 34 say about it. Compare it with the video when it plays.
+
+| Video (as described later) | StorePilot | Why |
+|---|---|---|
+| Alerts, including "email does not exist" | One on-page message for every email | Matches the safer API |
