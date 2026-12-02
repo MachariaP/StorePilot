@@ -224,3 +224,10 @@ The video would not load, so this page was built from what lectures 31 and 34 sa
 | No password rules | Django's password rules | |
 | Missing user answers with a server error (500) | Clear "invalid or expired" answer (400) | |
 | Existing sessions stay signed in | All refresh tokens revoked | Locks out anyone using the old password |
+
+## Lecture 34: New Password Page
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Form data with `otp` and `uidb64` | JSON with `uidb64` and `token` | Matches the safer API |
+| Alerts | Messages on the page, and a note on the login page after success | |

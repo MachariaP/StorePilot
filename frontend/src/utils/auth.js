@@ -87,3 +87,13 @@ export const requestPasswordReset = async (email) => {
     return { data: null, error: errorFrom(error) }
   }
 }
+
+export const changePassword = async (uidb64, token, password) => {
+  try {
+    const { data } = await apiInstance.post('user/password-change/', { uidb64, token, password })
+    logout() // the server has revoked every session
+    return { data, error: null }
+  } catch (error) {
+    return { data: null, error: errorFrom(error) }
+  }
+}
