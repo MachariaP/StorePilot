@@ -490,3 +490,11 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 |---|---|---|
 | Remove link with `#` | A button | It performs an action, not navigation |
 | Failures only logged | Message on the line | |
+
+## Lecture 66: Shipping Details
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Seven separate states and a `switch` | One object updated by field name | Much less code |
+| "Proceed to checkout" logs to the console | Button disabled and labelled "coming soon" | Orders are built in the next section |
+| Coupon box on the page | Added with the coupon section | |
