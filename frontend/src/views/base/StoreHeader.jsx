@@ -8,6 +8,7 @@ import SearchBox from './SearchBox'
 const StoreHeader = () => {
   const loggedIn = useAuthStore((state) => state.isLoggedIn())
   const userId = useAuthStore((state) => state.allUserData?.user_id)
+  const hasShop = useAuthStore((state) => state.allUserData?.vendor_id > 0)
   const count = useCartStore((state) => state.count)
   const refresh = useCartStore((state) => state.refresh)
   const [open, setOpen] = useState(false)
@@ -20,6 +21,7 @@ const StoreHeader = () => {
   const links = loggedIn
     ? [['/customer/account', 'My account', 'fa-user'], ['/logout', 'Log out', 'fa-right-from-bracket']]
     : [['/login', 'Log in', 'fa-right-to-bracket'], ['/register', 'Register', 'fa-user-plus']]
+  if (hasShop) links.unshift(['/vendor/dashboard', 'My shop', 'fa-store'])
   links.unshift(['/cart', 'Cart', 'fa-cart-shopping'])
 
   return (

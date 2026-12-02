@@ -9,6 +9,8 @@ import Register from './views/auth/Register'
 import StoreFooter from './views/base/StoreFooter'
 import StoreHeader from './views/base/StoreHeader'
 import Account from './views/customer/Account'
+import Dashboard from './views/vendor/Dashboard'
+import VendorLayout from './views/vendor/VendorLayout'
 import CustomerLayout from './views/customer/CustomerLayout'
 import Invoice from './views/customer/Invoice'
 import Notifications from './views/customer/Notifications'
@@ -35,6 +37,10 @@ function App() {
           <Route path="/cart" element={<Cart />} />
           <Route path="/checkout/:orderId" element={<Checkout />} />
           <Route path="/payment-success/:orderId" element={<PaymentSuccess />} />
+          <Route path="/vendor" element={<PrivateRoute><VendorLayout /></PrivateRoute>}>
+            <Route path="dashboard" element={<Dashboard />} />
+            {/* vendor pages */}
+          </Route>
           <Route path="/customer" element={<PrivateRoute><CustomerLayout /></PrivateRoute>}>
             <Route path="account" element={<Account />} />
             <Route path="orders" element={<Orders />} />
