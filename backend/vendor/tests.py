@@ -191,3 +191,13 @@ class ProductWriteTests(VendorTestCase):
         cup.refresh_from_db()
         self.assertEqual((cup.title, cup.gallery.count()), ('Big cup', 5))
         self.assertEqual(self.get(url).json()['title'], 'Big cup')
+
+    def test_deletes_only_my_unsold_product(self):
+        self.create()
+        cup = Product.objects.get(title='Cup')
+        self.assertEqual(self.send('delete', f'vendor/products/{cup.pid}/', user=self.rival).status_code, 404)
+        self.assertEqual(self.send('delete', f'vendor/products/{cup.pid}/').status_code, 204)
+        sold = self.send('delete', f'vendor/products/{self.mug.pid}/')
+        self.assertEqual(sold.status_code, 400)
+        self.assertIn('Disabled', sold.content.decode())
+        self.assertTrue(Product.objects.filter(pk=self.mug.pk).exists())

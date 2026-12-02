@@ -7,7 +7,7 @@ A multi-vendor online store with a Django REST backend and a React frontend. Wor
 - Sign-in by email, with a profile created for every user
 - Home page listing products and categories, and a page for each product
 - A cart: add from either page, change quantities, remove items, see totals, create an order, review it at checkout, apply a coupon and pay by M-Pesa or by card through Stripe (each needs its own test keys, see `backend/.env.example`)
-- Vendor area for shop owners: figures and charts, their products and sales, earnings, coupons, review replies, notifications, shop settings, and a public shop page (adding products comes next)
+- Vendor area for shop owners: figures and charts, their products and sales, earnings, coupons, review replies, notifications, shop settings, and a public shop page including adding, editing and deleting products
 - Customer account: paid orders and invoices, wishlist, notifications and profile settings
 - Product search from the header
 - Product reviews: signed-in shoppers write them, and they appear once approved in the admin

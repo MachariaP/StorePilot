@@ -2,12 +2,14 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useCurrencyStore } from '../../store/currency'
 import { money } from '../../utils/money'
+import { send } from '../../utils/send'
+import { notify } from '../../utils/toast'
 import useGet from '../../utils/useGet'
 import Loaded from '../Loaded'
 
 const STATUSES = [['', 'All'], ['published', 'Published'], ['draft', 'Draft'], ['in_review', 'In review'], ['disabled', 'Disabled']]
 
-export const ProductTable = ({ products }) => {
+export const ProductTable = ({ products, onDelete }) => {
   const currency = useCurrencyStore((state) => state.currency)
   if (products.length === 0) return <p>No products here.</p>
   return (
@@ -28,6 +30,10 @@ export const ProductTable = ({ products }) => {
                   aria-label={`Edit ${product.title}`}>
                   <i className="fa-solid fa-pen" aria-hidden="true" />
                 </Link>
+                <button type="button" className="btn btn-sm btn-outline-danger ms-1" aria-label={`Delete ${product.title}`}
+                  onClick={() => onDelete?.(product)}>
+                  <i className="fa-solid fa-trash" aria-hidden="true" />
+                </button>
               </td>
             </tr>
           ))}
@@ -40,6 +46,17 @@ export const ProductTable = ({ products }) => {
 const Products = () => {
   const [status, setStatus] = useState('')
   const products = useGet(`vendor/products/?status=${status}`, { auth: true })
+  const [error, setError] = useState(null)
+
+  const remove = async (product) => {
+    if (!window.confirm(`Delete ${product.title}? This cannot be undone.`)) return
+    const result = await send('delete', `vendor/products/${product.pid}/`, undefined, 'Could not delete the product.')
+    setError(result.error)
+    if (!result.error) {
+      notify('Product deleted')
+      products.reload()
+    }
+  }
 
   return (
     <>
@@ -48,7 +65,8 @@ const Products = () => {
         onChange={(event) => setStatus(event.target.value)}>
         {STATUSES.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
       </select>
-      <Loaded result={products} what="your products">{(data) => <ProductTable products={data} />}</Loaded>
+      {error && <p role="alert" className="alert alert-danger">{error}</p>}
+      <Loaded result={products} what="your products">{(data) => <ProductTable products={data} onDelete={remove} />}</Loaded>
     </>
   )
 }
