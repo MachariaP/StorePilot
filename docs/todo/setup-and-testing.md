@@ -49,6 +49,11 @@ Until then, emails are printed in the Django server terminal.
 
 - [ ] Write a review while signed in, approve it in the admin and see it on the product page.
 
+## Customer account
+
+- [ ] After a real payment, the order, invoice and notification appear under **My account**.
+- [ ] Print an invoice to PDF.
+
 ## Full journey in the browser
 
 - [ ] As a guest: browse, add to cart, create an order, apply a coupon, pay.

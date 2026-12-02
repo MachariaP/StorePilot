@@ -10,6 +10,7 @@ import StoreFooter from './views/base/StoreFooter'
 import StoreHeader from './views/base/StoreHeader'
 import Account from './views/customer/Account'
 import CustomerLayout from './views/customer/CustomerLayout'
+import Invoice from './views/customer/Invoice'
 import Notifications from './views/customer/Notifications'
 import OrderDetail from './views/customer/OrderDetail'
 import Orders from './views/customer/Orders'
@@ -38,6 +39,7 @@ function App() {
             <Route path="account" element={<Account />} />
             <Route path="orders" element={<Orders />} />
             <Route path="orders/:orderId" element={<OrderDetail />} />
+            <Route path="orders/:orderId/invoice" element={<Invoice />} />
             <Route path="wishlist" element={<Wishlist />} />
             <Route path="notifications" element={<Notifications />} />
             <Route path="settings" element={<Settings />} />

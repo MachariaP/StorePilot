@@ -800,3 +800,10 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | The stored picture compared to decide whether to send it | Sent only when a new file is chosen | |
 | Page reloaded after saving | The profile refreshes in place | |
 | Email shown in a read-only box | Email and mobile shown as text | Neither is changed here |
+
+## Lecture 105: Invoices
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Instructor's invoice template and stylesheet | A plain Bootstrap invoice that prints without the site menus | |
+| No way to download | "Print or save as PDF" from the browser | No PDF library needed |

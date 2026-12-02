@@ -40,6 +40,7 @@ export const OrderTable = ({ orders }) => {
               <td className="text-end">{money(order.total, currency)}</td>
               <td className="text-end text-nowrap">
                 <Link className="btn btn-sm btn-outline-primary" to={`/customer/orders/${order.oid}`}>View</Link>
+                <Link className="btn btn-sm btn-outline-secondary ms-1" to={`/customer/orders/${order.oid}/invoice`}>Invoice</Link>
               </td>
             </tr>
           ))}
