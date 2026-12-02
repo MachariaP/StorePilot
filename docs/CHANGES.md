@@ -581,3 +581,11 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 |---|---|---|
 | Adds the `environs` package | Keeps `python-dotenv`, already in use since setup | Same result, no second package |
 | Publishable and secret keys | Secret key only | Stripe hosts the payment page, so the site never needs the publishable key |
+
+## Lecture 76: Paying with Stripe in React
+
+| Video | StorePilot | Why |
+|---|---|---|
+| A form posted straight to the API | A button that asks the API for the payment page, then goes there | Members stay recognised |
+| Server address added as a second constant | The existing API client | |
+| Pay button on every order | Only on unpaid orders; paid orders also lose the change link | |
