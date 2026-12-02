@@ -11,7 +11,7 @@ from rest_framework_simplejwt.authentication import JWTAuthentication
 from .cart import price_line
 from .models import Cart, CartOrder, Category, Product
 from .orders import apply_coupon, place_order
-from .payments import start_payment
+from .payments import start_payment, verify_payment
 from .serializers import (
     ApplyCouponSerializer,
     CartInputSerializer,
@@ -20,6 +20,7 @@ from .serializers import (
     CategorySerializer,
     OrderInputSerializer,
     ProductSerializer,
+    VerifyPaymentSerializer,
 )
 
 
@@ -184,3 +185,25 @@ class StripeCheckoutAPIView(generics.GenericAPIView):
 
     def post(self, request, oid):
         return Response({'url': start_payment(get_object_or_404(visible_orders(request.user), oid=oid))})
+
+
+class PaymentSuccessAPIView(generics.GenericAPIView):
+    """Confirm a payment after the shopper returns from Stripe: POST order_id, session_id."""
+
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [AllowAny]
+    serializer_class = VerifyPaymentSerializer
+    messages = {
+        'paid': 'Payment successful.',
+        'already_paid': 'This order is already paid.',
+        'unpaid': 'Your payment has not gone through.',
+        'cancelled': 'This payment was cancelled.',
+    }
+
+    def post(self, request):
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        data = serializer.validated_data
+        order = get_object_or_404(visible_orders(request.user), oid=data['order_id'])
+        result = verify_payment(order, data['session_id'])
+        return Response({'status': result, 'message': self.messages[result]})

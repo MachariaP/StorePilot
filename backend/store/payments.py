@@ -82,3 +82,26 @@ def start_payment(order):
     order.stripe_session_id = session.id
     order.save(update_fields=['stripe_session_id'])
     return session.url
+
+
+@transaction.atomic
+def verify_payment(order, session_id):
+    """Ask Stripe, never the browser, whether this order has been paid. Returns a short status."""
+    order = CartOrder.objects.select_for_update().get(pk=order.pk)
+    if order.payment_status == CartOrder.PaymentStatus.PAID:
+        return 'already_paid'
+    # Only the page made for this order as it stands now counts
+    if order.payment_status != CartOrder.PaymentStatus.PENDING or session_id != order.stripe_session_id:
+        raise ValidationError({'session_id': 'This payment does not match the order.'})
+    session = _stripe(stripe.checkout.Session.retrieve, session_id)
+    if session.status == 'expired':
+        return 'cancelled'
+    if session.payment_status != 'paid':
+        return 'unpaid'
+    if (session.client_reference_id, session.amount_total, session.currency) != (
+            order.oid, int(order.total * 100), CURRENCY):
+        logger.error('Stripe session %s does not match order %s', session_id, order.oid)
+        raise ValidationError({'session_id': 'This payment does not match the order. Please contact us.'})
+    order.payment_status = CartOrder.PaymentStatus.PAID
+    order.save(update_fields=['payment_status'])
+    return 'paid'
