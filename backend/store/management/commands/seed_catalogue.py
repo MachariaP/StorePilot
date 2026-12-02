@@ -90,7 +90,8 @@ class Command(BaseCommand):
                     category.save()
                 seen[item['noun']] = seen.get(item['noun'], 0) + 1
                 name = f"{['Classic', 'Premium', 'Everyday', 'Compact'][(seen[item['noun']] - 1) % 4]} {item['noun']}"
-                price = Decimal(item['price'] * (10 + 4 * (seen[item['noun']] - 1)) // 10)
+                step = 0 if 'title' in item else seen[item['noun']] - 1  # items with their own name keep their price
+                price = Decimal(item['price'] * (10 + 4 * step) // 10)
                 name = item.get('title', name)
                 product = Product.objects.create(
                     title=name, slug=f'{PREFIX}{slugify(title)}-{index}', category=category,
