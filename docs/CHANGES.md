@@ -329,3 +329,12 @@ Order data includes contact details: the views must only return it to the buyer 
 | Rating field made nullable to fix a crash | Not needed | The rating has a default and is calculated |
 | Dashboard placeholder kept as a file | Removed; products are the home page | |
 | Add-to-cart controls in the template | Added with the cart lectures | No buttons that do nothing |
+
+## Lecture 45: Product Detail Page
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Separate state copies for gallery, specifications, sizes and colours | Read from the product | Nothing to keep in step |
+| Specifications list and sizes left as homework | Done | |
+| Size and colour buttons that do nothing yet | Shown as information until the cart lectures | |
+| No handling for a missing product | "This product is not available" | |
