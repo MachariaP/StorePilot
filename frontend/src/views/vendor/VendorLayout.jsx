@@ -8,6 +8,7 @@ export const LINKS = [
   ['reviews', 'Reviews', 'fa-star'],
   ['coupons', 'Coupons', 'fa-ticket'],
   ['notifications', 'Notifications', 'fa-bell'],
+  ['profile', 'Profile', 'fa-user'],
   // vendor links
 ]
 
