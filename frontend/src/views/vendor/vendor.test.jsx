@@ -9,6 +9,7 @@ import { ProductTable } from './Products'
 import { SaleView } from './OrderDetail'
 import { SalesTable } from './Orders'
 import { EarningsView } from './Earnings'
+import { ReviewReply } from './Reviews'
 // imports
 
 const render = (element) => renderToStaticMarkup(<MemoryRouter>{element}</MemoryRouter>)
@@ -48,4 +49,9 @@ test('shows my sales and what I earn', () => {
 test('shows earnings by month', () => {
   const html = render(<EarningsView data={{ last_30_days: '5.00', total: '210.00', months: [{ month: '2026-12', sales: 2, total: '210.00' }] }} />)
   for (const text of ['Last 30 days', '210.00', '2026-12']) expect(html).toContain(text)
+})
+
+test('a review can be answered and says when it is not public', () => {
+  const html = render(<ReviewReply review={{ id: 1, product: 'Mug', rating: 2, writer: 'Ann', review: 'Ok', reply: 'Sorry', active: false }} />)
+  for (const text of ['Awaiting approval', 'value="Sorry"', 'Reply to Ann']) expect(html).toContain(text)
 })
