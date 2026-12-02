@@ -32,6 +32,9 @@ class AdminTests(TestCase):
 
 
 class LoginTests(TestCase):
+    def setUp(self):
+        cache.clear()  # rate-limit counters
+
     def test_login_and_refresh_rotation(self):
         password = 'a-long-test-passphrase'
         get_user_model().objects.create_user(username='lee', email='lee@a.com', password=password)
@@ -45,6 +48,9 @@ class LoginTests(TestCase):
 
 
 class RegisterApiTests(TestCase):
+    def setUp(self):
+        cache.clear()  # rate-limit counters
+
     def test_register_then_log_in(self):
         password = 'a-long-test-passphrase'
         data = {'full_name': 'Rae', 'email': 'rae@a.com', 'phone': '0700',
@@ -140,3 +146,17 @@ class DatabaseSettingsTests(SimpleTestCase):
         self.assertIn('sqlite', load_settings()['db'])
         hosted = load_settings(DATABASE_URL='postgresql://u:p@db.test/n', DJANGO_SECRET_KEY='x' * 50)
         self.assertEqual((hosted['db'], hosted['debug']), ('django.db.backends.postgresql', False))
+
+
+class LoginLimitTests(TestCase):
+    def setUp(self):
+        cache.clear()
+
+    def test_guessing_is_slowed_down(self):
+        codes = [self.client.post('/api/v1/user/token/', {'email': 'x@a.com', 'password': 'no'}).status_code
+                 for _ in range(11)]
+        self.assertEqual((codes[0], codes[-1]), (401, 429))
+
+    def test_registrations_are_limited(self):
+        codes = [self.client.post('/api/v1/user/register/', {}).status_code for _ in range(11)]
+        self.assertEqual((codes[0], codes[-1]), (400, 429))
