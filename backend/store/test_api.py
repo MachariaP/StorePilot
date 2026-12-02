@@ -26,3 +26,8 @@ class CatalogApiTests(TestCase):
             Product.objects.create(title=f'More {n}', vendor=self.vendor)
         with self.assertNumQueries(6):
             self.client.get('/api/v1/products/')
+
+    def test_one_product_by_slug_and_drafts_stay_hidden(self):
+        self.assertEqual(self.client.get('/api/v1/products/live/').json()['title'], 'Live')
+        for slug in (self.draft.slug, 'missing'):
+            self.assertEqual(self.client.get(f'/api/v1/products/{slug}/').status_code, 404)

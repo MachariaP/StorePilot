@@ -5,6 +5,7 @@ A multi-vendor online store with a Django REST backend and a React frontend. Wor
 ## What works today
 
 - Sign-in by email, with a profile created for every user
+- Public API for categories and products
 - Store data (managed in the admin; no shop pages yet): vendors, categories, products, carts, orders, reviews, FAQs, wishlists, notifications and coupons
 - API registration, login and token refresh (JWT)
 - Interactive API documentation (Swagger)
@@ -37,6 +38,12 @@ Interactive API docs: <http://127.0.0.1:8000/>.
 | `/api/v1/user/token/refresh/` | Renew tokens |
 | `/api/v1/user/password-reset/` | Request a reset link (5 per hour) |
 | `/api/v1/user/password-change/` | Set a new password using the link |
+
+| API endpoint (GET) | Returns |
+|---|---|
+| `/api/v1/category/` | Active categories |
+| `/api/v1/products/` | Published products |
+| `/api/v1/products/<slug>/` | One published product |
 
 No email service is set up yet: **reset links are printed in the backend terminal.**
 

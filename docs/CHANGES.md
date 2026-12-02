@@ -310,3 +310,10 @@ Order data includes contact details: the views must only return it to the buyer 
 | Lists every category and product | Only active categories and published products | Drafts must stay private |
 | One database query per related item | Related data loaded together | The list stays fast as the shop grows |
 | Explains `depth` | Nesting is explicit (lecture 41) | |
+
+## Lecture 43: Product Detail
+
+| Video | StorePilot | Why |
+|---|---|---|
+| `get_object` override with `Product.objects.get(slug=...)` | `lookup_field = 'slug'` | A missing slug gives "not found" instead of a server error |
+| Any product can be opened | Published products only | Drafts must stay private |
