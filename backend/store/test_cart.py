@@ -1,12 +1,12 @@
 from decimal import Decimal
 
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from rest_framework_simplejwt.tokens import RefreshToken
 
 from userauths.models import User
 from vendor.models import Vendor
 
-from .models import Cart, Product, Size
+from .models import Cart, Product, Size, Tax
 
 CART = 'c' * 32
 
@@ -46,3 +46,12 @@ class CartApiTests(TestCase):
         token = RefreshToken.for_user(self.buyer).access_token
         mine = self.client.get(f'/api/v1/cart/?cart_id={CART}', HTTP_AUTHORIZATION=f'Bearer {token}').json()
         self.assertEqual(Decimal(mine[0]['subtotal']), 200)
+
+    @override_settings(SERVICE_FEE_PERCENT='10')
+    def test_tax_and_service_fee_are_percentages_of_the_subtotal(self):
+        Tax.objects.create(country='Kenya', rate=16)
+        self.add(country='kenya')
+        line = Cart.objects.get()
+        self.assertEqual((line.tax_fee, line.service_fee, line.total), (32, 20, Decimal('272.00')))
+        self.add(country='Atlantis')  # no rate recorded
+        self.assertEqual(Cart.objects.get().tax_fee, 0)
