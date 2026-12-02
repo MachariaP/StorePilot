@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from store.models import CartOrder, CartOrderItem, Coupon, Review
+from store.models import CartOrder, CartOrderItem, Coupon, Notification, Review
 
 
 class VendorItemSerializer(serializers.ModelSerializer):
@@ -65,3 +65,13 @@ class VendorCouponSerializer(serializers.ModelSerializer):
         if taken.exclude(pk=getattr(self.instance, 'pk', None)).exists():
             raise serializers.ValidationError('You already have a coupon with this code.')
         return code
+
+
+class VendorNotificationSerializer(serializers.ModelSerializer):
+    oid = serializers.CharField(source='order.oid', default=None)
+    item = serializers.CharField(source='order_item.product.title', default=None)
+    qty = serializers.IntegerField(source='order_item.qty', default=None)
+
+    class Meta:
+        model = Notification
+        fields = ['id', 'oid', 'item', 'qty', 'seen', 'date']

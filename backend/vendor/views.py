@@ -9,10 +9,15 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework_simplejwt.authentication import JWTAuthentication
 
-from store.models import CartOrder, CartOrderItem, Coupon, Product, Review
+from store.models import CartOrder, CartOrderItem, Coupon, Notification, Product, Review
 from store.serializers import ProductSerializer
 
-from .serializers import VendorCouponSerializer, VendorOrderSerializer, VendorReviewSerializer
+from .serializers import (
+    VendorCouponSerializer,
+    VendorNotificationSerializer,
+    VendorOrderSerializer,
+    VendorReviewSerializer,
+)
 
 # What a vendor earns from a line: goods and shipping, less their own coupon. Tax and the fee are not theirs
 EARNED = F('subtotal') + F('shipping_amount') - F('saved')
@@ -142,3 +147,27 @@ class CouponListAPIView(MyCoupons, generics.ListCreateAPIView):
 
 class CouponDetailAPIView(MyCoupons, generics.RetrieveUpdateDestroyAPIView):
     pass
+
+
+class NotificationListAPIView(MyShop, generics.GenericAPIView):
+    """Counts of my notifications, with the unread ones."""
+
+    def get(self, request):
+        mine = Notification.objects.filter(vendor=self.shop)
+        unread = mine.filter(seen=False).select_related('order', 'order_item__product')
+        total = mine.count()
+        return Response({'total': total, 'unread': len(unread), 'read': total - len(unread),
+                         'notifications': VendorNotificationSerializer(unread, many=True).data})
+
+
+class NotificationSeenAPIView(MyShop, generics.GenericAPIView):
+    serializer_class = serializers.Serializer
+
+    def get_queryset(self):
+        return Notification.objects.filter(vendor=self.shop)
+
+    def post(self, request, pk):
+        notification = self.get_object()
+        notification.seen = True
+        notification.save(update_fields=['seen'])
+        return Response({'message': 'Marked as read.'})
