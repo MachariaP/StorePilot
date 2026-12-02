@@ -3,6 +3,7 @@ import logging
 import os
 import subprocess
 import sys
+from io import StringIO
 from unittest.mock import patch
 from urllib.parse import parse_qs, urlsplit
 
@@ -10,6 +11,7 @@ from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.core import mail
 from django.core.cache import cache
+from django.core.management import CommandError, call_command
 from django.db import DatabaseError
 from django.test import SimpleTestCase, TestCase
 
@@ -250,3 +252,25 @@ class SharedCacheTests(SimpleTestCase):
         self.assertEqual(load_settings()['cache'], 'memory')
         hosted = load_settings(DJANGO_ALLOWED_HOSTS='a.test', DJANGO_SECRET_KEY='x' * 50)
         self.assertIn('DatabaseCache', hosted['cache'])
+
+
+class CheckServicesTests(TestCase):
+    def run_check(self, **options):
+        out = StringIO()
+        call_command('check_services', stdout=out, **options)
+        return out.getvalue()
+
+    def test_reports_missing_services_and_sends_a_test_email(self):
+        text = self.run_check(email='me@a.com')
+        for line in ('Stripe: not set up', 'M-Pesa: not set up', 'S3 storage: not set up', 'Email: OK'):
+            self.assertIn(line, text)
+        self.assertEqual(mail.outbox[0].to, ['me@a.com'])
+
+    def test_a_refused_key_fails_without_showing_it(self):
+        out = StringIO()
+        with self.settings(STRIPE_SECRET_KEY='sk_test_hidden'), \
+                patch('stripe.Balance.retrieve', side_effect=RuntimeError('sk_test_hidden')), \
+                self.assertRaises(CommandError):
+            call_command('check_services', stdout=out)
+        self.assertIn('Stripe: FAILED (RuntimeError)', out.getvalue())
+        self.assertNotIn('hidden', out.getvalue())

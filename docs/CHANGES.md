@@ -1078,3 +1078,4 @@ StorePilot's own design with the same layout as the course demo, on Bootstrap, w
 | Tests, build, migration and security checks run on GitHub for every change to `main` and every pull request | Nothing ran automatically |
 | A health address, logging, error emails to `ERROR_EMAIL`, and a crash screen on the website | Failures went unnoticed and could leave a blank page |
 | Rate limits stored in the database when hosted; a backup script | Each process counted separately, and there was no way to copy the data |
+| `check_services` command | Shows whether payment, storage and email settings are accepted, before trying them as a shopper |
