@@ -159,7 +159,7 @@ FRONTEND_URL = os.environ.get('FRONTEND_URL', 'http://localhost:5173')
 PASSWORD_RESET_TIMEOUT = 60 * 60  # reset links last one hour
 
 REST_FRAMEWORK = {
-    'DEFAULT_THROTTLE_RATES': {'password_reset': '5/hour'},
+    'DEFAULT_THROTTLE_RATES': {'password_reset': '5/hour', 'coupon': '30/hour'},
 }
 
 # Percentage of each cart line's subtotal charged to the buyer as the platform fee

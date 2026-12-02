@@ -29,6 +29,7 @@ Work to finish before real customers or a buyer use StorePilot.
 ## Product
 
 - [ ] **Reduce stock when an order is paid;** nothing does yet, so the last item can be sold twice.
+- [ ] **Confirm how coupons affect tax.** Tax and the service fee are charged on the price before the discount; check with an accountant.
 - [ ] **Delete abandoned unpaid orders** after a while; they hold names, phone numbers and addresses.
 - [ ] **Finish checkout.** Orders can be created and reviewed but not yet paid.
 - [ ] **Choose a location service for production,** or drop the button: the free OpenStreetMap lookup has strict usage limits. Mention it in the privacy policy.

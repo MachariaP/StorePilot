@@ -1,15 +1,18 @@
 from django.db import transaction
 from django.db.models import Q, Sum
+from django.shortcuts import get_object_or_404
 from rest_framework import generics, status
 from rest_framework.exceptions import PermissionDenied
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
+from rest_framework.throttling import ScopedRateThrottle
 from rest_framework_simplejwt.authentication import JWTAuthentication
 
 from .cart import price_line
 from .models import Cart, CartOrder, Category, Product
-from .orders import place_order
+from .orders import apply_coupon, place_order
 from .serializers import (
+    ApplyCouponSerializer,
     CartInputSerializer,
     CartOrderSerializer,
     CartSerializer,
@@ -129,6 +132,14 @@ class CreateOrderAPIView(generics.GenericAPIView):
         return Response({'message': 'Order created.', 'order_id': order.oid}, status=status.HTTP_201_CREATED)
 
 
+def visible_orders(user):
+    """A guest's order is open to whoever holds its unguessable ID, a member's only to that member."""
+    owner = Q(buyer__isnull=True)
+    if user.is_authenticated:
+        owner |= Q(buyer=user)
+    return CartOrder.objects.filter(owner)
+
+
 class CheckoutAPIView(generics.RetrieveAPIView):
     """One order: a guest's by its unguessable ID, a member's only for that member."""
 
@@ -138,10 +149,26 @@ class CheckoutAPIView(generics.RetrieveAPIView):
     lookup_field = 'oid'
 
     def get_queryset(self):
-        owner = Q(buyer__isnull=True)
-        if self.request.user.is_authenticated:
-            owner |= Q(buyer=self.request.user)
-        return CartOrder.objects.filter(owner).prefetch_related(
+        return visible_orders(self.request.user).prefetch_related(
             'vendor', 'items__product__category', 'items__product__vendor', 'items__product__gallery',
             'items__product__specifications', 'items__product__sizes', 'items__product__colors',
             'items__product__reviews')
+
+
+class CouponAPIView(generics.GenericAPIView):
+    """Apply a vendor's coupon to an order: POST order_id, coupon_code."""
+
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [AllowAny]
+    serializer_class = ApplyCouponSerializer
+    throttle_classes = [ScopedRateThrottle]  # codes must not be guessable by trying many
+    throttle_scope = 'coupon'
+
+    def post(self, request):
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        data = serializer.validated_data
+        order = get_object_or_404(visible_orders(request.user), oid=data['order_id'])
+        if apply_coupon(order, data['coupon_code']):
+            return Response({'message': 'Coupon activated.', 'icon': 'success'})
+        return Response({'message': 'A coupon is already applied.', 'icon': 'warning'})

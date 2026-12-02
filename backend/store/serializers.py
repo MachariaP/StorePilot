@@ -210,3 +210,8 @@ class OrderInputSerializer(serializers.Serializer):
     city = serializers.CharField(max_length=100)
     state = serializers.CharField(max_length=100)
     country = serializers.CharField(max_length=100)
+
+
+class ApplyCouponSerializer(serializers.Serializer):
+    order_id = serializers.CharField(max_length=22)
+    coupon_code = serializers.CharField(max_length=1000)
