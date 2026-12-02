@@ -699,3 +699,12 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | Search text pasted into the address | Encoded | `&` or `#` would cut the search short |
 | Product list page copied and trimmed | Both pages share one product grid | No duplicated code |
 | New results only after a reload (fixed on camera) | Results follow the address | |
+
+## Lecture 91: Cart Count in the Header
+
+| Video | StorePilot | Why |
+|---|---|---|
+| React context with a provider around the app | A small Zustand store, as the app already uses | No provider or prop wiring |
+| The same fetch copied into each page | Refreshed after adding to the cart and whenever the cart page loads | One place covers every add button |
+| Separate address when signed in, with the user ID | One request; the token says who is asking | |
+| Not refreshed on log in or out | Refreshed | The number follows the account |

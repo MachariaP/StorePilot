@@ -1,3 +1,4 @@
+import { useCartStore } from '../store/cart'
 import { getCartId } from './cartId'
 import createClient from './useAxios'
 
@@ -6,6 +7,7 @@ const get = async (path) => (await createClient().get(path, { params: { cart_id:
 
 export const fetchCart = async () => {
   const [lines, totals] = await Promise.all([get('cart/'), get('cart/totals/')])
+  useCartStore.setState({ count: lines.length }) // covers updates and removals on the cart page
   return { lines, totals }
 }
 
