@@ -17,7 +17,7 @@ from userauths.serializers import token_pair
 
 from .delivery import update_delivery
 from .models import Vendor
-from .payouts import EARNED
+from .payouts import EARNED, ready, to_recover, total, waiting
 from .serializers import (
     DeliveryInput,
     ProductInputSerializer,
@@ -266,3 +266,18 @@ class ShopRegisterAPIView(generics.GenericAPIView):
         serializer.save(user=request.user)
         return Response({'message': 'Your shop was created and is waiting for approval.', **token_pair(request.user)},
                         status=201)
+
+
+class PayoutListAPIView(MyShop, generics.GenericAPIView):
+    """What I am owed and what has been sent."""
+
+    serializer_class = serializers.Serializer
+
+    def get(self, request):
+        sent = self.shop.payouts.all()
+        return Response({
+            'waiting': money(total(waiting(self.shop))),
+            'ready': money(total(ready(self.shop)) - total(to_recover(self.shop))),
+            'history': [{'id': p.id, 'amount': money(p.amount), 'status': p.status, 'reference': p.reference,
+                         'date': p.date} for p in sent],
+        })

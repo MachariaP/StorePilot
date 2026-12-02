@@ -11,6 +11,7 @@ export const LINKS = [
   ['profile', 'Profile', 'fa-user'],
   ['shop', 'Shop settings', 'fa-gear'],
   ['products/new', 'Add product', 'fa-plus'],
+  ['payouts', 'Payouts', 'fa-money-bill-transfer'],
   // vendor links
 ]
 
