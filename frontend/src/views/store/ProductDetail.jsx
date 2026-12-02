@@ -6,6 +6,7 @@ import DeliveryCountry from './DeliveryCountry'
 import { Price } from './ProductCard'
 import ProductOptions from './ProductOptions'
 import ProductReviews from './ProductReviews'
+import WishlistButton from './WishlistButton'
 
 export const ProductView = ({ product }) => {
   const [choice, setChoice] = useState({ size: '', color: '', qty: 1 })
@@ -39,6 +40,7 @@ export const ProductView = ({ product }) => {
       <ProductOptions product={product} choice={choice} onChange={setChoice} />
       <DeliveryCountry />
       <AddToCart product={product} choice={choice} />
+      <WishlistButton product={product} />
     </div>
     {product.specification.length > 0 && (
       <div className="col-12">

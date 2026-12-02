@@ -4,6 +4,7 @@ import { useCurrencyStore } from '../../store/currency'
 import { money } from '../../utils/money'
 import AddToCart from './AddToCart'
 import ProductOptions from './ProductOptions'
+import WishlistButton from './WishlistButton'
 
 export const Price = ({ product }) => {
   const currency = useCurrencyStore((state) => state.currency)
@@ -17,7 +18,7 @@ export const Price = ({ product }) => {
   )
 }
 
-const ProductCard = ({ product }) => {
+const ProductCard = ({ product, onWishlist }) => {
   const to = `/detail/${product.slug}`
   const [choice, setChoice] = useState({ size: '', color: '', qty: 1 })
   const size = product.size.find((item) => item.name === choice.size)
@@ -39,6 +40,7 @@ const ProductCard = ({ product }) => {
         </details>
         <div className="mt-3">
           <AddToCart product={product} choice={choice} />
+          <WishlistButton product={product} onChange={onWishlist} />
         </div>
       </div>
     </div>
