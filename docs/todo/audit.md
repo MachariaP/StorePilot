@@ -28,6 +28,10 @@ is plain Bootstrap.
 
 ## 1. Blockers: money and orders
 
+> **Phase 5 built on 2026-12-02:** cancellation requests, whole-order refunds and vendor payouts (1.5, 1.7).
+> Still yours: tax and fees (1.8), the dollar rate (1.9) and live approval, in
+> [going-live-payments.md](going-live-payments.md).
+
 | # | Missing | What goes wrong |
 |---|---|---|
 | 1 | Stock is not reduced after payment | The last item can be sold again and again |
