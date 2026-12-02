@@ -60,6 +60,7 @@ urlpatterns = [
     path('health/', api_views.health),
     path('customer/orders/<str:oid>/refund/', customer_views.RefundRequestAPIView.as_view()),
     path('vendor/payouts/', vendor_views.PayoutListAPIView.as_view()),
+    path('flash-sale/', store_views.FlashSaleAPIView.as_view()),
     path('orders/', store_views.CreateOrderAPIView.as_view()),
     path('category/', store_views.CategoryListAPIView.as_view()),
     path('products/', store_views.ProductListAPIView.as_view()),

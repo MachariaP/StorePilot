@@ -202,7 +202,8 @@ class DeliveryInput(serializers.Serializer):
 
 
 class VendorProductSerializer(ProductSerializer):
-    orders = serializers.IntegerField(read_only=True)  # paid orders containing the product
+    orders = serializers.IntegerField(read_only=True, default=0)  # paid orders containing the product
+    show_offers = False
 
     class Meta(ProductSerializer.Meta):
         fields = [*ProductSerializer.Meta.fields, 'orders']

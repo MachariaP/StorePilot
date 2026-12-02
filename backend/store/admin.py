@@ -8,6 +8,7 @@ from .models import (
     Category,
     Color,
     Coupon,
+    FlashSale,
     Gallery,
     Notification,
     Product,
@@ -142,3 +143,10 @@ class RefundRequestAdmin(admin.ModelAdmin):
     @admin.action(description='Reject (response saved)', permissions=['change'])
     def reject(self, http, queryset):
         self._run(http, queryset, reject_refund, 'rejected')
+
+
+@admin.register(FlashSale)
+class FlashSaleAdmin(admin.ModelAdmin):
+    list_display = ['title', 'percent', 'starts', 'ends', 'active']
+    list_filter = ['active']
+    filter_horizontal = ['products']

@@ -1,13 +1,15 @@
 """100 test products with linked pictures, spread evenly over categories and shops. Easy to remove."""
 import json
+from datetime import timedelta
 from decimal import Decimal
 
 from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 from django.db.models import ProtectedError
+from django.utils import timezone
 
-from store.models import Category, Product, Specification
+from store.models import Category, FlashSale, Product, Specification
 from userauths.models import User
 from vendor.models import Vendor
 
@@ -16,6 +18,7 @@ from .seed_demo import person
 DATA = settings.BASE_DIR / 'store' / 'demo_catalogue.json'
 EXTRA_SHOPS = [('Grace Wambui', 'City Gadgets'), ('Peter Kariuki', 'Home and Style')]
 PREFIX, CATEGORY_PREFIX = 'demo-cat-', 'demo-c-'
+SALE_TITLE = 'Test flash sale'
 
 
 class Command(BaseCommand):
@@ -23,14 +26,17 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser):
         parser.add_argument('--remove', action='store_true')
+        parser.add_argument('--sale', type=int, metavar='HOURS', help='Start a test flash sale lasting this long')
 
     @transaction.atomic
-    def handle(self, *args, remove=False, **options):
+    def handle(self, *args, remove=False, sale=None, **options):
         if not settings.DEBUG:
             raise CommandError('Refusing to change test data while DEBUG is off.')
         data = json.loads(DATA.read_text())
         if remove:
             return self.remove(data)
+        if sale:
+            return self.start_sale(sale)
         if Product.objects.filter(slug__startswith=PREFIX).exists():
             self.stdout.write('The test catalogue is already there; nothing added.')
             return
@@ -62,7 +68,18 @@ class Command(BaseCommand):
             Product.objects.filter(slug=slug).update(image=item['image'])
         self.stdout.write(self.style.SUCCESS(f'Added {number} products in {len(data["categories"])} categories.'))
 
+    def start_sale(self, hours):
+        products = Product.objects.filter(slug__startswith=PREFIX, featured=True, vendor__active=True)[:10]
+        if not products:
+            raise CommandError('Load the test catalogue first.')
+        FlashSale.objects.filter(title=SALE_TITLE).delete()
+        now = timezone.now()
+        FlashSale.objects.create(title=SALE_TITLE, percent=30, starts=now,
+                                 ends=now + timedelta(hours=hours)).products.set(products)
+        self.stdout.write(self.style.SUCCESS(f'Started a {hours} hour test sale on {len(products)} products.'))
+
     def remove(self, data):
+        FlashSale.objects.filter(title=SALE_TITLE).delete()
         removed = kept = 0
         for product in Product.objects.filter(slug__startswith=PREFIX):
             try:

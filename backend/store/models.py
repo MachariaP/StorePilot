@@ -1,9 +1,11 @@
 from decimal import Decimal
 
+from django.core.exceptions import ValidationError
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.db.models.signals import post_delete, post_save
 from django.dispatch import receiver
+from django.utils import timezone
 from shortuuid.django_fields import ShortUUIDField
 
 from backend.slugs import unique_slug
@@ -372,3 +374,30 @@ class RefundRequest(models.Model):
 
     def __str__(self):
         return f'Refund for {self.order}'
+
+
+class FlashSale(models.Model):
+    """A real, timed price cut: prices drop while it runs and return when it ends."""
+
+    title = models.CharField(max_length=100, default='Flash sale')
+    percent = models.PositiveIntegerField(validators=[MinValueValidator(1), MaxValueValidator(90)],
+                                          help_text='Percent off the product price. Agree it with the shops first.')
+    starts = models.DateTimeField()
+    ends = models.DateTimeField()
+    active = models.BooleanField(default=True)
+    products = models.ManyToManyField(Product, blank=True, related_name='flash_sales')
+
+    class Meta:
+        ordering = ['ends']
+
+    def __str__(self):
+        return f'{self.title} ({self.percent}% off)'
+
+    def clean(self):
+        if self.starts and self.ends and self.ends <= self.starts:
+            raise ValidationError({'ends': 'The sale must end after it starts.'})
+
+    @classmethod
+    def running(cls):
+        now = timezone.now()
+        return cls.objects.filter(active=True, starts__lte=now, ends__gt=now)

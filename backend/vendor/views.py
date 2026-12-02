@@ -113,7 +113,7 @@ class ProductDetailAPIView(MyShop, generics.RetrieveUpdateDestroyAPIView):
                 {'product': 'This product has orders and cannot be deleted. Set its status to Disabled instead.'})
 
     def get_serializer_class(self):
-        return ProductInputSerializer if self.request.method == 'PATCH' else ProductSerializer
+        return ProductInputSerializer if self.request.method == 'PATCH' else VendorProductSerializer
 
     def get_queryset(self):
         return (Product.objects.filter(vendor=self.shop).select_related('category', 'vendor')

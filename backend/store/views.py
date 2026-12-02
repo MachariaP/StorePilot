@@ -3,6 +3,7 @@ from django.conf import settings
 from django.db import transaction
 from django.db.models import Q, Sum
 from django.shortcuts import get_object_or_404
+from django.utils import timezone
 from rest_framework import generics, serializers, status
 from rest_framework.exceptions import PermissionDenied
 from rest_framework.pagination import PageNumberPagination
@@ -12,7 +13,7 @@ from rest_framework.throttling import ScopedRateThrottle
 from rest_framework_simplejwt.authentication import JWTAuthentication
 
 from .cart import price_line
-from .models import Cart, CartOrder, Category, Product
+from .models import Cart, CartOrder, Category, FlashSale, Product
 from .orders import apply_coupon, place_order
 from .payments import check_mpesa, start_mpesa, start_payment, verify_payment
 from .serializers import (
@@ -356,3 +357,22 @@ class MpesaCallbackAPIView(generics.GenericAPIView):
         if order:
             check_mpesa(order)
         return Response({'ResultCode': 0, 'ResultDesc': 'Received'})
+
+
+class FlashSaleAPIView(generics.GenericAPIView):
+    """The sale ending soonest, with its products at their sale prices."""
+
+    permission_classes = [AllowAny]
+    serializer_class = serializers.Serializer
+
+    def get(self, request):
+        for sale in FlashSale.running():
+            products = public_products().filter(flash_sales=sale, in_stock=True)[:12]
+            if products:
+                return Response({
+                    'title': sale.title, 'percent': sale.percent,
+                    # a duration, so a shopper's wrong clock cannot distort the countdown
+                    'seconds_left': int((sale.ends - timezone.now()).total_seconds()),
+                    'products': ProductSerializer(products, many=True, context=self.get_serializer_context()).data,
+                })
+        return Response({'title': None, 'products': []})

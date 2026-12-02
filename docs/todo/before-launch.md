@@ -94,3 +94,5 @@ Work to finish before real customers or a buyer use StorePilot.
 - [ ] **Confirm payment options for your market.** M-Pesa and Stripe cards are built.
 - [ ] **Tell shop owners when they are approved,** and tell yourself when a shop is waiting; neither sends email yet.
 - [ ] **Partial refunds** (one item or one shop in an order) are not supported; only whole orders.
+- [ ] **Agree flash sales with shops;** the discount comes out of their earnings. Sorting and price filters use the
+  normal price.

@@ -24,7 +24,7 @@ class CatalogApiTests(TestCase):
     def test_query_count_does_not_grow_with_products(self):
         for n in range(5):
             Product.objects.create(title=f'More {n}', vendor=self.vendor)
-        with self.assertNumQueries(6):
+        with self.assertNumQueries(7):
             self.client.get('/api/v1/products/')
 
     def test_one_product_by_slug_and_drafts_stay_hidden(self):
