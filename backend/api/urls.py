@@ -1,6 +1,7 @@
 from django.urls import path
 from rest_framework_simplejwt.views import TokenRefreshView
 
+from store import views as store_views
 from userauths import views as userauths_views
 
 urlpatterns = [
@@ -9,4 +10,8 @@ urlpatterns = [
     path('user/register/', userauths_views.RegisterView.as_view()),
     path('user/token/', userauths_views.MyTokenObtainPairView.as_view()),
     path('user/token/refresh/', TokenRefreshView.as_view()),
+
+    # Store
+    path('category/', store_views.CategoryListAPIView.as_view()),
+    path('products/', store_views.ProductListAPIView.as_view()),
 ]
