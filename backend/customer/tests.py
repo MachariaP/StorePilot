@@ -1,7 +1,7 @@
 from django.test import TestCase
 from rest_framework_simplejwt.tokens import RefreshToken
 
-from store.models import CartOrder, Product
+from store.models import CartOrder, Notification, Product
 from userauths.models import User
 from vendor.models import Vendor
 
@@ -56,3 +56,18 @@ class WishlistTests(CustomerTestCase):
         self.assertEqual(self.client.post('/api/v1/customer/wishlist/', {'product_id': 1}).status_code, 401)
         Product.objects.update(status='draft')
         self.assertEqual(self.toggle().status_code, 400)
+
+
+class NotificationTests(CustomerTestCase):
+    def test_lists_my_unread_ones_and_marks_them(self):
+        order = CartOrder.objects.create(buyer=self.user)
+        mine = Notification.objects.create(user=self.user, order=order)
+        theirs = Notification.objects.create(user=self.other)
+        url = '/api/v1/customer/notifications/'
+        self.assertEqual([(n['id'], n['oid']) for n in self.get(url).json()], [(mine.id, order.oid)])
+        self.assertEqual(self.client.post(f'{url}{theirs.id}/seen/', **self.auth()).status_code, 404)
+        self.assertEqual(self.client.get(f'{url}{mine.id}/seen/', **self.auth()).status_code, 405)
+        self.assertEqual(self.client.post(f'{url}{mine.id}/seen/', **self.auth()).status_code, 200)
+        self.assertEqual(self.get(url).json(), [])
+        theirs.refresh_from_db()
+        self.assertFalse(theirs.seen)
