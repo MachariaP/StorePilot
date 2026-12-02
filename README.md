@@ -8,7 +8,7 @@ A multi-vendor online store with a Django REST backend and a React frontend. Wor
 - API registration, login and token refresh (JWT)
 - Interactive API documentation (Swagger)
 - Themed admin for managing users and profiles
-- Website pages to register, log in and log out (unstyled for now), with automatic token renewal
+- Website pages to register, log in, log out and reset a forgotten password (unstyled for now), with automatic token renewal
 
 ## Requirements
 
@@ -34,6 +34,10 @@ Interactive API docs: <http://127.0.0.1:8000/>.
 | `/api/v1/user/register/` | Create an account |
 | `/api/v1/user/token/` | Log in |
 | `/api/v1/user/token/refresh/` | Renew tokens |
+| `/api/v1/user/password-reset/` | Request a reset link (5 per hour) |
+| `/api/v1/user/password-change/` | Set a new password using the link |
+
+No email service is set up yet: **reset links are printed in the backend terminal.**
 
 Tests: `venv/bin/python manage.py test`
 
@@ -46,7 +50,7 @@ npx yarn@1 dev                    # opens on http://localhost:5173
 npx yarn@1 test                   # frontend tests
 ```
 
-Run the backend alongside it. To use other addresses, see the `.env.example` files in `backend/` and `frontend/`.
+Run the backend in one terminal and the frontend in another, then open <http://localhost:5173>. To use other addresses, see the `.env.example` files in `backend/` and `frontend/`.
 
 ## Before launch
 

@@ -1,11 +1,12 @@
 import { useState } from 'react'
-import { Link, Navigate } from 'react-router-dom'
+import { Link, Navigate, useLocation } from 'react-router-dom'
 import { useAuthStore } from '../../store/auth'
 import { login } from '../../utils/auth'
 import { errorText } from '../../utils/errorText'
 
 const Login = () => {
   const loggedIn = useAuthStore((state) => state.isLoggedIn())
+  const message = useLocation().state?.message
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState(null)
@@ -26,6 +27,7 @@ const Login = () => {
     <main>
       <h1>Welcome back</h1>
       <p>Log in to continue.</p>
+      {message && <p role="status">{message}</p>}
       <form onSubmit={handleLogin}>
         <label>
           Email
