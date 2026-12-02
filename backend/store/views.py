@@ -8,7 +8,14 @@ from rest_framework_simplejwt.authentication import JWTAuthentication
 
 from .cart import price_line
 from .models import Cart, Category, Product
-from .serializers import CartInputSerializer, CartSerializer, CategorySerializer, ProductSerializer
+from .orders import place_order
+from .serializers import (
+    CartInputSerializer,
+    CartSerializer,
+    CategorySerializer,
+    OrderInputSerializer,
+    ProductSerializer,
+)
 
 
 def public_products():
@@ -41,12 +48,12 @@ class ProductDetailAPIView(generics.RetrieveAPIView):
         return public_products()
 
 
-def cart_lines(request):
+def cart_lines(request, cart_id=None):
     """Only the named cart, and never lines that belong to somebody else's account."""
     owner = Q(user__isnull=True)
     if request.user.is_authenticated:
         owner |= Q(user=request.user)
-    return Cart.objects.filter(owner, cart_id=request.query_params.get('cart_id', ''))
+    return Cart.objects.filter(owner, cart_id=cart_id or request.query_params.get('cart_id', ''))
 
 
 class CartAPIView(generics.ListCreateAPIView):
@@ -104,3 +111,18 @@ class CartLineDeleteAPIView(generics.DestroyAPIView):
 
     def get_queryset(self):
         return cart_lines(self.request)  # a line outside your cart is simply "not found"
+
+
+class CreateOrderAPIView(generics.GenericAPIView):
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [AllowAny]
+    serializer_class = OrderInputSerializer
+
+    def post(self, request):
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        details = dict(serializer.validated_data)
+        cart_id = details.pop('cart_id')
+        buyer = request.user if request.user.is_authenticated else None
+        order = place_order(cart_lines(request, cart_id), buyer, cart_id, details)
+        return Response({'message': 'Order created.', 'order_id': order.oid}, status=status.HTTP_201_CREATED)
