@@ -62,3 +62,8 @@ test('categories filter the shelf and featured products lead', () => {
   expect(shelf(products, 'home').map((item) => item.id)).toEqual([3, 1])
   expect(shelf(products, null)).toHaveLength(3)
 })
+
+test('the product page has tabs, a rating line and a discount', () => {
+  const html = render(<ProductView product={{ ...product, product_rating: '4.00', rating_count: 2, gallery: [], specification: [], color: [], vendor: null }} />)
+  for (const text of ['role="tablist"', '4 out of 5 stars', '2 reviews', '43% off']) expect(html).toContain(text)
+})

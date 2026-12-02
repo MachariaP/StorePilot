@@ -58,3 +58,7 @@ table, dd, .price { font-variant-numeric: tabular-nums; }
 .category-link:hover img { transform: scale(1.04); }
 .category-link[aria-current] img { border-color: var(--sp-accent); }
 .stars { color: #c98a0b; letter-spacing: .05em; }
+
+.gallery-main { aspect-ratio: 1; object-fit: cover; width: 100%; }
+.thumb { padding: 0; border: 2px solid transparent; border-radius: .5rem; overflow: hidden; background: none; }
+.thumb[aria-pressed="true"] { border-color: var(--sp-accent); }
