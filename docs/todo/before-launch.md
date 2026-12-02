@@ -31,6 +31,8 @@ Work to finish before real customers or a buyer use StorePilot.
 - [ ] **Reduce stock when an order is paid;** nothing does yet, so the last item can be sold twice.
 - [ ] **Confirm how coupons affect tax.** Tax and the service fee are charged on the price before the discount; check with an accountant.
 - [ ] **Decide who may review.** Any signed-in user can; limiting it to buyers of the product would cut fake reviews.
+- [ ] **Pay vendors.** Earnings are shown (goods and shipping less their coupons) but nothing pays them out; decide how, and who remits tax.
+- [ ] **Let vendors mark orders as fulfilled;** only the admin can today.
 - [ ] **Delete abandoned unpaid orders** after a while; they hold names, phone numbers and addresses.
 - [ ] **Add a Stripe webhook,** so a payment is recorded even if the buyer never returns to the site.
 - [ ] **Empty the cart after payment.**

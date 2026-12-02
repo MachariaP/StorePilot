@@ -947,3 +947,9 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | Video | StorePilot | Why |
 |---|---|---|
 | Second copy of the upload logic | A shared form-data helper | |
+
+## Lecture 127: Public Shop Page
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Reached from a button in settings | Also linked from each product ("Sold by") | |
