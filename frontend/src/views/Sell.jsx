@@ -45,7 +45,7 @@ const ShopRequest = () => {
 const Sell = () => {
   const loggedIn = useAuthStore((state) => state.isLoggedIn())
   const hasShop = useAuthStore((state) => state.allUserData?.vendor_id > 0)
-  usePageMeta('Sell on StorePilot', 'Open a shop on StorePilot and sell to buyers across Kenya.')
+  usePageMeta('Open a shop', 'Open a shop on StorePilot and sell to buyers across Kenya.')
 
   return (
     <main className="container py-5 flex-grow-1" style={{ maxWidth: '40rem' }}>
