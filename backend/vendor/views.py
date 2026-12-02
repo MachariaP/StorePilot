@@ -1,12 +1,15 @@
 """The signed-in vendor's own shop. Which shop is always taken from the login, never from the address."""
-from django.db.models import Count, F, Sum
+from django.db.models import Count, F, Prefetch, Sum
 from django.db.models.functions import TruncMonth
-from rest_framework import generics
+from rest_framework import generics, serializers
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework_simplejwt.authentication import JWTAuthentication
 
 from store.models import CartOrder, CartOrderItem, Product
+from store.serializers import ProductSerializer
+
+from .serializers import VendorOrderSerializer
 
 # What a vendor earns from a line: goods and shipping, less their own coupon. Tax and the fee are not theirs
 EARNED = F('subtotal') + F('shipping_amount') - F('saved')
@@ -56,3 +59,37 @@ class ChartsAPIView(MyShop, generics.GenericAPIView):
             'orders': by_month(self.sales(), count=Count('order', distinct=True)),
             'products': by_month(Product.objects.filter(vendor=self.shop), count=Count('id')),
         })
+
+
+class ProductListAPIView(MyShop, generics.ListAPIView):
+    """All of my products, drafts included."""
+
+    serializer_class = ProductSerializer
+
+    def get_queryset(self):
+        return (Product.objects.filter(vendor=self.shop).select_related('category', 'vendor')
+                .prefetch_related('gallery', 'specifications', 'sizes', 'colors', 'reviews'))
+
+
+class MyOrders(MyShop):
+    serializer_class = VendorOrderSerializer
+
+    def get_queryset(self):
+        mine = CartOrderItem.objects.filter(vendor=self.shop).select_related('product')
+        return (CartOrder.objects.filter(pk__in=self.sales().values('order'))
+                .prefetch_related(Prefetch('items', queryset=mine, to_attr='my_items')))
+
+
+class OrderListAPIView(MyOrders, generics.ListAPIView):
+    pass
+
+
+class OrderDetailAPIView(MyOrders, generics.RetrieveAPIView):
+    lookup_field = 'oid'
+
+
+class RevenueAPIView(MyShop, generics.GenericAPIView):
+    serializer_class = serializers.Serializer
+
+    def get(self, request):
+        return Response({'revenue': money(self.sales().aggregate(total=Sum(EARNED))['total'])})

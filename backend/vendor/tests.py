@@ -47,3 +47,19 @@ class ChartTests(VendorTestCase):
         data = self.get('vendor/charts/').json()
         month = self.line.date.strftime('%Y-%m')
         self.assertEqual(data, {'orders': [{'month': month, 'count': 1}], 'products': [{'month': month, 'count': 1}]})
+
+
+class ProductAndOrderTests(VendorTestCase):
+    def test_i_see_only_my_products_and_my_part_of_an_order(self):
+        Product.objects.create(title='Draft', vendor=self.shop, status='draft')
+        self.assertEqual({p['title'] for p in self.get('vendor/products/').json()}, {'Draft', 'Mug'})
+        order = self.get(f'vendor/orders/{self.order.oid}/').json()
+        self.assertEqual([i['title'] for i in order['items']], ['Mug'])
+        self.assertEqual((order['earned'], 'total' in order), ('210.00', False))
+        self.assertEqual(len(self.get('vendor/orders/').json()), 1)
+        self.assertEqual(self.get('vendor/revenue/').json(), {'revenue': '210.00'})
+
+    def test_unpaid_and_unrelated_orders_are_hidden(self):
+        CartOrder.objects.update(payment_status='pending')
+        self.assertEqual(self.get(f'vendor/orders/{self.order.oid}/').status_code, 404)
+        self.assertEqual(self.get('vendor/orders/').json(), [])
