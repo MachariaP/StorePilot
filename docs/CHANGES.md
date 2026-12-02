@@ -742,3 +742,9 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 |---|---|---|
 | `moment` | `dayjs`, already installed | |
 | Template table | Bootstrap table with an empty-list message | |
+
+## Lecture 97: Order Statistics
+
+| Video | StorePilot | Why |
+|---|---|---|
+| `reduce` into a count object | A filter per status, showing 0 when there are none | |
