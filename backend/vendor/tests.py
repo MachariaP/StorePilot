@@ -106,3 +106,17 @@ class NotificationTests(VendorTestCase):
         self.assertEqual(self.send('post', url, user=self.rival).status_code, 404)
         self.assertEqual(self.send('post', url).status_code, 200)
         self.assertEqual(self.get('vendor/notifications/').json()['read'], 1)
+
+
+class ShopTests(VendorTestCase):
+    def test_i_edit_my_shop_but_not_its_approval(self):
+        response = self.send('patch', 'vendor/shop/', {'name': 'New', 'active': True, 'slug': 'hijack'})
+        self.assertEqual(response.status_code, 200)
+        self.shop.refresh_from_db()
+        self.assertEqual((self.shop.name, self.shop.active, self.shop.slug), ('New', False, 'mine'))
+
+    def test_the_public_page_shows_published_products_only(self):
+        Product.objects.create(title='Draft', vendor=self.shop, status='draft')
+        self.assertEqual(self.client.get('/api/v1/shop/mine/').json()['name'], 'Mine')
+        self.assertEqual([p['title'] for p in self.client.get('/api/v1/shop/mine/products/').json()], ['Mug'])
+        self.assertEqual(self.client.get('/api/v1/shop/none/products/').status_code, 404)

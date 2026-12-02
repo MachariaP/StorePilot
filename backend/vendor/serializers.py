@@ -1,6 +1,9 @@
 from rest_framework import serializers
 
 from store.models import CartOrder, CartOrderItem, Coupon, Notification, Review
+from userauths.serializers import small_picture
+
+from .models import Vendor
 
 
 class VendorItemSerializer(serializers.ModelSerializer):
@@ -75,3 +78,12 @@ class VendorNotificationSerializer(serializers.ModelSerializer):
     class Meta:
         model = Notification
         fields = ['id', 'oid', 'item', 'qty', 'seen', 'date']
+
+
+class ShopSerializer(serializers.ModelSerializer):
+    image = serializers.ImageField(required=False, validators=[small_picture])
+
+    class Meta:
+        model = Vendor
+        fields = ['id', 'name', 'description', 'mobile', 'image', 'slug', 'active', 'date']
+        read_only_fields = ['slug', 'active', 'date']  # approval is the platform's decision
