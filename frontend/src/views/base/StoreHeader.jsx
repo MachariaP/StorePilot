@@ -1,14 +1,22 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { useAuthStore } from '../../store/auth'
+import { useCartStore } from '../../store/cart'
 import { useCurrencyStore } from '../../store/currency'
 import SearchBox from './SearchBox'
 
 const StoreHeader = () => {
   const loggedIn = useAuthStore((state) => state.isLoggedIn())
+  const userId = useAuthStore((state) => state.allUserData?.user_id)
+  const count = useCartStore((state) => state.count)
+  const refresh = useCartStore((state) => state.refresh)
   const [open, setOpen] = useState(false)
   const { currency, setCurrency } = useCurrencyStore()
   const close = () => setOpen(false)
+  // Counted on load, and again on log in or out because members also see their own lines
+  useEffect(() => {
+    refresh()
+  }, [refresh, userId])
   const links = loggedIn
     ? [['/dashboard', 'Dashboard', 'fa-gauge'], ['/logout', 'Log out', 'fa-right-from-bracket']]
     : [['/login', 'Log in', 'fa-right-to-bracket'], ['/register', 'Register', 'fa-user-plus']]
@@ -30,6 +38,11 @@ const StoreHeader = () => {
                 <li className="nav-item" key={to}>
                   <NavLink className="nav-link" to={to} onClick={close}>
                     <i className={`fa-solid ${icon} me-2`} aria-hidden="true" />{label}
+                    {to === '/cart' && count > 0 && (
+                      <span className="badge rounded-pill text-bg-primary ms-1">
+                        {count}<span className="visually-hidden"> {count === 1 ? 'item' : 'items'}</span>
+                      </span>
+                    )}
                   </NavLink>
                 </li>
               ))}
