@@ -813,3 +813,11 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | Video | StorePilot | Why |
 |---|---|---|
 | Instructor's vendor template and routes added one by one | A login-only `/vendor` area with a shared menu; "My shop" in the header for shop owners | Sign-in also checked by every vendor API |
+
+## Lecture 107: Vendor Statistics API
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Vendor ID in the address, open to anyone | The shop comes from the login; others are refused | Sales figures are private |
+| Revenue is subtotal plus shipping | The same, less the vendor's own coupon discounts | Discounted money was never received |
+| Orders counted through the order's vendor list | Counted through the shop's paid lines | |
