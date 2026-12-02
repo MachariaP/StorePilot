@@ -1,15 +1,18 @@
 """The signed-in vendor's own shop. Which shop is always taken from the login, never from the address."""
+from datetime import timedelta
+
 from django.db.models import Count, F, Prefetch, Sum
 from django.db.models.functions import TruncMonth
+from django.utils import timezone
 from rest_framework import generics, serializers
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework_simplejwt.authentication import JWTAuthentication
 
-from store.models import CartOrder, CartOrderItem, Product
+from store.models import CartOrder, CartOrderItem, Product, Review
 from store.serializers import ProductSerializer
 
-from .serializers import VendorOrderSerializer
+from .serializers import VendorOrderSerializer, VendorReviewSerializer
 
 # What a vendor earns from a line: goods and shipping, less their own coupon. Tax and the fee are not theirs
 EARNED = F('subtotal') + F('shipping_amount') - F('saved')
@@ -67,8 +70,10 @@ class ProductListAPIView(MyShop, generics.ListAPIView):
     serializer_class = ProductSerializer
 
     def get_queryset(self):
-        return (Product.objects.filter(vendor=self.shop).select_related('category', 'vendor')
-                .prefetch_related('gallery', 'specifications', 'sizes', 'colors', 'reviews'))
+        products = (Product.objects.filter(vendor=self.shop).select_related('category', 'vendor')
+                    .prefetch_related('gallery', 'specifications', 'sizes', 'colors', 'reviews'))
+        status = self.request.query_params.get('status')
+        return products.filter(status=status) if status else products
 
 
 class MyOrders(MyShop):
@@ -93,3 +98,31 @@ class RevenueAPIView(MyShop, generics.GenericAPIView):
 
     def get(self, request):
         return Response({'revenue': money(self.sales().aggregate(total=Sum(EARNED))['total'])})
+
+
+class EarningsAPIView(MyShop, generics.GenericAPIView):
+    def get(self, request):
+        recent = self.sales().filter(date__gte=timezone.now() - timedelta(days=30))
+        months = by_month(self.sales(), sales=Sum('qty'), earned=Sum(EARNED))
+        return Response({
+            'last_30_days': money(recent.aggregate(total=Sum(EARNED))['total']),
+            'total': money(self.sales().aggregate(total=Sum(EARNED))['total']),
+            'months': [{'month': row['month'], 'sales': row['sales'], 'total': money(row['earned'])} for row in reversed(months)],
+        })
+
+
+class MyReviews(MyShop):
+    serializer_class = VendorReviewSerializer
+
+    def get_queryset(self):
+        return Review.objects.filter(product__vendor=self.shop).select_related('product', 'user__profile')
+
+
+class ReviewListAPIView(MyReviews, generics.ListAPIView):
+    pass
+
+
+class ReviewDetailAPIView(MyReviews, generics.RetrieveUpdateAPIView):
+    """Read one review of my products, or PATCH a reply."""
+
+    http_method_names = ['get', 'patch', 'head', 'options']

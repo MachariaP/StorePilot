@@ -848,3 +848,11 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 |---|---|---|
 | The whole order returned, including other shops' lines and the buyer's total | Only the shop's own lines and amounts, with delivery details | Vendors must not see each other's sales |
 | Order found by database number | By order ID, among the shop's paid orders | |
+
+## Lecture 112: Earnings, Product Filter and Review APIs
+
+| Video | StorePilot | Why |
+|---|---|---|
+| A separate product filter endpoint | `?status=` on the product list | |
+| "Monthly" revenue from one month ago | The last 30 days | Says what it counts |
+| A review can be updated in full | Only the reply can be written | A shop must not change its own ratings or approve reviews |
