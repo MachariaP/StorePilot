@@ -574,3 +574,10 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | Stripe's error text sent to the browser | Logged on the server; short message to the shopper | |
 | Cancelling goes to a page that does not exist | Back to the order's checkout page | |
 | Old payment pages stay payable | Closed before a new one, or before the order or coupons change | Nobody can pay an old, lower amount |
+
+## Lecture 75: Environment Variables
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Adds the `environs` package | Keeps `python-dotenv`, already in use since setup | Same result, no second package |
+| Publishable and secret keys | Secret key only | Stripe hosts the payment page, so the site never needs the publishable key |

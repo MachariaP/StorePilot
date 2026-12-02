@@ -25,7 +25,7 @@ Python 3.12, Node.js (a current LTS release) and Git.
 cd backend
 python3 -m venv venv
 venv/bin/pip install -r requirements.txt
-cp .env.example .env              # then set DJANGO_SECRET_KEY
+cp .env.example .env              # then set DJANGO_SECRET_KEY (and STRIPE_SECRET_KEY to take test payments)
 venv/bin/python manage.py migrate
 venv/bin/python manage.py createsuperuser
 venv/bin/python manage.py runserver
