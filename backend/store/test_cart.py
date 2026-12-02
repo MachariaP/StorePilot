@@ -66,3 +66,13 @@ class CartApiTests(TestCase):
         self.assertEqual(totals, {'subtotal': '200.30', 'shipping_amount': '20.00', 'tax_fee': '0.00',
                                   'service_fee': '20.03', 'total': '240.33'})
         self.assertEqual(self.client.get('/api/v1/cart/totals/?cart_id=other').json()['total'], '0.00')
+
+    def test_only_the_cart_holder_can_remove_a_line(self):
+        self.add(user=self.buyer)
+        url = f'/api/v1/cart/{Cart.objects.get().id}/'
+        token = RefreshToken.for_user(self.buyer).access_token
+        auth = {'HTTP_AUTHORIZATION': f'Bearer {token}'}
+        self.assertEqual(self.client.delete(f'{url}?cart_id={CART}').status_code, 404)  # not logged in
+        self.assertEqual(self.client.delete(url, **auth).status_code, 404)  # no cart ID
+        self.assertEqual(self.client.delete(f'{url}?cart_id={CART}', **auth).status_code, 204)
+        self.assertFalse(Cart.objects.exists())

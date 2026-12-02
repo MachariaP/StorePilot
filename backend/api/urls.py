@@ -13,6 +13,7 @@ urlpatterns = [
 
     # Store
     path('cart/', store_views.CartAPIView.as_view()),
+    path('cart/<int:pk>/', store_views.CartLineDeleteAPIView.as_view()),
     path('cart/totals/', store_views.CartTotalsAPIView.as_view()),
     path('category/', store_views.CategoryListAPIView.as_view()),
     path('products/', store_views.ProductListAPIView.as_view()),

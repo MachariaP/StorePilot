@@ -476,3 +476,10 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 |---|---|---|
 | Price and shipping sent again from the page | Only choices and quantity sent | The server prices the line |
 | Page needed a reload, then refetch added | Lines and totals refresh after saving | |
+
+## Lecture 64: Delete Cart Item API
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Cart ID, line ID and user ID in the address | Line ID in the address, cart ID as a parameter, user from the token | A guessed user ID cannot delete someone's items |
+| Missing items raise server errors | "Not found" | |
