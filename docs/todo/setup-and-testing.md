@@ -45,6 +45,10 @@ Until then, emails are printed in the Django server terminal.
 
 - [ ] Notifications for the buyer and vendors appear under **Notifications** in the admin.
 
+## Reviews
+
+- [ ] Write a review while signed in, approve it in the admin and see it on the product page.
+
 ## Full journey in the browser
 
 - [ ] As a guest: browse, add to cart, create an order, apply a coupon, pay.

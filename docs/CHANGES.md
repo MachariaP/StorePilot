@@ -675,3 +675,11 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | Five separate conditions for the stars | Stars repeated by the rating, with a text label | |
 | Profile serializer added on camera after an error | Name and picture only, in place since the serializers | |
 | A default picture file added | A missing picture is hidden | The default file is still on the launch list |
+
+## Lecture 88: Writing a Review in React
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Form shown to guests; sending fails | Guests see a link to log in | |
+| Form data with the user ID | Rating and text only | The server knows who is signed in |
+| Response logged; the list reloads at once | A thank-you saying it awaits approval, or the reason it was refused | Unapproved reviews are not listed |
