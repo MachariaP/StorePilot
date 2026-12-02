@@ -8,6 +8,7 @@ from vendor import views as vendor_views
 
 urlpatterns = [
     path('user/logout/', TokenBlacklistView.as_view()),
+    path('user/password/', userauths_views.PasswordUpdateAPIView.as_view()),
     path('user/password-change/', userauths_views.PasswordChangeView.as_view()),
     path('user/password-reset/', userauths_views.PasswordResetRequestView.as_view()),
     path('user/profile/', userauths_views.ProfileAPIView.as_view()),

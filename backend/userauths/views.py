@@ -13,7 +13,9 @@ from .serializers import (
     MyTokenObtainPairSerializer,
     PasswordChangeSerializer,
     PasswordResetSerializer,
+    PasswordUpdateSerializer,
     ProfileSerializer,
+    token_pair,
     RegisterSerializer,
 )
 
@@ -75,3 +77,19 @@ class ProfileAPIView(generics.RetrieveUpdateAPIView):
 
     def get_object(self):
         return self.request.user.profile
+
+
+class PasswordUpdateAPIView(generics.GenericAPIView):
+    """Change your password while signed in. Other devices are signed out; this one gets new tokens."""
+
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
+    serializer_class = PasswordUpdateSerializer
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = 'login'
+
+    def post(self, request):
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        user = serializer.save()
+        return Response({'message': 'Password changed.', **token_pair(user)})

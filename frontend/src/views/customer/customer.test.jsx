@@ -1,3 +1,4 @@
+import PasswordForm from './PasswordForm'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { MemoryRouter } from 'react-router-dom'
 import { expect, test } from 'vitest'
@@ -54,4 +55,9 @@ test('invoice lists what was charged', () => {
   }
   const html = render(<InvoiceView order={invoice} />)
   for (const text of ['Invoice abc123', 'Ann', 'Mug', 'Discount', '110.00']) expect(html).toContain(text)
+})
+
+test('changing the password asks for the old one', () => {
+  const html = render(<PasswordForm />)
+  for (const text of ['name="old_password"', 'name="repeat"', 'autoComplete="new-password"']) expect(html).toContain(text)
 })

@@ -171,3 +171,25 @@ class LogoutTests(TestCase):
         refresh = self.client.post('/api/v1/user/token/', {'email': 'lo@a.com', 'password': 'a-long-test-passphrase'}).json()['refresh']
         self.assertEqual(self.client.post('/api/v1/user/logout/', {'refresh': refresh}).status_code, 200)
         self.assertEqual(self.client.post('/api/v1/user/token/refresh/', {'refresh': refresh}).status_code, 401)
+
+
+class PasswordUpdateTests(TestCase):
+    old, new = 'a-long-test-passphrase', 'another-long-passphrase'
+
+    def setUp(self):
+        cache.clear()
+        get_user_model().objects.create_user(username='up', email='up@a.com', password=self.old)
+
+    def test_needs_the_old_password_and_ends_other_sessions(self):
+        tokens = self.client.post('/api/v1/user/token/', {'email': 'up@a.com', 'password': self.old}).json()
+        auth = {'HTTP_AUTHORIZATION': f"Bearer {tokens['access']}"}
+
+        def change(**data):
+            return self.client.post('/api/v1/user/password/', {'old_password': self.old, 'new_password': self.new, **data}, **auth)
+
+        self.assertEqual(change(old_password='wrong').status_code, 400)
+        self.assertEqual(change(new_password='123').status_code, 400)
+        fresh = change()
+        self.assertEqual(fresh.status_code, 200)
+        renew = lambda token: self.client.post('/api/v1/user/token/refresh/', {'refresh': token}).status_code
+        self.assertEqual((renew(tokens['refresh']), renew(fresh.json()['refresh'])), (401, 200))

@@ -73,6 +73,11 @@ class PasswordResetSerializer(serializers.Serializer):
     email = serializers.EmailField()
 
 
+def end_sessions(user):
+    for token in OutstandingToken.objects.filter(user=user):
+        BlacklistedToken.objects.get_or_create(token=token)
+
+
 class PasswordChangeSerializer(serializers.Serializer):
     uidb64 = serializers.CharField(write_only=True)
     token = serializers.CharField(write_only=True)
@@ -96,9 +101,7 @@ class PasswordChangeSerializer(serializers.Serializer):
         user = self.validated_data['user']
         user.set_password(self.validated_data['password'])  # also invalidates the link
         user.save()
-        # Sign out existing sessions, in case someone else had the old password
-        for token in OutstandingToken.objects.filter(user=user):
-            BlacklistedToken.objects.get_or_create(token=token)
+        end_sessions(user)  # in case someone else had the old password
         return user
 
 
@@ -106,3 +109,27 @@ def token_pair(user):
     """Fresh login tokens, for when what they say about the user has changed."""
     refresh = MyTokenObtainPairSerializer.get_token(user)
     return {'refresh': str(refresh), 'access': str(refresh.access_token)}
+
+
+class PasswordUpdateSerializer(serializers.Serializer):
+    old_password = serializers.CharField(write_only=True)
+    new_password = serializers.CharField(write_only=True)
+
+    def validate_old_password(self, value):
+        if not self.context['request'].user.check_password(value):
+            raise serializers.ValidationError('That is not your current password.')
+        return value
+
+    def validate_new_password(self, value):
+        try:
+            validate_password(value, self.context['request'].user)
+        except DjangoValidationError as error:
+            raise serializers.ValidationError(error.messages)
+        return value
+
+    def save(self):
+        user = self.context['request'].user
+        user.set_password(self.validated_data['new_password'])
+        user.save()
+        end_sessions(user)
+        return user
