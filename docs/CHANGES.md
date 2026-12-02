@@ -20,3 +20,11 @@ Each entry: what the video does, what this repo does, and why.
 | Theme picked with the UI builder, builder left on | Values written in `settings.py`, builder off | Colours were read from video frames, so shades may differ slightly |
 | Superuser with a sample password | Create your own: `python manage.py createsuperuser` | No shared password in the project |
 | No test | `backend/api/tests.py` checks the themed admin loads | Catches breakage |
+
+## Lecture 9: Static and Media Files
+
+| Video | StorePilot | Why |
+|---|---|---|
+| `media/` folder created in the project | Same, but ignored by Git | User uploads do not belong in the repository |
+| Collected-static folder name | `backend/staticfiles/` (ignored by Git) | The transcript is unclear on the exact name |
+| `urls.py` serves media and static | Same | Works only with `DEBUG` on; handle before deployment |
