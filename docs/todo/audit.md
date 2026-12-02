@@ -62,6 +62,11 @@ is plain Bootstrap.
 
 ## 4. Blockers: running it
 
+> **Phase 4 code done on 2026-12-02:** automatic tests on GitHub, health check, logging and error emails,
+> crash screen, shared rate limits, a backup script (restore tried on a temporary local Postgres),
+> `check_services`, and the router advisories closed. Still open, needing your accounts and keys: hosting,
+> backups switched on, an uptime monitor, and real payment and email tests. Email retries are not built.
+
 - Not hosted: GitHub is done; S3, Railway, Postgres and Netlify are not.
 - No database backups or tested restore.
 - No error monitoring, uptime alerts or log configuration.

@@ -29,7 +29,8 @@ Work to finish before real customers or a buyer use StorePilot.
 
 - [x] **Use a production database:** PostgreSQL through `DATABASE_URL`.
   Implemented: 2026-12-02, `feat/postgres`
-- [ ] **Run the tests against PostgreSQL** and turn on database backups.
+- [ ] **Turn on database backups** and practise a restore on the host (tests already run on PostgreSQL).
+- [ ] **Check that the first GitHub test run is green** (Actions tab of the repository).
 - [x] **Serve static and uploaded files:** WhiteNoise for static files, Amazon S3 for uploads once a bucket is set.
   Implemented: 2026-12-02, `feat/s3-media` and `feat/production-settings`
 - [x] **Run under a production server** (Gunicorn), not `runserver`.

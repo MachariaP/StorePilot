@@ -14,6 +14,10 @@ After adding keys, run this in `backend` (it never prints them), then do the pay
 venv/bin/python manage.py check_services --email you@example.com
 ```
 
+## Automatic tests
+
+- [ ] Open the **Actions** tab on GitHub and confirm the latest "Tests" run passed.
+
 ## Shop data (the development database is empty)
 
 - [ ] In the admin, add a category, a vendor, a few published products with stock, a coupon and Kenya's tax rate.
