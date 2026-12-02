@@ -1058,3 +1058,9 @@ StorePilot's own design with the same layout as the course demo, on Bootstrap, w
 | Home page with a heading, clickable categories and featured products first; cards show shop, rating, percent off, a heart beside the cart button, which confirms "Added to cart" | Closer to the demo and easier to browse |
 | Product page: pictures switch in place, rating and discount beside the title, details, seller and reviews in tabs | Closer to the demo |
 | Dashboards: profile card with menu counts; dark vendor menu, coloured figures, line charts drawn in SVG, products/orders quick view, order counts, view buttons and sorting; picture previews | Closer to the demo, still without a chart library |
+
+## Beyond the course: launch phase 3 (shop essentials)
+
+| Change | Why |
+|---|---|
+| Category and all-products pages with sorting, price and stock filters, 12 a page; search also reads descriptions and categories | Shoppers could not narrow anything down |

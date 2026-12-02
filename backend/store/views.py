@@ -5,6 +5,7 @@ from django.db.models import Q, Sum
 from django.shortcuts import get_object_or_404
 from rest_framework import generics, serializers, status
 from rest_framework.exceptions import PermissionDenied
+from rest_framework.pagination import PageNumberPagination
 from rest_framework.permissions import AllowAny, IsAuthenticatedOrReadOnly
 from rest_framework.response import Response
 from rest_framework.throttling import ScopedRateThrottle
@@ -22,6 +23,7 @@ from .serializers import (
     CategorySerializer,
     MpesaSerializer,
     OrderInputSerializer,
+    ProductFilterSerializer,
     ProductSerializer,
     ReviewInputSerializer,
     ReviewSerializer,
@@ -42,23 +44,51 @@ class CategoryListAPIView(generics.ListAPIView):
     permission_classes = [AllowAny]
 
 
+SORTS = {'featured': ('-featured', '-date'), 'newest': ('-date',), 'price': ('price',), '-price': ('-price',),
+         'rating': ('-rating', '-date')}
+
+
+class OptionalPages(PageNumberPagination):
+    """A page at a time when ?page= is given; otherwise the whole list, as before."""
+
+    page_size = 12
+
+    def paginate_queryset(self, queryset, request, view=None):
+        return super().paginate_queryset(queryset, request, view) if 'page' in request.query_params else None
+
+
 class ProductListAPIView(generics.ListAPIView):
+    """Published products. Filters: category, min_price, max_price, in_stock, sort, page."""
+
     serializer_class = ProductSerializer
     permission_classes = [AllowAny]
+    pagination_class = OptionalPages
 
     def get_queryset(self):
-        return public_products()
+        filters = ProductFilterSerializer(data=self.request.query_params)
+        filters.is_valid(raise_exception=True)
+        chosen = filters.validated_data
+        products = public_products()
+        for name, lookup in (('category', 'category__slug'), ('min_price', 'price__gte'), ('max_price', 'price__lte')):
+            if chosen.get(name) not in (None, ''):
+                products = products.filter(**{lookup: chosen[name]})
+        if chosen.get('in_stock'):
+            products = products.filter(in_stock=True)
+        return products.order_by(*SORTS[chosen['sort']], 'pk') if 'sort' in chosen else products
 
 
 class ProductSearchAPIView(generics.ListAPIView):
-    """Published products whose title contains ?query= ; nothing for an empty search."""
+    """Published products matching ?query= in the title, description or category; nothing for an empty search."""
 
     serializer_class = ProductSerializer
     permission_classes = [AllowAny]
 
     def get_queryset(self):
         query = self.request.query_params.get('query', '').strip()
-        return public_products().filter(title__icontains=query) if query else public_products().none()
+        if not query:
+            return public_products().none()
+        return public_products().filter(
+            Q(title__icontains=query) | Q(description__icontains=query) | Q(category__title__icontains=query))
 
 
 class ProductDetailAPIView(generics.RetrieveAPIView):
