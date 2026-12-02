@@ -648,3 +648,10 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | | The order cannot change, and no second prompt or card page starts, while a prompt is waiting | Nobody pays twice or pays an old amount |
 | | 10 prompts an hour per visitor | A phone cannot be flooded |
 | | PayBill only | A Till number needs a different request type |
+
+## Lecture 85: Review List API
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Every review of the product | Approved reviews only | Reviews are moderated in the admin before they count |
+| Unknown product raises a server error | "Not found", also for unpublished products | |

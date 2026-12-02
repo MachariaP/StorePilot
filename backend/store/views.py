@@ -21,6 +21,7 @@ from .serializers import (
     MpesaSerializer,
     OrderInputSerializer,
     ProductSerializer,
+    ReviewSerializer,
     VerifyPaymentSerializer,
 )
 
@@ -235,3 +236,16 @@ class MpesaStatusAPIView(generics.GenericAPIView):
 
     def post(self, request, oid):
         return Response({'status': check_mpesa(get_object_or_404(visible_orders(request.user), oid=oid))})
+
+
+class ReviewAPIView(generics.ListAPIView):
+    """The approved reviews of one published product."""
+
+    serializer_class = ReviewSerializer
+    permission_classes = [AllowAny]
+
+    def get_product(self):
+        return get_object_or_404(Product, pk=self.kwargs['product_id'], status=Product.Status.PUBLISHED)
+
+    def get_queryset(self):
+        return self.get_product().reviews.filter(active=True).select_related('user__profile')

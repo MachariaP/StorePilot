@@ -21,6 +21,7 @@ urlpatterns = [
     path('payment-success/', store_views.PaymentSuccessAPIView.as_view()),
     path('mpesa/<str:oid>/', store_views.MpesaAPIView.as_view()),
     path('mpesa/<str:oid>/status/', store_views.MpesaStatusAPIView.as_view()),
+    path('reviews/<int:product_id>/', store_views.ReviewAPIView.as_view()),
     path('orders/', store_views.CreateOrderAPIView.as_view()),
     path('category/', store_views.CategoryListAPIView.as_view()),
     path('products/', store_views.ProductListAPIView.as_view()),
