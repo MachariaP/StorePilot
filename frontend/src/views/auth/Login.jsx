@@ -1,0 +1,47 @@
+import { useState } from 'react'
+import { Navigate } from 'react-router-dom'
+import { useAuthStore } from '../../store/auth'
+import { login } from '../../utils/auth'
+import { errorText } from '../../utils/errorText'
+
+const Login = () => {
+  const loggedIn = useAuthStore((state) => state.isLoggedIn())
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [error, setError] = useState(null)
+  const [busy, setBusy] = useState(false)
+
+  if (loggedIn) return <Navigate to="/" replace />
+
+  const handleLogin = async (event) => {
+    event.preventDefault()
+    setBusy(true)
+    setError(null)
+    const result = await login(email, password)
+    setError(result.error)
+    setBusy(false)
+  }
+
+  return (
+    <main>
+      <h1>Welcome back</h1>
+      <p>Log in to continue.</p>
+      <form onSubmit={handleLogin}>
+        <label>
+          Email
+          <input type="email" name="email" autoComplete="email" required value={email}
+            onChange={(e) => setEmail(e.target.value)} />
+        </label>
+        <label>
+          Password
+          <input type="password" name="password" autoComplete="current-password" required value={password}
+            onChange={(e) => setPassword(e.target.value)} />
+        </label>
+        {error && <p role="alert">{errorText(error)}</p>}
+        <button type="submit" disabled={busy}>{busy ? 'Logging in…' : 'Log in'}</button>
+      </form>
+    </main>
+  )
+}
+
+export default Login

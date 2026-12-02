@@ -171,3 +171,14 @@ The wrapper and private route are connected to pages in Section 9.
 | Video | StorePilot | Why |
 |---|---|---|
 | Not covered in Section 8 | `django-cors-headers`, limited to the frontend addresses | Without it the browser blocks every call from React |
+
+## Lecture 28: Login Page
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Errors shown in a browser alert | Shown on the page, announced to screen readers | Clearer and accessible |
+| Inputs without labels | Labelled, required, with autofill hints | Accessibility |
+| Redirect in a `useEffect` | `<Navigate>` when already logged in | Same result, less code |
+| CORS opened to every website | Only the frontend addresses (already set up) | Safer |
+| Older `package.json` pasted in, `simple-zustand-devtools` added | Current packages kept | They work together |
+| Vite starter styles commented out | Starter files removed, minimal styles | Templates come in Section 11 |
