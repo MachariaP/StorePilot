@@ -463,3 +463,9 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | Video | StorePilot | Why |
 |---|---|---|
 | Totals fetched in a second state | Lines and totals fetched together | They cannot disagree on screen |
+
+## Lecture 62: Editing Quantities
+
+| Video | StorePilot | Why |
+|---|---|---|
+| One page-wide map of quantities, synced with an effect (caused an endless loop on camera) | Each line keeps its own quantity | Simpler, no loop |

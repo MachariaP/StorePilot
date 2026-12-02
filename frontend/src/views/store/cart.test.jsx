@@ -14,6 +14,7 @@ test('lists what is in the cart', () => {
   const html = render(<CartView lines={[line]} totals={totals} />)
   for (const text of ['Red Mug', 'Size: XL', '× 2', '90.00']) expect(html).toContain(text)
   expect(html).not.toContain('Colour:')
+  expect(html).toContain('name="qty"')
   for (const text of ['Cart summary', '14.40', '118.40']) expect(html).toContain(text)
 })
 
