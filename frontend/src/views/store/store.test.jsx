@@ -6,7 +6,7 @@ import { ProductView } from './ProductDetail'
 
 const product = {
   id: 1, slug: 'red-mug', title: 'Red Mug', image: '/mug.png', price: '20.00', old_price: '35.00',
-  category: null,
+  category: null, in_stock: true, stock_qty: 3, size: [{ id: 1, name: 'XL', price: '0.00' }], color: [],
 }
 const render = (element) => renderToStaticMarkup(<MemoryRouter>{element}</MemoryRouter>)
 
@@ -34,5 +34,6 @@ test('product page shows pictures, specifications, sizes and colours', () => {
   expect(html).not.toContain('<script>')
   expect(html).toContain('type="radio"')
   expect(html).toContain('name="qty"')
+  expect(html).toContain('name="size-1"')
   expect(html).toContain('Out of stock</button>')
 })

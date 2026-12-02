@@ -400,3 +400,10 @@ No new code: the video decodes the refresh token to get the user ID. StorePilot 
 | Result logged to the console | Success or reason shown under the button | |
 | A product with sizes or colours can be added without choosing | A choice is required, checked on the server | Orders need to say what to ship |
 | Crashes fixed on camera (decimals, empty user) | Not present | |
+
+## Lecture 53: Options on the Product List
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Shared page state keyed by product ID | Each card keeps its own choices | No mix-ups between products, much less code |
+| Options always expanded | Folded under "Choose options" | Cards stay tidy |
