@@ -8,6 +8,7 @@ import BarChart from '../BarChart'
 import { ProductTable } from './Products'
 import { SaleView } from './OrderDetail'
 import { SalesTable } from './Orders'
+import { EarningsView } from './Earnings'
 // imports
 
 const render = (element) => renderToStaticMarkup(<MemoryRouter>{element}</MemoryRouter>)
@@ -42,4 +43,9 @@ test('shows my sales and what I earn', () => {
   expect(render(<SalesTable orders={[sale]} />)).toContain('href="/vendor/orders/abc123"')
   const html = render(<SaleView order={sale} />)
   for (const text of ['Mug', 'Ann', '210.00', 'Your coupon discount']) expect(html).toContain(text)
+})
+
+test('shows earnings by month', () => {
+  const html = render(<EarningsView data={{ last_30_days: '5.00', total: '210.00', months: [{ month: '2026-12', sales: 2, total: '210.00' }] }} />)
+  for (const text of ['Last 30 days', '210.00', '2026-12']) expect(html).toContain(text)
 })

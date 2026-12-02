@@ -11,6 +11,7 @@ import StoreHeader from './views/base/StoreHeader'
 import Account from './views/customer/Account'
 import Dashboard from './views/vendor/Dashboard'
 import VendorLayout from './views/vendor/VendorLayout'
+import Earnings from './views/vendor/Earnings'
 import VendorOrderDetail from './views/vendor/OrderDetail'
 import VendorOrders from './views/vendor/Orders'
 import VendorProducts from './views/vendor/Products'
@@ -45,6 +46,7 @@ function App() {
             <Route path="products" element={<VendorProducts />} />
             <Route path="orders" element={<VendorOrders />} />
             <Route path="orders/:orderId" element={<VendorOrderDetail />} />
+            <Route path="earnings" element={<Earnings />} />
             {/* vendor pages */}
           </Route>
           <Route path="/customer" element={<PrivateRoute><CustomerLayout /></PrivateRoute>}>
