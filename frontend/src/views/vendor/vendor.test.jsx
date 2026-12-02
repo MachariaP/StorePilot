@@ -6,6 +6,8 @@ import Loaded from '../Loaded'
 import StatCards from '../StatCards'
 import BarChart from '../BarChart'
 import { ProductTable } from './Products'
+import { SaleView } from './OrderDetail'
+import { SalesTable } from './Orders'
 // imports
 
 const render = (element) => renderToStaticMarkup(<MemoryRouter>{element}</MemoryRouter>)
@@ -29,4 +31,15 @@ test('lists drafts without a public link', () => {
   const product = { id: 1, slug: 'mug', title: 'Mug', price: '100.00', stock_qty: 3, status: 'draft' }
   expect(render(<ProductTable products={[product]} />)).not.toContain('href="/detail/mug"')
   expect(render(<ProductTable products={[{ ...product, status: 'published' }]} />)).toContain('href="/detail/mug"')
+})
+
+const sale = {
+  oid: 'abc123', date: '2026-12-02T10:00:00Z', full_name: 'Ann', order_status: 'pending', subtotal: '200.00',
+  shipping_amount: '20.00', saved: '10.00', earned: '210.00', items: [{ id: 1, title: 'Mug', qty: 2, subtotal: '200.00' }],
+}
+
+test('shows my sales and what I earn', () => {
+  expect(render(<SalesTable orders={[sale]} />)).toContain('href="/vendor/orders/abc123"')
+  const html = render(<SaleView order={sale} />)
+  for (const text of ['Mug', 'Ann', '210.00', 'Your coupon discount']) expect(html).toContain(text)
 })
