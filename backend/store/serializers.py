@@ -189,6 +189,9 @@ class CartInputSerializer(serializers.Serializer):
         if attrs['qty'] > product.stock_qty:
             raise serializers.ValidationError({'qty': f'Only {product.stock_qty} in stock.'})
         attrs['chosen_size'] = None
+        for field, label, choices in (('size', 'size', product.sizes), ('color', 'colour', product.colors)):
+            if not attrs.get(field) and choices.exists():
+                raise serializers.ValidationError({field: f'Please choose a {label}.'})
         if attrs.get('size'):
             attrs['chosen_size'] = product.sizes.filter(name=attrs['size']).first()
             if not attrs['chosen_size']:
