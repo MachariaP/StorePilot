@@ -1069,3 +1069,9 @@ StorePilot's own design with the same layout as the course demo, on Bootstrap, w
 | Password change in account settings; other devices are signed out | Only the forgotten-password link existed |
 | About, Help, Contact, Terms, Privacy and Returns pages; policies shown as drafts with gaps for the owner | A shop needs them, but their wording must be yours |
 | Page titles and descriptions, `robots.txt` and a sitemap | Search engines saw one untitled page |
+
+## Beyond the course: launch phase 4 (getting ready to go live)
+
+| Change | Why |
+|---|---|
+| `react-router-dom` upgraded from 6 to 7 | Closes four security advisories, one high |
