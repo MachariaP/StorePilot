@@ -232,3 +232,12 @@ The page was first built while the video would not load, then checked against it
 |---|---|---|
 | Form data with `otp` and `uidb64` | JSON with `uidb64` and `token` | Matches the safer API |
 | Alerts | Messages on the page, and a note on the login page after success | |
+
+## Lecture 35: Frontend Template
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Instructor's template files copied in | Own header and footer built with Bootstrap | The template files are not in this project, and their resale rights are unknown |
+| Bootstrap and Font Awesome from CDN links | Installed as packages | Versioned, works offline, no third-party requests |
+| Bootstrap scripts for the menu | A small React toggle | No second library controlling the page |
+| Menu items from the template | Only links to pages that exist | No dead links |

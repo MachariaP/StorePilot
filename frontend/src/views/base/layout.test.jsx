@@ -1,0 +1,13 @@
+import { renderToStaticMarkup } from 'react-dom/server'
+import { MemoryRouter } from 'react-router-dom'
+import { expect, test } from 'vitest'
+import StoreFooter from './StoreFooter'
+import StoreHeader from './StoreHeader'
+
+test('header offers log in and register to visitors', () => {
+  const html = renderToStaticMarkup(<MemoryRouter><StoreHeader /><StoreFooter /></MemoryRouter>)
+  expect(html).toContain('href="/login"')
+  expect(html).toContain('href="/register"')
+  expect(html).not.toContain('href="/logout"')
+  expect(html).toContain('StorePilot')
+})

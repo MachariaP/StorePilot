@@ -5,12 +5,15 @@ import ForgotPassword from './views/auth/ForgotPassword'
 import Login from './views/auth/Login'
 import Logout from './views/auth/Logout'
 import Register from './views/auth/Register'
+import StoreFooter from './views/base/StoreFooter'
+import StoreHeader from './views/base/StoreHeader'
 import Dashboard from './views/Dashboard'
 
 function App() {
   return (
     <BrowserRouter>
       <MainWrapper>
+        <StoreHeader />
         <Routes>
           <Route path="/" element={<Dashboard />} />
           <Route path="/forgot-password" element={<ForgotPassword />} />
@@ -19,6 +22,7 @@ function App() {
           <Route path="/register" element={<Register />} />
           <Route path="/logout" element={<Logout />} />
         </Routes>
+        <StoreFooter />
       </MainWrapper>
     </BrowserRouter>
   )
