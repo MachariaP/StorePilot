@@ -1,5 +1,7 @@
-import { Link, useParams } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Link, useParams, useSearchParams } from 'react-router-dom'
 import useGet from '../../utils/useGet'
+import { verifyPayment } from '../../utils/verifyPayment'
 import { OrderView } from './Checkout'
 
 export const SuccessView = ({ order }) => {
@@ -16,15 +18,62 @@ export const SuccessView = ({ order }) => {
   )
 }
 
-const PaymentSuccess = () => {
-  const { orderId } = useParams()
+const PaidOrder = ({ orderId }) => {
   const order = useGet(`checkout/${encodeURIComponent(orderId)}/`, { auth: true })
 
   return (
-    <main className="container py-4 flex-grow-1">
+    <>
       {order.loading && <p role="status">Loading your order…</p>}
-      {order.error && <p role="alert" className="alert alert-danger">Could not load your order.</p>}
+      {order.error && <p role="alert" className="alert alert-danger">Your order is paid, but could not be loaded.</p>}
       {order.data && <SuccessView order={order.data} />}
+    </>
+  )
+}
+
+export const PaymentResult = ({ result, orderId, onRetry }) => {
+  if (!result) {
+    return (
+      <div className="alert alert-info" role="status">
+        <h1 className="h4">
+          <i className="fas fa-spinner fa-spin me-2" aria-hidden="true" />Verifying your payment
+        </h1>
+        <p className="mb-0">Please wait, and do not reload or leave this page.</p>
+      </div>
+    )
+  }
+  if (result.status === 'paid' || result.status === 'already_paid') return <PaidOrder orderId={orderId} />
+  return (
+    <div className="alert alert-danger" role="alert">
+      <h1 className="h4">{result.message}</h1>
+      <button type="button" className="btn btn-outline-dark me-2" onClick={onRetry}>Check again</button>
+      <Link className="btn btn-primary" to={`/checkout/${orderId}`}>Back to checkout</Link>
+    </div>
+  )
+}
+
+const PaymentSuccess = () => {
+  const { orderId } = useParams()
+  const [query] = useSearchParams()
+  const sessionId = query.get('session_id') ?? ''
+  const [result, setResult] = useState(null)
+  const [attempt, setAttempt] = useState(0)
+
+  useEffect(() => {
+    let current = true
+    verifyPayment(orderId, sessionId).then((answer) => current && setResult(answer))
+    return () => {
+      current = false
+    }
+  }, [orderId, sessionId, attempt])
+
+  const retry = () => {
+    setResult(null)
+    setAttempt((old) => old + 1)
+  }
+
+  return (
+    <main className="container py-4 flex-grow-1">
+      <PaymentResult result={result} orderId={orderId} onRetry={retry} />
     </main>
   )
 }

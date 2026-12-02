@@ -3,7 +3,7 @@ import { MemoryRouter } from 'react-router-dom'
 import { expect, test } from 'vitest'
 import { CartView } from './Cart'
 import { OrderView } from './Checkout'
-import { SuccessView } from './PaymentSuccess'
+import { PaymentResult, SuccessView } from './PaymentSuccess'
 
 const line = {
   id: 1, qty: 2, price: '45.00', subtotal: '90.00', size: 'XL', color: null,
@@ -52,4 +52,12 @@ test('success page only thanks for orders that are paid', () => {
   const order = { ...totals, oid: 'abc123', items: [], payment_status: 'paid' }
   expect(render(<SuccessView order={order} />)).toContain('your order is paid')
   expect(render(<SuccessView order={{ ...order, payment_status: 'pending' }} />)).toContain('not paid yet')
+})
+
+test('payment page waits for the check and offers a way back when it fails', () => {
+  expect(render(<PaymentResult orderId="abc" />)).toContain('Verifying your payment')
+  const html = render(<PaymentResult orderId="abc" result={{ status: 'unpaid', message: 'Not gone through.' }} />)
+  expect(html).toContain('Not gone through.')
+  expect(html).toContain('href="/checkout/abc"')
+  expect(html).not.toContain('your order is paid')
 })

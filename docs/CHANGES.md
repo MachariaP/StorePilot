@@ -608,3 +608,12 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | Thanks shown to anyone who opens the address | The heading follows the order's real status | |
 | "We have sent the order details to your email" | Left out | No email is sent yet |
 | View order, download invoice and go home buttons | Go home; invoices are not built yet | No buttons that do nothing |
+
+## Lecture 79: Verifying the Payment in React
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Form data | JSON | |
+| Order ID read before the order had loaded (fixed on camera) | Taken from the address | |
+| A separate screen for each message | Paid shows the order; anything else shows the reason, "Check again" and a way back | The shopper is never stuck |
+| "Already paid" shown differently from success | Both show the paid order | A reload should not look like a problem |
