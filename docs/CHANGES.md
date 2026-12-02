@@ -391,3 +391,12 @@ No new code: the video decodes the refresh token to get the user ID. StorePilot 
 |---|---|---|
 | 30 letters from `Math.random` | 40 characters from the browser's secure random generator | The ID is the key to a guest cart |
 | Kept after logout | Replaced on logout | Shared devices do not keep someone else's cart |
+
+## Lecture 52: Add to Cart
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Sends price, shipping and user ID | Sends only the product, choices, quantity, country and cart ID | The server decides prices and identity |
+| Result logged to the console | Success or reason shown under the button | |
+| A product with sizes or colours can be added without choosing | A choice is required, checked on the server | Orders need to say what to ship |
+| Crashes fixed on camera (decimals, empty user) | Not present | |

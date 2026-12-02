@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import useGet from '../../utils/useGet'
+import AddToCart from './AddToCart'
 import DeliveryCountry from './DeliveryCountry'
 import { Price } from './ProductCard'
 import ProductOptions from './ProductOptions'
@@ -36,6 +37,7 @@ export const ProductView = ({ product }) => {
       <p style={{ whiteSpace: 'pre-line' }}>{product.description}</p>
       <ProductOptions product={product} choice={choice} onChange={setChoice} />
       <DeliveryCountry />
+      <AddToCart product={product} choice={choice} />
     </div>
     {product.specification.length > 0 && (
       <div className="col-12">

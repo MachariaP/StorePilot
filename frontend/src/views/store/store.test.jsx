@@ -34,4 +34,5 @@ test('product page shows pictures, specifications, sizes and colours', () => {
   expect(html).not.toContain('<script>')
   expect(html).toContain('type="radio"')
   expect(html).toContain('name="qty"')
+  expect(html).toContain('Out of stock</button>')
 })

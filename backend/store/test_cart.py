@@ -16,11 +16,12 @@ class CartApiTests(TestCase):
         vendor = Vendor.objects.create(user=User.objects.create_user(username='v', email='v@a.com'), name='Shop')
         self.product = Product.objects.create(title='Mug', vendor=vendor, price=100, shipping_amount=10, stock_qty=5)
         Size.objects.create(product=self.product, name='Big', price=150)
+        Size.objects.create(product=self.product, name='Standard')  # no price of its own
         self.buyer = User.objects.create_user(username='b', email='b@a.com')
 
     def add(self, user=None, **data):
         headers = {'HTTP_AUTHORIZATION': f'Bearer {RefreshToken.for_user(user).access_token}'} if user else {}
-        payload = {'cart_id': CART, 'product_id': self.product.id, 'qty': 2, **data}
+        payload = {'cart_id': CART, 'product_id': self.product.id, 'qty': 2, 'size': 'Standard', **data}
         return self.client.post('/api/v1/cart/', payload, **headers)
 
     def test_prices_come_from_the_server_and_lines_update(self):
@@ -33,7 +34,7 @@ class CartApiTests(TestCase):
         self.assertEqual((line.price, line.subtotal), (150, 450))
 
     def test_rejects_impossible_choices(self):
-        for bad in ({'qty': 0}, {'qty': 6}, {'size': 'Huge'}, {'color': 'Pink'}, {'cart_id': 'short'}):
+        for bad in ({'qty': 0}, {'qty': 6}, {'size': 'Huge'}, {'size': ''}, {'color': 'Pink'}, {'cart_id': 'short'}):
             self.assertEqual(self.add(**bad).status_code, 400, bad)
         Product.objects.update(status=Product.Status.DRAFT)
         self.assertEqual(self.add().status_code, 400)
