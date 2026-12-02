@@ -89,3 +89,9 @@ Treated as theory from its title; no code changes.
 | Video | StorePilot | Why |
 |---|---|---|
 | `try`/`except` around the vendor ID | `getattr` with a default of 0 | Same result without hiding other errors |
+
+## Lecture 18: Registration Serializer
+
+| Video | StorePilot | Why |
+|---|---|---|
+| `create` splits the email into a username again | Left to the `User` model | One place, and it avoids duplicate usernames |
