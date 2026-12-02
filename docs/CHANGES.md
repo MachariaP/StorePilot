@@ -821,3 +821,9 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | Vendor ID in the address, open to anyone | The shop comes from the login; others are refused | Sales figures are private |
 | Revenue is subtotal plus shipping | The same, less the vendor's own coupon discounts | Discounted money was never received |
 | Orders counted through the order's vendor list | Counted through the shop's paid lines | |
+
+## Lecture 108: Dashboard Figures
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Each figure fetched into its own state | One request, shared loading and error handling | |
