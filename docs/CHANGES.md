@@ -118,3 +118,10 @@ Before going live, add rate limiting to the login endpoint.
 |---|---|---|
 | Placeholder terms URL, instructor's email and a BSD license in the API info | Left out | They would be false for this product; add your own |
 | Docs open to everyone at the home page | Same | Restrict or remove before production |
+
+## Lecture 22: Auth Store (Zustand)
+
+| Video | StorePilot | Why |
+|---|---|---|
+| `simple-zustand-devtools` package | Zustand's built-in `devtools` middleware, development only | One less dependency |
+| No frontend tests | Vitest added (`yarn test`) | Checks the logic before any screen exists |
