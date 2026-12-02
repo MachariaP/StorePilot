@@ -7,6 +7,7 @@ import Login from './views/auth/Login'
 import Logout from './views/auth/Logout'
 import Register from './views/auth/Register'
 import StoreFooter from './views/base/StoreFooter'
+import ErrorBoundary from './views/base/ErrorBoundary'
 import NotFound from './views/base/NotFound'
 import Contact from './views/info/Contact'
 import InfoPage from './views/info/InfoPage'
@@ -48,6 +49,7 @@ function App() {
     <BrowserRouter>
       <MainWrapper>
         <StoreHeader />
+        <ErrorBoundary>
         <Routes>
           <Route path="/" element={<Products />} />
           <Route path="/detail/:slug" element={<ProductDetail />} />
@@ -97,6 +99,7 @@ function App() {
           <Route path="/logout" element={<Logout />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
+        </ErrorBoundary>
         <StoreFooter />
       </MainWrapper>
     </BrowserRouter>

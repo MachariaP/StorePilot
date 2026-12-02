@@ -32,6 +32,9 @@ ALLOWED_HOSTS = [host.strip() for host in (
     os.environ.get('DJANGO_ALLOWED_HOSTS', '') + ',' + os.environ.get('RAILWAY_PUBLIC_DOMAIN', '')
 ).split(',') if host.strip()]
 
+if os.environ.get('RAILWAY_ENVIRONMENT'):
+    ALLOWED_HOSTS.append('healthcheck.railway.app')  # the address Railway's health check uses
+
 # Debug stays on for local work and is off as soon as the settings describe a hosted server
 HOSTED = bool(ALLOWED_HOSTS or os.environ.get('DATABASE_URL') or os.environ.get('RAILWAY_ENVIRONMENT'))
 DEBUG = os.environ.get('DJANGO_DEBUG', 'false' if HOSTED else 'true').lower() == 'true'
@@ -48,6 +51,7 @@ API_DOCS = os.environ.get('DJANGO_API_DOCS', str(DEBUG)).lower() == 'true'
 if not DEBUG:
     SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')  # the host ends HTTPS in front of us
     SECURE_SSL_REDIRECT = os.environ.get('DJANGO_SSL_REDIRECT', 'true').lower() == 'true'
+    SECURE_REDIRECT_EXEMPT = [r'^api/v1/health/$']  # hosts check it over plain HTTP inside their network
     SECURE_HSTS_SECONDS = int(os.environ.get('DJANGO_HSTS_SECONDS', '3600'))
     SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = True
     CSRF_TRUSTED_ORIGINS = [f'https://{host}' for host in ALLOWED_HOSTS]
@@ -253,3 +257,21 @@ JAZZMIN_UI_TWEAKS = {
 }
 
 AUTH_USER_MODEL = 'userauths.User'
+
+# Everything goes to the server log. Errors are also emailed to ERROR_EMAIL when debug is off.
+ERROR_EMAIL = os.environ.get('ERROR_EMAIL', '')
+ADMINS = [('Owner', ERROR_EMAIL)] if ERROR_EMAIL else []
+SERVER_EMAIL = DEFAULT_FROM_EMAIL
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'formatters': {'line': {'format': '{asctime} {levelname} {name}: {message}', 'style': '{'}},
+    'filters': {'hosted': {'()': 'django.utils.log.RequireDebugFalse'}},
+    'handlers': {
+        'console': {'class': 'logging.StreamHandler', 'formatter': 'line'},
+        'mail': {'class': 'django.utils.log.AdminEmailHandler', 'level': 'ERROR', 'filters': ['hosted']},
+    },
+    'root': {'handlers': ['console'], 'level': 'WARNING'},
+    'loggers': {name: {'handlers': ['console', 'mail'], 'level': 'INFO', 'propagate': False}
+                for name in ('django', 'store', 'userauths', 'vendor', 'customer', 'api')},
+}
