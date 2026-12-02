@@ -735,3 +735,10 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 |---|---|---|
 | Profile fetched again in the sidebar and the page | Fetched once by the layout | |
 | Login kept being lost; the app wrapper added on camera | Already wraps the app | |
+
+## Lecture 96: Order List
+
+| Video | StorePilot | Why |
+|---|---|---|
+| `moment` | `dayjs`, already installed | |
+| Template table | Bootstrap table with an empty-list message | |

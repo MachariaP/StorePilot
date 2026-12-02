@@ -2,6 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { MemoryRouter } from 'react-router-dom'
 import { expect, test } from 'vitest'
 import CustomerLayout, { ProfileBadge } from './CustomerLayout'
+import { OrderTable } from './Orders'
 
 const render = (element) => renderToStaticMarkup(<MemoryRouter>{element}</MemoryRouter>)
 
@@ -12,4 +13,12 @@ test('the account area has its own menu', () => {
 test('shows who is signed in', () => {
   const html = render(<ProfileBadge profile={{ full_name: 'Ann', image: '/a.png', user: { email: 'a@a.com' } }} />)
   for (const text of ['Ann', 'a@a.com', '/a.png']) expect(html).toContain(text)
+})
+
+const order = { oid: 'abc123', date: '2026-12-02T10:00:00Z', payment_status: 'paid', order_status: 'pending', total: '110.00' }
+
+test('lists orders with a link to each', () => {
+  const html = render(<OrderTable orders={[order]} />)
+  for (const text of ['abc123', '2 Dec 2026', '110.00', 'href="/customer/orders/abc123"']) expect(html).toContain(text)
+  expect(render(<OrderTable orders={[]} />)).toContain('No paid orders yet')
 })
