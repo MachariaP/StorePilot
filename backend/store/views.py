@@ -11,13 +11,14 @@ from rest_framework_simplejwt.authentication import JWTAuthentication
 from .cart import price_line
 from .models import Cart, CartOrder, Category, Product
 from .orders import apply_coupon, place_order
-from .payments import start_payment, verify_payment
+from .payments import check_mpesa, start_mpesa, start_payment, verify_payment
 from .serializers import (
     ApplyCouponSerializer,
     CartInputSerializer,
     CartOrderSerializer,
     CartSerializer,
     CategorySerializer,
+    MpesaSerializer,
     OrderInputSerializer,
     ProductSerializer,
     VerifyPaymentSerializer,
@@ -207,3 +208,30 @@ class PaymentSuccessAPIView(generics.GenericAPIView):
         order = get_object_or_404(visible_orders(request.user), oid=data['order_id'])
         result = verify_payment(order, data['session_id'])
         return Response({'status': result, 'message': self.messages[result]})
+
+
+class MpesaAPIView(generics.GenericAPIView):
+    """Send an M-Pesa prompt for an order: POST phone."""
+
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [AllowAny]
+    serializer_class = MpesaSerializer
+    throttle_classes = [ScopedRateThrottle]  # nobody should be able to flood a phone with prompts
+    throttle_scope = 'mpesa'
+
+    def post(self, request, oid):
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        order = get_object_or_404(visible_orders(request.user), oid=oid)
+        return Response({'status': start_mpesa(order, serializer.validated_data['phone'])})
+
+
+class MpesaStatusAPIView(generics.GenericAPIView):
+    """Ask Safaricom how the order's latest prompt went."""
+
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [AllowAny]
+    serializer_class = serializers.Serializer
+
+    def post(self, request, oid):
+        return Response({'status': check_mpesa(get_object_or_404(visible_orders(request.user), oid=oid))})

@@ -167,11 +167,20 @@ FRONTEND_URL = os.environ.get('FRONTEND_URL', 'http://localhost:5173')
 PASSWORD_RESET_TIMEOUT = 60 * 60  # reset links last one hour
 
 REST_FRAMEWORK = {
-    'DEFAULT_THROTTLE_RATES': {'password_reset': '5/hour', 'coupon': '30/hour'},
+    'DEFAULT_THROTTLE_RATES': {'password_reset': '5/hour', 'coupon': '30/hour', 'mpesa': '10/hour'},
 }
 
 # Card payments. Use a test key (sk_test_...) until the shop is ready to take real money.
 STRIPE_SECRET_KEY = os.environ.get('STRIPE_SECRET_KEY', '')
+
+# M-Pesa (Safaricom Daraja). Defaults to the sandbox; live use needs https://api.safaricom.co.ke
+MPESA_BASE_URL = os.environ.get('MPESA_BASE_URL', 'https://sandbox.safaricom.co.ke')
+MPESA_CONSUMER_KEY = os.environ.get('MPESA_CONSUMER_KEY', '')
+MPESA_CONSUMER_SECRET = os.environ.get('MPESA_CONSUMER_SECRET', '')
+MPESA_SHORTCODE = os.environ.get('MPESA_SHORTCODE', '')
+MPESA_PASSKEY = os.environ.get('MPESA_PASSKEY', '')
+# Safaricom requires a public https address you control; its messages are not relied on
+MPESA_CALLBACK_URL = os.environ.get('MPESA_CALLBACK_URL', '')
 
 # Percentage of each cart line's subtotal charged to the buyer as the platform fee
 SERVICE_FEE_PERCENT = os.environ.get('SERVICE_FEE_PERCENT', '10')

@@ -190,6 +190,7 @@ class CartOrder(Amounts):
     order_status = models.CharField(max_length=100, choices=OrderStatus.choices, default=OrderStatus.PENDING)
     cart_id = models.CharField(max_length=1000, blank=True, db_index=True, editable=False)
     stripe_session_id = models.CharField(max_length=1000, blank=True, editable=False)
+    mpesa_request_id = models.CharField(max_length=100, blank=True, editable=False)
     initial_total = money_field()  # before coupons
     saved = money_field()
     full_name = models.CharField(max_length=100, null=True, blank=True)

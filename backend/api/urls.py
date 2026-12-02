@@ -19,6 +19,8 @@ urlpatterns = [
     path('coupon/', store_views.CouponAPIView.as_view()),
     path('stripe-checkout/<str:oid>/', store_views.StripeCheckoutAPIView.as_view()),
     path('payment-success/', store_views.PaymentSuccessAPIView.as_view()),
+    path('mpesa/<str:oid>/', store_views.MpesaAPIView.as_view()),
+    path('mpesa/<str:oid>/status/', store_views.MpesaStatusAPIView.as_view()),
     path('orders/', store_views.CreateOrderAPIView.as_view()),
     path('category/', store_views.CategoryListAPIView.as_view()),
     path('products/', store_views.ProductListAPIView.as_view()),

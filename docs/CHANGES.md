@@ -637,3 +637,14 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | Instructor's email template | Own short HTML and text templates | |
 | New email field on vendors considered | The vendor's account email | Which the video also settles on |
 | Orders reset to pending in the admin to resend | Covered by tests | |
+
+## Section 27: M-Pesa instead of PayPal (lectures 82 to 84)
+
+| Video | StorePilot | Why |
+|---|---|---|
+| PayPal buttons, access token and verification | M-Pesa prompt to the buyer's phone (Safaricom Daraja STK push) | Chosen for the Kenyan market; PayPal is not built |
+| | The server asks Safaricom for the result; its callback is ignored | Callbacks are unsigned, and no public server is needed to confirm |
+| | Whole shillings, rounded up | M-Pesa takes no cents |
+| | The order cannot change, and no second prompt or card page starts, while a prompt is waiting | Nobody pays twice or pays an old amount |
+| | 10 prompts an hour per visitor | A phone cannot be flooded |
+| | PayBill only | A Till number needs a different request type |

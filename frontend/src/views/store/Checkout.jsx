@@ -4,6 +4,7 @@ import { money } from '../../utils/money'
 import useGet from '../../utils/useGet'
 import CartSummary from './CartSummary'
 import CouponForm from './CouponForm'
+import MpesaForm from './MpesaForm'
 import PayButton from './PayButton'
 
 const DETAILS = [
@@ -42,7 +43,12 @@ export const OrderView = ({ order, onChange }) => {
       <div className="col-lg-4">
         <CartSummary totals={order} title="Order summary" />
         {order.payment_status === 'pending' && <CouponForm orderId={order.oid} onApplied={onChange} />}
-        {order.payment_status === 'pending' && <PayButton orderId={order.oid} />}
+        {order.payment_status === 'pending' && (
+          <>
+            <MpesaForm orderId={order.oid} mobile={order.mobile} onPaid={onChange} />
+            <PayButton orderId={order.oid} />
+          </>
+        )}
         {order.payment_status === 'paid' && <p className="alert alert-success mt-3">This order is paid.</p>}
       </div>
     </div>

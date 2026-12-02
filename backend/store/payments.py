@@ -1,26 +1,18 @@
-"""Card payments through Stripe's hosted checkout page. The amount always comes from the order."""
+"""Payments: Stripe's hosted card page and M-Pesa prompts. The amount always comes from the order."""
 import logging
 
 import stripe
 from django.conf import settings
 from django.db import transaction
-from rest_framework.exceptions import APIException, ValidationError
+from rest_framework.exceptions import ValidationError
 
+from . import mpesa
+from .errors import PaymentError, PaymentsOff
 from .models import CartOrder
 from .notifications import notify_paid
 
 CURRENCY = 'kes'  # the shop's currency
 logger = logging.getLogger(__name__)
-
-
-class PaymentError(APIException):
-    status_code = 502
-    default_detail = 'The payment service could not be reached. Try again shortly.'
-
-
-class PaymentsOff(APIException):
-    status_code = 503
-    default_detail = 'Card payments are not set up yet.'
 
 
 def _stripe(method, *args, **kwargs):
@@ -38,8 +30,61 @@ def _success_url(order, session_id):
     return f'{settings.FRONTEND_URL}/payment-success/{order.oid}?session_id={session_id}'
 
 
+def _mark_paid(order):
+    order.payment_status = CartOrder.PaymentStatus.PAID
+    order.save(update_fields=['payment_status', 'mpesa_request_id'])
+    notify_paid(order)  # reached once: paid orders are never checked again
+
+
+def close_prompt(order):
+    """Refuse to go on while an M-Pesa prompt could still pay, or already has."""
+    if not order.mpesa_request_id:
+        return
+    result = mpesa.query(order.mpesa_request_id)
+    if result == 'pending':
+        raise ValidationError({'order': 'An M-Pesa prompt is still waiting on the phone. Try again in a minute.'})
+    if result == 'paid':
+        raise ValidationError({'order': f'Order {order.oid} was paid by M-Pesa. '
+                                        'Open its checkout page and pay with M-Pesa to confirm it.'})
+    order.mpesa_request_id = ''
+
+
+def _pending_order(order):
+    order = CartOrder.objects.select_for_update().get(pk=order.pk)
+    if order.payment_status != CartOrder.PaymentStatus.PENDING:
+        raise ValidationError({'order': 'This order is not waiting for payment.'})
+    return order
+
+
+@transaction.atomic
+def start_mpesa(order, phone):
+    """Send a prompt to the phone, unless an earlier one turns out to have paid. Returns a short status."""
+    order = _pending_order(order)
+    if order.mpesa_request_id and mpesa.query(order.mpesa_request_id) == 'paid':
+        _mark_paid(order)
+        return 'paid'
+    close_session(order)  # also refuses while an earlier prompt is waiting
+    order.mpesa_request_id = mpesa.send_prompt(order, phone)
+    order.save(update_fields=['mpesa_request_id', 'stripe_session_id'])
+    return 'sent'
+
+
+@transaction.atomic
+def check_mpesa(order):
+    order = CartOrder.objects.select_for_update().get(pk=order.pk)
+    if order.payment_status == CartOrder.PaymentStatus.PAID:
+        return 'paid'
+    if not order.mpesa_request_id:
+        raise ValidationError({'order': 'No M-Pesa payment was started for this order.'})
+    result = mpesa.query(order.mpesa_request_id)
+    if result == 'paid':
+        _mark_paid(order)
+    return result
+
+
 def close_session(order):
-    """Call before an order changes: its old payment page must not be able to pay the old amount."""
+    """Call before an order changes: no old payment page or phone prompt may pay the old amount."""
+    close_prompt(order)
     if not order.stripe_session_id:
         return
     session = _stripe(stripe.checkout.Session.retrieve, order.stripe_session_id)
@@ -54,9 +99,8 @@ def close_session(order):
 @transaction.atomic
 def start_payment(order):
     """The address of a fresh Stripe page for this order, or of the confirmation if it was paid there."""
-    order = CartOrder.objects.select_for_update().get(pk=order.pk)
-    if order.payment_status != CartOrder.PaymentStatus.PENDING:
-        raise ValidationError({'order': 'This order is not waiting for payment.'})
+    order = _pending_order(order)
+    close_prompt(order)
     if order.stripe_session_id:
         old = _stripe(stripe.checkout.Session.retrieve, order.stripe_session_id)
         if old.status == 'complete':
@@ -81,7 +125,7 @@ def start_payment(order):
         cancel_url=f'{settings.FRONTEND_URL}/checkout/{order.oid}',
     )
     order.stripe_session_id = session.id
-    order.save(update_fields=['stripe_session_id'])
+    order.save(update_fields=['stripe_session_id', 'mpesa_request_id'])
     return session.url
 
 
@@ -103,7 +147,5 @@ def verify_payment(order, session_id):
             order.oid, int(order.total * 100), CURRENCY):
         logger.error('Stripe session %s does not match order %s', session_id, order.oid)
         raise ValidationError({'session_id': 'This payment does not match the order. Please contact us.'})
-    order.payment_status = CartOrder.PaymentStatus.PAID
-    order.save(update_fields=['payment_status'])
-    notify_paid(order)  # reached once: later checks return 'already_paid' above
+    _mark_paid(order)
     return 'paid'

@@ -36,7 +36,7 @@ test('checkout shows the items, delivery details and totals', () => {
     items: [{ id: 1, qty: 2, size: 'XL', color: null, subtotal: '90.00', product: { title: 'Red Mug' } }],
   }
   const html = render(<OrderView order={order} />)
-  for (const text of ['Red Mug', 'Ann', 'Nairobi', 'Order summary', '118.40', 'Pay with Stripe']) {
+  for (const text of ['Red Mug', 'Ann', 'Nairobi', 'Order summary', '118.40', 'Pay with Stripe', 'Pay with M-Pesa']) {
     expect(html).toContain(text)
   }
   expect(html).toContain('Coupon code')
@@ -46,6 +46,7 @@ test('checkout shows the items, delivery details and totals', () => {
   expect(discounted).toContain('9.00')
   expect(render(<OrderView order={{ ...order, payment_status: 'paid' }} />)).not.toContain('Coupon code')
   expect(render(<OrderView order={{ ...order, payment_status: 'paid' }} />)).not.toContain('Pay with Stripe')
+  expect(render(<OrderView order={{ ...order, payment_status: 'paid' }} />)).not.toContain('M-Pesa')
 })
 
 test('success page only thanks for orders that are paid', () => {

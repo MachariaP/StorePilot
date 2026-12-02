@@ -34,7 +34,7 @@ Work to finish before real customers or a buyer use StorePilot.
 - [ ] **Add a Stripe webhook,** so a payment is recorded even if the buyer never returns to the site.
 - [ ] **Empty the cart after payment.**
 - [ ] **Confirm Stripe is available to your business** and charges in shillings; cards only for now.
-- [ ] **Finish checkout.** Card payment through Stripe is built but untested against Stripe itself: add a test key, pay with card 4242 4242 4242 4242 and confirm the order shows as paid. PayPal is not built yet.
+- [ ] **Finish checkout.** Card payment through Stripe is built but untested against Stripe itself: add a test key, pay with card 4242 4242 4242 4242 and confirm the order shows as paid. PayPal was replaced by M-Pesa.
 - [ ] **Choose a location service for production,** or drop the button: the free OpenStreetMap lookup has strict usage limits. Mention it in the privacy policy.
 - [ ] **Decide the service fee** (default 10% of the subtotal, `SERVICE_FEE_PERCENT`) and tell buyers about it.
 - [ ] **Enter correct tax rates** (for example Kenyan VAT; confirm the rate with an accountant). Countries without a rate pay no tax.
@@ -44,7 +44,10 @@ Work to finish before real customers or a buyer use StorePilot.
 - [x] **Choose the shop's currency:** Kenyan shillings, with a US dollar option.
   Implemented: 2026-12-02, `feat/currency-choice`
 - [ ] **Keep the dollar rate current.** It is a fixed placeholder (129 KES per USD, `VITE_KES_PER_USD`); use a live rate before charging in dollars.
-- [ ] **Add M-Pesa payments** if Kenyan buyers should pay that way; the course covers only Stripe and PayPal.
+- [x] **Add M-Pesa payments** (instead of PayPal).
+  Implemented: 2026-12-02, `feat/mpesa`
+- [ ] **Test M-Pesa against Safaricom:** add sandbox keys to `.env` and pay once; then apply for live (Go Live) credentials.
+- [ ] **Record M-Pesa payments when the buyer leaves the page;** today they are confirmed only while checkout is open or when Pay is pressed again.
 - [ ] **Decide whether products of inactive vendors are shown.** New vendors start inactive, and their published products are currently public.
 - [ ] **Paginate the product list** before the catalogue grows large.
 - [ ] **Add default pictures** `vendor.jpg`, `category.jpg` and `product.jpg` under `backend/media/`.
@@ -57,4 +60,4 @@ Work to finish before real customers or a buyer use StorePilot.
 - [ ] **Add the default profile picture** at `backend/media/default/default-user.jpg`, and make sure deployment includes it.
 - [ ] **Confirm resale rights** with the course instructor in writing, and check the licenses of any templates and libraries.
 - [ ] **Write your own terms of service and privacy policy.**
-- [ ] **Confirm payment options for your market.** The course covers Stripe and PayPal; M-Pesa is not in its outline.
+- [ ] **Confirm payment options for your market.** M-Pesa and Stripe cards are built.
