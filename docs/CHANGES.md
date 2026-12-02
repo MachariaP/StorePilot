@@ -317,3 +317,15 @@ Order data includes contact details: the views must only return it to the buyer 
 |---|---|---|
 | `get_object` override with `Product.objects.get(slug=...)` | `lookup_field = 'slug'` | A missing slug gives "not found" instead of a server error |
 | Any product can be opened | Published products only | Drafts must stay private |
+
+## Lecture 44: Product List
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Instructor's template markup | Bootstrap cards | Templates are not in the project |
+| Responses set straight into state | Loading, error and empty messages | Visitors see what is happening |
+| Old price always struck through | Only when higher than the price | No false discounts |
+| Category loop left as homework | Done, shown below the products | |
+| Rating field made nullable to fix a crash | Not needed | The rating has a default and is calculated |
+| Dashboard placeholder kept as a file | Removed; products are the home page | |
+| Add-to-cart controls in the template | Added with the cart lectures | No buttons that do nothing |
