@@ -2,6 +2,7 @@ import Cookies from 'js-cookie'
 import { jwtDecode } from 'jwt-decode'
 import { useAuthStore } from '../store/auth'
 import apiInstance from './axios'
+import { forgetCart } from './cartId'
 
 const COOKIE = { secure: true, sameSite: 'strict' }
 
@@ -17,6 +18,7 @@ export const setAuthUser = (access, refresh) => {
 export const logout = () => {
   Cookies.remove('access_token')
   Cookies.remove('refresh_token')
+  forgetCart() // the next person on this device starts with an empty cart
   useAuthStore.getState().setUser(null)
 }
 
