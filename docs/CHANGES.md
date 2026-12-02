@@ -768,3 +768,11 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | Video | StorePilot | Why |
 |---|---|---|
 | Product card markup copied from the home page | The shared product grid | No duplicate code |
+
+## Lecture 101: Adding to the Wishlist
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Form data with the user ID | Product ID only | |
+| Heart button for everyone | Shown to signed-in shoppers | A guest has no wishlist |
+| Add function copied into the wishlist page | One button component; the page reloads its list | |
