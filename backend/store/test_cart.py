@@ -56,3 +56,13 @@ class CartApiTests(TestCase):
         self.assertEqual((line.tax_fee, line.service_fee, line.total), (32, 20, Decimal('272.00')))
         self.add(country='Atlantis')  # no rate recorded
         self.assertEqual(Cart.objects.get().tax_fee, 0)
+
+    @override_settings(SERVICE_FEE_PERCENT='10')
+    def test_totals_add_up_only_your_cart(self):
+        other = Product.objects.create(title='Cup', vendor=self.product.vendor, price='0.10', stock_qty=9)
+        self.add()
+        self.add(product_id=other.id, qty=3, size='')
+        totals = self.client.get(f'/api/v1/cart/totals/?cart_id={CART}').json()
+        self.assertEqual(totals, {'subtotal': '200.30', 'shipping_amount': '20.00', 'tax_fee': '0.00',
+                                  'service_fee': '20.03', 'total': '240.33'})
+        self.assertEqual(self.client.get('/api/v1/cart/totals/?cart_id=other').json()['total'], '0.00')

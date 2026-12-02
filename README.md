@@ -48,6 +48,7 @@ Interactive API docs: <http://127.0.0.1:8000/>.
 | `/api/v1/products/` | Published products |
 | `/api/v1/products/<slug>/` | One published product |
 | `/api/v1/cart/?cart_id=…` | One cart (`POST` to `/api/v1/cart/` adds or updates a line) |
+| `/api/v1/cart/totals/?cart_id=…` | That cart's totals |
 
 Carts add the product's shipping, the country's tax (set under **Taxes** in the admin) and a service fee (`SERVICE_FEE_PERCENT`, default 10%).
 

@@ -450,3 +450,10 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 |---|---|---|
 | Hides "No size" and "no color" placeholders | Size and colour shown only when set | |
 | Blank page while loading or on failure | Loading, error and empty messages | |
+
+## Lecture 60: Cart Totals API
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Loop with floating-point addition | The database sums exact decimals | No rounding errors with money |
+| User ID in the address | From the login token | Carts stay private |
