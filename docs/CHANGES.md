@@ -384,3 +384,10 @@ Order data includes contact details: the views must only return it to the buyer 
 ## Lecture 50: Current User
 
 No new code: the video decodes the refresh token to get the user ID. StorePilot already keeps the signed-in user in the auth store (`useAuthStore().user()`), and the cart API takes the account from the login token, so the browser never sends a user ID.
+
+## Lecture 51: Cart ID
+
+| Video | StorePilot | Why |
+|---|---|---|
+| 30 letters from `Math.random` | 40 characters from the browser's secure random generator | The ID is the key to a guest cart |
+| Kept after logout | Replaced on logout | Shared devices do not keep someone else's cart |
