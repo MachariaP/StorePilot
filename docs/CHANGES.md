@@ -407,3 +407,10 @@ No new code: the video decodes the refresh token to get the user ID. StorePilot 
 |---|---|---|
 | Shared page state keyed by product ID | Each card keeps its own choices | No mix-ups between products, much less code |
 | Options always expanded | Folded under "Choose options" | Cards stay tidy |
+
+## Lecture 54: Add to Cart from the List
+
+| Video | StorePilot | Why |
+|---|---|---|
+| The add function copied into the list page | The same button component on both pages | One place to fix |
+| Location looked up again | The saved delivery country | |
