@@ -424,3 +424,10 @@ No new code: the video decodes the refresh token to get the user ID. StorePilot 
 | Logout alert inside the logout function | Shown by the logout page | The function also runs when a session expires |
 
 SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and Belarusian domains. Replace it if you or a buyer will target those markets.
+
+## Lecture 56: Header Links by Login State
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Show links depending on login | Already done since lecture 35 | |
+| Dashboard link to a page that does not exist | A small private dashboard page | No dead link; this is the first use of the private route |

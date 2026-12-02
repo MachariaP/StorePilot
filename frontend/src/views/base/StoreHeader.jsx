@@ -9,7 +9,7 @@ const StoreHeader = () => {
   const { currency, setCurrency } = useCurrencyStore()
   const close = () => setOpen(false)
   const links = loggedIn
-    ? [['/logout', 'Log out', 'fa-right-from-bracket']]
+    ? [['/dashboard', 'Dashboard', 'fa-gauge'], ['/logout', 'Log out', 'fa-right-from-bracket']]
     : [['/login', 'Log in', 'fa-right-to-bracket'], ['/register', 'Register', 'fa-user-plus']]
 
   return (
