@@ -6,6 +6,14 @@ Tick each item when done. Wider launch work is in [before-launch.md](before-laun
 Put settings in `backend/.env` (never commit it or paste keys into chats), then restart
 the Django server. The names are listed in `backend/.env.example`.
 
+## First: check the settings
+
+After adding keys, run this in `backend` (it never prints them), then do the payments below.
+
+```bash
+venv/bin/python manage.py check_services --email you@example.com
+```
+
 ## Shop data (the development database is empty)
 
 - [ ] In the admin, add a category, a vendor, a few published products with stock, a coupon and Kenya's tax rate.
