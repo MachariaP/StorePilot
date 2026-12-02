@@ -1045,3 +1045,4 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | Stripe webhook, M-Pesa callback and a scheduled `reconcile_payments` check | A buyer who closes the page is still recorded as paid |
 | Vendors mark their lines shipped or delivered with courier and tracking number; buyers see it and get an email | Orders stayed "pending" forever |
 | Sign-in limited to 10 a minute and registration to 10 an hour per visitor | Passwords could be guessed without limit |
+| Logging out cancels the refresh token on the server | A copied token stayed usable. An access token still lasts up to 5 minutes |

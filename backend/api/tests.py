@@ -160,3 +160,14 @@ class LoginLimitTests(TestCase):
     def test_registrations_are_limited(self):
         codes = [self.client.post('/api/v1/user/register/', {}).status_code for _ in range(11)]
         self.assertEqual((codes[0], codes[-1]), (400, 429))
+
+
+class LogoutTests(TestCase):
+    def setUp(self):
+        cache.clear()
+
+    def test_a_logged_out_session_cannot_be_renewed(self):
+        get_user_model().objects.create_user(username='lo', email='lo@a.com', password='a-long-test-passphrase')
+        refresh = self.client.post('/api/v1/user/token/', {'email': 'lo@a.com', 'password': 'a-long-test-passphrase'}).json()['refresh']
+        self.assertEqual(self.client.post('/api/v1/user/logout/', {'refresh': refresh}).status_code, 200)
+        self.assertEqual(self.client.post('/api/v1/user/token/refresh/', {'refresh': refresh}).status_code, 401)

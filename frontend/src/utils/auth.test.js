@@ -7,7 +7,7 @@ vi.mock('js-cookie', () => ({
 
 import { useAuthStore } from '../store/auth'
 import { fakeToken } from '../test-helpers'
-import { isAccessTokenExpired, refreshTokens, setUser } from './auth'
+import { isAccessTokenExpired, logout, refreshTokens, setUser } from './auth'
 import apiInstance from './axios'
 
 beforeEach(() => {
@@ -37,5 +37,13 @@ test('a rejected refresh token logs the user out', async () => {
   jar.set('refresh_token', 'used')
   vi.spyOn(apiInstance, 'post').mockRejectedValue({ response: { status: 401 } })
   await expect(refreshTokens()).rejects.toBeTruthy()
+  expect(jar.size).toBe(0)
+})
+
+test('logging out ends the session on the server and clears this device', () => {
+  jar.set('refresh_token', 'mine')
+  const post = vi.spyOn(apiInstance, 'post').mockResolvedValue({})
+  logout()
+  expect(post).toHaveBeenCalledWith('user/logout/', { refresh: 'mine' })
   expect(jar.size).toBe(0)
 })

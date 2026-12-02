@@ -16,6 +16,12 @@ export const setAuthUser = (access, refresh) => {
 }
 
 export const logout = () => {
+  const refresh = Cookies.get('refresh_token')
+  // Ends the session on the server too; this device is signed out whether or not that succeeds
+  if (refresh) {
+    apiInstance.post('user/logout/', { refresh })
+      .catch((error) => console.warn('Could not end the session on the server', error))
+  }
   Cookies.remove('access_token')
   Cookies.remove('refresh_token')
   forgetCart() // the next person on this device starts with an empty cart
