@@ -22,6 +22,10 @@ is plain Bootstrap.
 | Course "Full project demo" | Sampled about ten moments of the video and parts of its transcript, not the whole hour |
 | Real Stripe, M-Pesa, email, S3, hosting; load testing; screen reader testing | **Not tested** |
 
+> **Phase 1 done on 2026-12-02:** sections 1.1, 1.2, 1.3 and 1.6, login limits and server logout (2.1, 2.3)
+> and the "page not found" page. The webhook and scheduled check still need setting up once hosted, and
+> stock is not reserved while a payment is in progress.
+
 ## 1. Blockers: money and orders
 
 | # | Missing | What goes wrong |

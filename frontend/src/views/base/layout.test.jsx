@@ -1,3 +1,4 @@
+import NotFound from './NotFound'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { MemoryRouter } from 'react-router-dom'
 import { expect, test } from 'vitest'
@@ -13,4 +14,10 @@ test('header offers log in and register to visitors', () => {
   expect(html).not.toContain('href="/customer/account"')
   expect(html).toContain('StorePilot')
   expect(html).toContain('aria-label="Currency"')
+})
+
+test('an unknown address explains itself and leads home', () => {
+  const html = renderToStaticMarkup(<MemoryRouter><NotFound /></MemoryRouter>)
+  expect(html).toContain('Page not found')
+  expect(html).toContain('href="/"')
 })

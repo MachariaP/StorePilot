@@ -7,6 +7,7 @@ import Login from './views/auth/Login'
 import Logout from './views/auth/Logout'
 import Register from './views/auth/Register'
 import StoreFooter from './views/base/StoreFooter'
+import NotFound from './views/base/NotFound'
 import StoreHeader from './views/base/StoreHeader'
 import Account from './views/customer/Account'
 import Dashboard from './views/vendor/Dashboard'
@@ -81,6 +82,7 @@ function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/logout" element={<Logout />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
         <StoreFooter />
       </MainWrapper>
