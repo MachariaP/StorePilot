@@ -1,5 +1,6 @@
 """The signed-in vendor's own shop. Which shop is always taken from the login, never from the address."""
-from django.db.models import F, Sum
+from django.db.models import Count, F, Sum
+from django.db.models.functions import TruncMonth
 from rest_framework import generics
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
@@ -40,4 +41,18 @@ class StatsAPIView(MyShop, generics.GenericAPIView):
             'products': Product.objects.filter(vendor=self.shop).count(),
             'orders': self.sales().values('order').distinct().count(),
             'revenue': money(self.sales().aggregate(total=Sum(EARNED))['total']),
+        })
+
+
+def by_month(queryset, **totals):
+    """[{'month': '2026-12', ...totals}] oldest first. The year is kept so Decembers never merge."""
+    rows = queryset.annotate(month=TruncMonth('date')).values('month').annotate(**totals).order_by('month')
+    return [{**row, 'month': row['month'].strftime('%Y-%m')} for row in rows]
+
+
+class ChartsAPIView(MyShop, generics.GenericAPIView):
+    def get(self, request):
+        return Response({
+            'orders': by_month(self.sales(), count=Count('order', distinct=True)),
+            'products': by_month(Product.objects.filter(vendor=self.shop), count=Count('id')),
         })
