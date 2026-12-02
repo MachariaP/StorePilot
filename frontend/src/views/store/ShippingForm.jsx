@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { useCountryStore } from '../../store/country'
 import { createOrder } from '../../utils/createOrder'
 import { notify } from '../../utils/toast'
@@ -17,25 +18,26 @@ const GROUPS = [
   ]],
 ]
 
-const ShippingForm = ({ onOrder }) => {
+const ShippingForm = () => {
+  const navigate = useNavigate()
   const country = useCountryStore((state) => state.country)
   const [details, setDetails] = useState({
     full_name: '', email: '', mobile: '', address: '', city: '', state: '', country,
   })
-  const [order, setOrder] = useState({})
+  const [error, setError] = useState(null)
   const [busy, setBusy] = useState(false)
   const change = ({ target }) => setDetails((old) => ({ ...old, [target.name]: target.value }))
 
   const submit = async (event) => {
     event.preventDefault()
     setBusy(true)
-    setOrder({})
+    setError(null)
     const result = await createOrder(details)
-    setOrder(result)
     if (result.orderId) {
       notify('Order created')
-      await onOrder?.() // the cart's tax now follows the delivery country
+      return navigate(`/checkout/${result.orderId}`)
     }
+    setError(result.error)
     setBusy(false)
   }
 
@@ -55,12 +57,7 @@ const ShippingForm = ({ onOrder }) => {
           </div>
         </fieldset>
       ))}
-      {order.error && <p role="alert" className="alert alert-danger">{order.error}</p>}
-      {order.orderId && (
-        <p role="status" className="alert alert-success">
-          Order <strong>{order.orderId}</strong> created. Payment is not available yet.
-        </p>
-      )}
+      {error && <p role="alert" className="alert alert-danger">{error}</p>}
       <button type="submit" className="btn btn-primary" disabled={busy}>
         {busy ? 'Creating order…' : 'Proceed to checkout'}
       </button>
