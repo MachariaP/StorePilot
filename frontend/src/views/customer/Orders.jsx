@@ -4,6 +4,23 @@ import { useCurrencyStore } from '../../store/currency'
 import { money } from '../../utils/money'
 import useGet from '../../utils/useGet'
 
+export const OrderStats = ({ orders }) => {
+  const count = (status) => orders.filter((order) => order.order_status === status).length
+  const stats = [['Total orders', orders.length], ['Pending delivery', count('pending')], ['Fulfilled', count('fulfilled')]]
+  return (
+    <dl className="row g-3 mb-3">
+      {stats.map(([label, value]) => (
+        <div className="col-sm-4" key={label}>
+          <div className="border rounded p-3 text-center">
+            <dt className="small text-secondary fw-normal">{label}</dt>
+            <dd className="h3 mb-0">{value}</dd>
+          </div>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
 export const OrderTable = ({ orders }) => {
   const currency = useCurrencyStore((state) => state.currency)
   if (orders.length === 0) return <p>No paid orders yet.</p>
@@ -40,7 +57,12 @@ const Orders = () => {
       <h1 className="h3">Orders</h1>
       {orders.loading && <p role="status">Loading your orders…</p>}
       {orders.error && <p role="alert" className="alert alert-danger">Could not load your orders.</p>}
-      {orders.data && <OrderTable orders={orders.data} />}
+      {orders.data && (
+        <>
+          <OrderStats orders={orders.data} />
+          <OrderTable orders={orders.data} />
+        </>
+      )}
     </>
   )
 }

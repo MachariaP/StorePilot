@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { MemoryRouter } from 'react-router-dom'
 import { expect, test } from 'vitest'
 import CustomerLayout, { ProfileBadge } from './CustomerLayout'
-import { OrderTable } from './Orders'
+import { OrderStats, OrderTable } from './Orders'
 
 const render = (element) => renderToStaticMarkup(<MemoryRouter>{element}</MemoryRouter>)
 
@@ -21,4 +21,11 @@ test('lists orders with a link to each', () => {
   const html = render(<OrderTable orders={[order]} />)
   for (const text of ['abc123', '2 Dec 2026', '110.00', 'href="/customer/orders/abc123"']) expect(html).toContain(text)
   expect(render(<OrderTable orders={[]} />)).toContain('No paid orders yet')
+})
+
+test('counts orders by status', () => {
+  const html = render(<OrderStats orders={[order, { ...order, order_status: 'fulfilled' }, order]} />)
+  expect(html).toMatch(/Total orders<\/dt><dd[^>]*>3/)
+  expect(html).toMatch(/Pending delivery<\/dt><dd[^>]*>2/)
+  expect(html).toMatch(/Fulfilled<\/dt><dd[^>]*>1/)
 })
