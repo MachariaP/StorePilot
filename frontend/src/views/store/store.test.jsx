@@ -13,6 +13,7 @@ const render = (element) => renderToStaticMarkup(<MemoryRouter>{element}</Memory
 test('product card links to the product and shows the saving', () => {
   const html = render(<ProductCard product={product} />)
   expect(html).toContain('href="/detail/red-mug"')
+  expect(html).toContain('Add to cart')
   expect(html).toMatch(/Ksh\s20\.00/i)
   expect(html).toContain('<s ')
   expect(render(<ProductCard product={{ ...product, old_price: '0.00' }} />)).not.toContain('<s ')
