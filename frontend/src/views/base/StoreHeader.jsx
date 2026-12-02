@@ -18,7 +18,7 @@ const StoreHeader = () => {
     refresh()
   }, [refresh, userId])
   const links = loggedIn
-    ? [['/dashboard', 'Dashboard', 'fa-gauge'], ['/logout', 'Log out', 'fa-right-from-bracket']]
+    ? [['/customer/account', 'My account', 'fa-user'], ['/logout', 'Log out', 'fa-right-from-bracket']]
     : [['/login', 'Log in', 'fa-right-to-bracket'], ['/register', 'Register', 'fa-user-plus']]
   links.unshift(['/cart', 'Cart', 'fa-cart-shopping'])
 
