@@ -1,4 +1,5 @@
-from django.contrib import admin
+from django.contrib import admin, messages
+from rest_framework.exceptions import APIException
 
 from .models import (
     Cart,
@@ -11,12 +12,14 @@ from .models import (
     Notification,
     Product,
     ProductFaq,
+    RefundRequest,
     Review,
     Size,
     Specification,
     Tax,
     Wishlist,
 )
+from .payments import refund, reject_refund
 
 
 def inline(model_class):
@@ -100,3 +103,42 @@ class CouponAdmin(admin.ModelAdmin):
 class TaxAdmin(admin.ModelAdmin):
     list_display = ['country', 'rate', 'active']
     list_editable = ['rate', 'active']
+
+
+@admin.register(RefundRequest)
+class RefundRequestAdmin(admin.ModelAdmin):
+    list_display = ['order', 'amount', 'paid_by', 'status', 'date']
+    list_filter = ['status']
+    search_fields = ['order__oid', 'order__email']
+    readonly_fields = ['status', 'decided']
+    actions = ['refund_card', 'record_manual', 'reject']
+
+    @admin.display(description='Amount')
+    def amount(self, request):
+        return f'KSh {request.order.total}'
+
+    @admin.display(description='Paid by')
+    def paid_by(self, request):
+        return request.order.get_payment_method_display() or 'Unknown'
+
+    def _run(self, http, queryset, work, done):
+        for item in queryset:
+            try:
+                work(item)
+                self.message_user(http, f'{item}: {done}')
+            except APIException as error:
+                self.message_user(http, f'{item}: {error.detail}', messages.ERROR)
+
+    @admin.action(description='Send the money back to the card now', permissions=['change'])
+    def refund_card(self, http, queryset):
+        if queryset.count() != 1:  # real money: one at a time
+            return self.message_user(http, 'Choose one request at a time.', messages.ERROR)
+        self._run(http, queryset, lambda item: refund(item, by_card=True), 'refunded')
+
+    @admin.action(description='I have sent the money back myself (reference saved)', permissions=['change'])
+    def record_manual(self, http, queryset):
+        self._run(http, queryset, lambda item: refund(item, by_card=False), 'recorded as refunded')
+
+    @admin.action(description='Reject (response saved)', permissions=['change'])
+    def reject(self, http, queryset):
+        self._run(http, queryset, reject_refund, 'rejected')

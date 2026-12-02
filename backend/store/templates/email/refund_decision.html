@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en">
+<body style="font-family: sans-serif; color: #212529;">
+  <p>Hello {{ order.full_name }},</p>
+  {% if request.status == 'refunded' %}<p>Order <strong>{{ order.oid }}</strong> was cancelled and KSh {{ order.total }} has been refunded (reference {{ request.reference }}).</p>
+  {% else %}<p>We could not refund order <strong>{{ order.oid }}</strong>.</p>{% endif %}
+  {% if request.response %}<p>{{ request.response }}</p>{% endif %}
+</body>
+</html>

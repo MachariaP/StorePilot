@@ -10,7 +10,8 @@ from rest_framework.exceptions import APIException, ValidationError
 
 from . import mpesa
 from .errors import PaymentError, PaymentsOff
-from .models import Cart, CartOrder, Product
+from .emails import send_refund_decision
+from .models import Cart, CartOrder, CartOrderItem, Product, RefundRequest
 from .notifications import notify_paid
 
 CURRENCY = 'kes'  # the shop's currency
@@ -51,9 +52,10 @@ def _take_stock(order):
         product.save(update_fields=['stock_qty', 'in_stock'])
 
 
-def _mark_paid(order):
+def _mark_paid(order, method):
     order.payment_status = CartOrder.PaymentStatus.PAID
-    order.save(update_fields=['payment_status', 'mpesa_request_id'])
+    order.payment_method = method
+    order.save(update_fields=['payment_status', 'payment_method', 'mpesa_request_id'])
     _take_stock(order)
     if order.cart_id:  # what was bought leaves the cart
         Cart.objects.filter(cart_id=order.cart_id, product__in=order.items.values('product')).delete()
@@ -85,7 +87,7 @@ def start_mpesa(order, phone):
     """Send a prompt to the phone, unless an earlier one turns out to have paid. Returns a short status."""
     order = _pending_order(order)
     if order.mpesa_request_id and mpesa.query(order.mpesa_request_id) == 'paid':
-        _mark_paid(order)
+        _mark_paid(order, CartOrder.Method.MPESA)
         return 'paid'
     close_session(order)  # also refuses while an earlier prompt is waiting
     _require_stock(order)
@@ -103,7 +105,7 @@ def check_mpesa(order):
         raise ValidationError({'order': 'No M-Pesa payment was started for this order.'})
     result = mpesa.query(order.mpesa_request_id)
     if result == 'paid':
-        _mark_paid(order)
+        _mark_paid(order, CartOrder.Method.MPESA)
     return result
 
 
@@ -173,7 +175,7 @@ def verify_payment(order, session_id):
             order.oid, int(order.total * 100), CURRENCY):
         logger.error('Stripe session %s does not match order %s', session_id, order.oid)
         raise ValidationError({'session_id': 'This payment does not match the order. Please contact us.'})
-    _mark_paid(order)
+    _mark_paid(order, CartOrder.Method.STRIPE)
     return 'paid'
 
 
@@ -193,3 +195,53 @@ def reconcile(days=30):
         except APIException:  # one order's problem must not stop the others
             logger.exception('Could not check order %s', order.oid)
     return paid
+
+
+def _open_request(request):
+    request = RefundRequest.objects.select_for_update().get(pk=request.pk)
+    if request.status != RefundRequest.Status.REQUESTED:
+        raise ValidationError({'refund': 'This request has already been decided.'})
+    return request
+
+
+def _decide(request, status):
+    request.status, request.decided = status, timezone.now()
+    request.save(update_fields=['status', 'decided', 'reference'])
+    transaction.on_commit(lambda: send_refund_decision(request), robust=True)
+
+
+@transaction.atomic
+def refund(request, by_card):
+    """Return a paid order's money and cancel it. `by_card` sends it back through Stripe now;
+    otherwise staff have already sent it and give the reference."""
+    request = _open_request(request)
+    order = CartOrder.objects.select_for_update().get(pk=request.order_id)
+    if order.payment_status != CartOrder.PaymentStatus.PAID:
+        raise ValidationError({'refund': 'Only a paid order can be refunded.'})
+    if by_card:
+        if order.payment_method != CartOrder.Method.STRIPE:
+            raise ValidationError({'refund': 'This order was not paid by card. Return the money by hand and record it.'})
+        session = _stripe(stripe.checkout.Session.retrieve, order.stripe_session_id)
+        # The same key on a retry cannot send the money twice
+        sent = _stripe(stripe.Refund.create, payment_intent=session.payment_intent,
+                       idempotency_key=f'refund-{order.oid}')
+        request.reference = sent.id
+    elif not request.reference.strip():
+        raise ValidationError({'refund': 'Enter the reference of the money you sent back, and save first.'})
+    # Goods that never left go back on the shelf
+    for item in order.items.filter(delivery_status=CartOrderItem.Delivery.PENDING):
+        product = Product.objects.select_for_update().get(pk=item.product_id)
+        product.stock_qty += item.qty
+        product.save(update_fields=['stock_qty', 'in_stock'])
+    order.payment_status = CartOrder.PaymentStatus.REFUNDED
+    order.order_status = CartOrder.OrderStatus.CANCELLED
+    order.save(update_fields=['payment_status', 'order_status'])
+    _decide(request, RefundRequest.Status.REFUNDED)
+
+
+@transaction.atomic
+def reject_refund(request):
+    request = _open_request(request)
+    if not request.response.strip():
+        raise ValidationError({'refund': 'Write the buyer a response, and save first.'})
+    _decide(request, RefundRequest.Status.REJECTED)
