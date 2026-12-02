@@ -129,6 +129,7 @@ class ProductDetailsInput(serializers.Serializer):
     specifications = SpecificationInput(many=True, required=False, max_length=30)
     colors = ColorInput(many=True, required=False, max_length=30)
     sizes = SizeInput(many=True, required=False, max_length=30)
+    remove_images = serializers.ListField(child=serializers.IntegerField(), required=False)
 
 
 class ProductInputSerializer(serializers.ModelSerializer):
@@ -177,5 +178,16 @@ class ProductInputSerializer(serializers.ModelSerializer):
     def create(self, data):
         details, gallery = data.pop('details', {}), data.pop('gallery', [])
         product = super().create(data)
+        self._save_lists(product, details, gallery)
+        return product
+
+    @transaction.atomic
+    def update(self, product, data):
+        details, gallery = data.pop('details', {}), data.pop('gallery', [])
+        product = super().update(product, data)
+        remove = details.get('remove_images', [])
+        Gallery.objects.filter(product=product, pk__in=remove).delete()  # only this product's pictures
+        if product.gallery.count() + len(gallery) > MAX_PICTURES:
+            raise serializers.ValidationError({'gallery': f'Up to {MAX_PICTURES} pictures.'})
         self._save_lists(product, details, gallery)
         return product

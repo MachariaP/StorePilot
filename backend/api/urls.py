@@ -34,6 +34,7 @@ urlpatterns = [
     path('vendor/stats/', vendor_views.StatsAPIView.as_view()),
     path('vendor/charts/', vendor_views.ChartsAPIView.as_view()),
     path('vendor/products/', vendor_views.ProductListAPIView.as_view()),
+    path('vendor/products/<str:pid>/', vendor_views.ProductDetailAPIView.as_view()),
     path('vendor/orders/', vendor_views.OrderListAPIView.as_view()),
     path('vendor/orders/<str:oid>/', vendor_views.OrderDetailAPIView.as_view()),
     path('vendor/revenue/', vendor_views.RevenueAPIView.as_view()),
