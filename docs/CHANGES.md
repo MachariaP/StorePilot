@@ -835,3 +835,9 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | Two function views with the vendor ID | One request for both series | |
 | Grouped by month number | Grouped by year and month | Different years would be added together |
 | All orders counted | Paid sales only | |
+
+## Lecture 110: Charts
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Chart.js and its React wrapper | Plain HTML bars | No two new packages for two simple charts |
