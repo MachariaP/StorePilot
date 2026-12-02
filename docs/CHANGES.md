@@ -960,3 +960,10 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 |---|---|---|
 | Dozens of separate handlers and states | One object for the fields, one change handler | Less code |
 | Instructor's tabbed template | One plain form | |
+
+## Lecture 129: Specifications, Colours, Sizes and Pictures
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Add and remove functions written for each list | One row component used three times | |
+| Colour typed as text | A colour picker | |
