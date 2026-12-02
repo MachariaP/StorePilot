@@ -1,4 +1,11 @@
-from django.test import TestCase
+import json
+import tempfile
+from io import BytesIO
+
+from django.core.files.uploadedfile import SimpleUploadedFile
+from django.test import TestCase, override_settings
+from django.test.client import BOUNDARY, MULTIPART_CONTENT, encode_multipart
+from PIL import Image
 from rest_framework_simplejwt.tokens import RefreshToken
 
 from store.models import CartOrder, CartOrderItem, Coupon, Notification, Product, Review
@@ -120,3 +127,47 @@ class ShopTests(VendorTestCase):
         self.assertEqual(self.client.get('/api/v1/shop/mine/').json()['name'], 'Mine')
         self.assertEqual([p['title'] for p in self.client.get('/api/v1/shop/mine/products/').json()], ['Mug'])
         self.assertEqual(self.client.get('/api/v1/shop/none/products/').status_code, 404)
+
+
+def picture(name='a.png'):
+    data = BytesIO()
+    Image.new('RGB', (4, 4)).save(data, 'PNG')
+    return SimpleUploadedFile(name, data.getvalue())
+
+
+@override_settings(MEDIA_ROOT=tempfile.mkdtemp())
+class ProductWriteTests(VendorTestCase):
+    def form(self, method, url, details=None, user=None, **data):
+        if details is not None:
+            data['details'] = json.dumps(details)
+        if method == 'post':  # the test client builds the form itself
+            return self.client.post(f'/api/v1/{url}', data, **self.auth(user))
+        return self.client.patch(f'/api/v1/{url}', encode_multipart(BOUNDARY, data),
+                                 content_type=MULTIPART_CONTENT, **self.auth(user))
+
+    def create(self, **data):
+        return self.form('post', 'vendor/products/', **{'title': 'Cup', 'price': '5', 'stock_qty': 2, **data})
+
+    def test_creates_a_complete_product_in_my_shop(self):
+        details = {'specifications': [{'title': 'Made in', 'content': 'Kenya'}],
+                   'colors': [{'name': 'Red', 'color_code': '#ff0000'}], 'sizes': [{'name': 'XL', 'price': '7'}]}
+        response = self.create(details=details, image=picture(), gallery=[picture('b.png'), picture('c.png')],
+                               vendor=self.other.id, featured=True)
+        self.assertEqual(response.status_code, 201, response.content)
+        cup = Product.objects.get(title='Cup')
+        self.assertEqual((cup.vendor, cup.status, cup.featured), (self.shop, 'draft', False))
+        self.assertEqual([cup.specifications.count(), cup.colors.count(), cup.sizes.count(), cup.gallery.count()],
+                         [1, 1, 1, 2])
+
+    def test_saves_nothing_when_any_part_is_wrong(self):
+        for bad in ({'details': {'colors': [{'name': 'x', 'color_code': 'url(x)'}]}},
+                    {'details': {'sizes': [{'name': 'x', 'price': '-1'}]}},
+                    {'gallery': [SimpleUploadedFile('x.png', b'<script>')]},
+                    {'gallery': [picture(f'{n}.png') for n in range(9)]}, {'price': '-3'}, {'status': 'published'}):
+            self.assertEqual(self.create(**bad).status_code, 400, bad)
+        self.assertFalse(Product.objects.filter(title='Cup').exists())
+        Vendor.objects.update(active=True)
+        self.assertEqual(self.create(status='published').status_code, 201)
+
+    def test_needs_a_shop(self):
+        self.assertEqual(self.form('post', 'vendor/products/', user=self.shopper, title='x').status_code, 403)

@@ -16,6 +16,7 @@ from store.views import public_products
 
 from .models import Vendor
 from .serializers import (
+    ProductInputSerializer,
     ShopSerializer,
     VendorCouponSerializer,
     VendorNotificationSerializer,
@@ -73,10 +74,14 @@ class ChartsAPIView(MyShop, generics.GenericAPIView):
         })
 
 
-class ProductListAPIView(MyShop, generics.ListAPIView):
-    """All of my products, drafts included."""
+class ProductListAPIView(MyShop, generics.ListCreateAPIView):
+    """All of my products, drafts included; POST a form to add one."""
 
-    serializer_class = ProductSerializer
+    def get_serializer_class(self):
+        return ProductInputSerializer if self.request.method == 'POST' else ProductSerializer
+
+    def perform_create(self, serializer):
+        serializer.save(vendor=self.shop)
 
     def get_queryset(self):
         products = (Product.objects.filter(vendor=self.shop).select_related('category', 'vendor')

@@ -967,3 +967,12 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 |---|---|---|
 | Add and remove functions written for each list | One row component used three times | |
 | Colour typed as text | A colour picker | |
+
+## Lecture 130: Product Create API
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Field names like `specifications[0][title]` picked apart by hand | The lists arrive as JSON and are validated | Less code, and bad values are refused |
+| Vendor ID in the request | The shop from the login | Nobody can add products to another shop |
+| Any file as a picture | Real pictures under 2 MB, at most 8 extra | |
+| Any status, for any shop | Publishing needs an approved shop; new products default to draft | Unchecked shops cannot put goods on sale |
