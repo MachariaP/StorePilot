@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Category, Color, Gallery, Product, Size, Specification
+from .models import Cart, CartOrder, CartOrderItem, Category, Color, Gallery, Product, Size, Specification
 
 
 def inline(model_class):
@@ -20,3 +20,25 @@ class ProductAdmin(admin.ModelAdmin):
     list_display = ['title', 'vendor', 'category', 'price', 'stock_qty', 'in_stock', 'status', 'featured']
     list_filter = ['status', 'featured', 'in_stock', 'category', 'date']
     search_fields = ['title', 'pid', 'vendor__name']
+
+
+@admin.register(Cart)
+class CartAdmin(admin.ModelAdmin):
+    list_display = ['cart_id', 'product', 'user', 'qty', 'total', 'date']
+    list_filter = ['date']
+    search_fields = ['cart_id', 'product__title', 'user__email']
+
+
+@admin.register(CartOrder)
+class CartOrderAdmin(admin.ModelAdmin):
+    inlines = [inline(CartOrderItem)]
+    list_display = ['oid', 'full_name', 'total', 'payment_status', 'order_status', 'date']
+    list_filter = ['payment_status', 'order_status', 'date']
+    search_fields = ['oid', 'full_name', 'email']
+
+
+@admin.register(CartOrderItem)
+class CartOrderItemAdmin(admin.ModelAdmin):
+    list_display = ['oid', 'order', 'product', 'vendor', 'qty', 'total', 'date']
+    list_filter = ['date']
+    search_fields = ['oid', 'order__oid', 'product__title']

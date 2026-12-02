@@ -269,3 +269,12 @@ Default pictures `vendor.jpg`, `category.jpg` and `product.jpg` still have to be
 |---|---|---|
 | Gallery ID must be changed by hand for each image | Generated and hidden | Nobody should have to type unique IDs |
 | Four copied inline classes | One helper that builds them | Less repetition |
+
+## Lecture 39: Cart, Order and Order Item Models
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Money fields repeated on each model | Shared `Amounts` base class | One definition |
+| Order items deleted with their product or vendor | Deletion blocked while sales refer to them (disable instead) | Sales history must not vanish |
+| Only the order's buyer kept when a user is deleted (stated) | Buyer cleared, order kept | Matches the stated intent |
+| Extra admin setup left as an exercise | Columns, search, filters and order lines | |
