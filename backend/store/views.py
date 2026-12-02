@@ -148,6 +148,7 @@ class CartTotalsAPIView(generics.GenericAPIView):
 
     authentication_classes = [JWTAuthentication]
     permission_classes = [AllowAny]
+    serializer_class = serializers.Serializer
 
     def get(self, request):
         fields = ['subtotal', 'shipping_amount', 'tax_fee', 'service_fee', 'total']
