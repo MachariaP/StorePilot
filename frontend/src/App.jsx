@@ -13,6 +13,7 @@ import CustomerLayout from './views/customer/CustomerLayout'
 import Notifications from './views/customer/Notifications'
 import OrderDetail from './views/customer/OrderDetail'
 import Orders from './views/customer/Orders'
+import Settings from './views/customer/Settings'
 import Wishlist from './views/customer/Wishlist'
 import Cart from './views/store/Cart'
 import Checkout from './views/store/Checkout'
@@ -39,6 +40,7 @@ function App() {
             <Route path="orders/:orderId" element={<OrderDetail />} />
             <Route path="wishlist" element={<Wishlist />} />
             <Route path="notifications" element={<Notifications />} />
+            <Route path="settings" element={<Settings />} />
           </Route>
           <Route path="/forgot-password" element={<ForgotPassword />} />
           <Route path="/create-new-password" element={<CreatePassword />} />

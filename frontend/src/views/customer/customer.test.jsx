@@ -4,6 +4,7 @@ import { expect, test } from 'vitest'
 import CustomerLayout, { ProfileBadge } from './CustomerLayout'
 import { NotificationList } from './Notifications'
 import { OrderStats, OrderTable } from './Orders'
+import { SettingsForm } from './Settings'
 
 const render = (element) => renderToStaticMarkup(<MemoryRouter>{element}</MemoryRouter>)
 
@@ -35,4 +36,12 @@ test('shows unread notifications with their order', () => {
   const html = render(<NotificationList notifications={[{ id: 1, oid: 'abc123', date: '2026-12-02T10:00:00Z' }]} />)
   for (const text of ['Order confirmed', 'href="/customer/orders/abc123"', 'Mark as read']) expect(html).toContain(text)
   expect(render(<NotificationList notifications={[]} />)).toContain('No new notifications')
+})
+
+test('settings start with the saved details; email cannot be edited', () => {
+  const html = render(<SettingsForm profile={{ full_name: 'Ann', city: null, user: { email: 'a@a.com' } }} />)
+  expect(html).toContain('value="Ann"')
+  expect(html).toContain('a@a.com')
+  expect(html).not.toContain('name="email"')
+  expect(html).toContain('type="file"')
 })

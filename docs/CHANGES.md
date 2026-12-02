@@ -791,3 +791,12 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 |---|---|---|
 | Pop-up after marking as read | The item leaves the list | |
 | List crashed while loading, fixed on camera | Shown only once loaded | |
+
+## Lecture 104: Profile Settings
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Any file accepted | Only real pictures under 2 MB (adds `Pillow`) | An uploaded script or huge file must not be served |
+| The stored picture compared to decide whether to send it | Sent only when a new file is chosen | |
+| Page reloaded after saving | The profile refreshes in place | |
+| Email shown in a read-only box | Email and mobile shown as text | Neither is changed here |

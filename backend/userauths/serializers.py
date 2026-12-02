@@ -18,10 +18,17 @@ class UserSerializer(serializers.ModelSerializer):
 
 class ProfileSerializer(serializers.ModelSerializer):
     user = UserSerializer(read_only=True)
+    image = serializers.ImageField(required=False)  # opens the file, so only real pictures get in
 
     class Meta:
         model = Profile
         fields = '__all__'
+        read_only_fields = ['pid', 'date']
+
+    def validate_image(self, image):
+        if image.size > 2 * 1024 * 1024:
+            raise serializers.ValidationError('Choose a picture under 2 MB.')
+        return image
 
 
 class MyTokenObtainPairSerializer(TokenObtainPairSerializer):

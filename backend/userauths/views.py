@@ -60,8 +60,10 @@ class PasswordChangeView(generics.GenericAPIView):
         return Response({'message': 'Password changed. You can now log in.'})
 
 
-class ProfileAPIView(generics.RetrieveAPIView):
-    """The signed-in user's own profile."""
+class ProfileAPIView(generics.RetrieveUpdateAPIView):
+    """Read or change (PATCH) the signed-in user's own profile."""
+
+    http_method_names = ['get', 'patch', 'head', 'options']
 
     authentication_classes = [JWTAuthentication]
     permission_classes = [IsAuthenticated]
