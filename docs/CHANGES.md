@@ -683,3 +683,10 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | Form shown to guests; sending fails | Guests see a link to log in | |
 | Form data with the user ID | Rating and text only | The server knows who is signed in |
 | Response logged; the list reloads at once | A thank-you saying it awaits approval, or the reason it was refused | Unapproved reviews are not listed |
+
+## Lecture 89: Product Search API
+
+| Video | StorePilot | Why |
+|---|---|---|
+| No search word raises a server error | An empty list | |
+| Class named for creating too | Read-only | Searching changes nothing |
