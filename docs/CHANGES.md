@@ -776,3 +776,11 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | Form data with the user ID | Product ID only | |
 | Heart button for everyone | Shown to signed-in shoppers | A guest has no wishlist |
 | Add function copied into the wishlist page | One button component; the page reloads its list | |
+
+## Lecture 102: Notification API
+
+| Video | StorePilot | Why |
+|---|---|---|
+| User ID in the address | From the token; only your own | |
+| Marking as read with a GET request | A POST | Merely loading a link should change nothing |
+| Read ones listed at first (filtered in lecture 103) | Unread only | |

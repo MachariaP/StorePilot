@@ -4,8 +4,8 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework_simplejwt.authentication import JWTAuthentication
 
-from store.models import CartOrder, Product, Wishlist
-from store.serializers import CartOrderSerializer, WishlistSerializer
+from store.models import CartOrder, Notification, Product, Wishlist
+from store.serializers import CartOrderSerializer, NotificationSerializer, WishlistSerializer
 from store.views import with_order_details
 
 
@@ -55,3 +55,35 @@ class WishlistAPIView(Mine, generics.ListCreateAPIView):
             return Response({'message': 'Added to your wishlist.'}, status=status.HTTP_201_CREATED)
         wish.delete()
         return Response({'message': 'Removed from your wishlist.'})
+
+
+class CustomerNotificationSerializer(NotificationSerializer):
+    oid = serializers.SerializerMethodField()
+
+    class Meta(NotificationSerializer.Meta):
+        fields = [*NotificationSerializer.Meta.fields, 'oid']
+
+    def get_oid(self, notification):
+        return notification.order.oid if notification.order else None
+
+
+class NotificationListAPIView(Mine, generics.ListAPIView):
+    """My unread notifications."""
+
+    serializer_class = CustomerNotificationSerializer
+
+    def get_queryset(self):
+        return Notification.objects.filter(user=self.request.user, seen=False).select_related('order')
+
+
+class NotificationSeenAPIView(Mine, generics.GenericAPIView):
+    serializer_class = serializers.Serializer
+
+    def get_queryset(self):
+        return Notification.objects.filter(user=self.request.user)
+
+    def post(self, request, pk):
+        notification = self.get_object()
+        notification.seen = True
+        notification.save(update_fields=['seen'])
+        return Response({'message': 'Marked as read.'})

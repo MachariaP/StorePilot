@@ -28,6 +28,8 @@ urlpatterns = [
     path('customer/orders/', customer_views.OrderListAPIView.as_view()),
     path('customer/orders/<str:oid>/', customer_views.OrderDetailAPIView.as_view()),
     path('customer/wishlist/', customer_views.WishlistAPIView.as_view()),
+    path('customer/notifications/', customer_views.NotificationListAPIView.as_view()),
+    path('customer/notifications/<int:pk>/seen/', customer_views.NotificationSeenAPIView.as_view()),
     path('orders/', store_views.CreateOrderAPIView.as_view()),
     path('category/', store_views.CategoryListAPIView.as_view()),
     path('products/', store_views.ProductListAPIView.as_view()),
