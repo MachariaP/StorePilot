@@ -21,7 +21,7 @@ def load_settings(**env):
     """Read the settings afresh in a clean process with only these variables set."""
     code = ('import json, backend.settings as s; print(json.dumps({"debug": s.DEBUG, '
             '"hosts": s.ALLOWED_HOSTS, "storage": s.STORAGES["default"]["BACKEND"], '
-            '"db": s.DATABASES["default"]["ENGINE"], "docs": getattr(s, "API_DOCS", None)}))')
+            '"db": s.DATABASES["default"]["ENGINE"], "docs": getattr(s, "API_DOCS", None), "cache": getattr(s, "CACHES", {}).get("default", {}).get("BACKEND", "memory")}))')
     clean = {'PATH': os.environ['PATH'], 'PYTHON_DOTENV_DISABLED': '1', **env}
     done = subprocess.run([sys.executable, '-c', code], cwd=settings.BASE_DIR, env=clean, capture_output=True, text=True)
     if done.returncode:
@@ -243,3 +243,10 @@ class ErrorEmailTests(TestCase):
         with self.settings(ADMINS=[('Owner', 'owner@a.com')], DEBUG=False):
             logging.getLogger('store.payments').error('Order x is oversold')
         self.assertEqual(mail.outbox[0].to, ['owner@a.com'])
+
+
+class SharedCacheTests(SimpleTestCase):
+    def test_hosted_rate_limits_are_shared_between_processes(self):
+        self.assertEqual(load_settings()['cache'], 'memory')
+        hosted = load_settings(DJANGO_ALLOWED_HOSTS='a.test', DJANGO_SECRET_KEY='x' * 50)
+        self.assertIn('DatabaseCache', hosted['cache'])
