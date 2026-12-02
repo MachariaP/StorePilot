@@ -32,3 +32,12 @@ class RegisterApiTests(TestCase):
         self.assertEqual(self.client.post('/api/v1/user/register/', data).status_code, 400)  # same email
         login = self.client.post('/api/v1/user/token/', {'email': 'rae@a.com', 'password': password})
         self.assertEqual(login.status_code, 200)
+
+
+class ApiDocsTests(TestCase):
+    def test_docs_load_and_list_endpoints(self):
+        self.assertEqual(self.client.get('/').status_code, 200)
+        schema = self.client.get('/?format=openapi').json()
+        # swagger lists paths relative to the shared prefix
+        paths = {schema['basePath'].rstrip('/') + path for path in schema['paths']}
+        self.assertLessEqual({'/api/v1/user/register/', '/api/v1/user/token/'}, paths)

@@ -6,6 +6,7 @@ A multi-vendor online store with a Django REST backend and a React frontend. Wor
 
 - Sign-in by email, with a profile created for every user
 - API registration, login and token refresh (JWT)
+- Interactive API documentation (Swagger)
 - Themed admin for managing users and profiles
 - React frontend scaffold (no store pages yet)
 
@@ -26,6 +27,7 @@ venv/bin/python manage.py runserver
 ```
 
 Admin: <http://127.0.0.1:8000/admin/> (sign in with your email).
+Interactive API docs: <http://127.0.0.1:8000/>.
 
 | API endpoint (POST) | Purpose |
 |---|---|
@@ -45,7 +47,7 @@ npx yarn@1 dev
 
 ## Before production
 
-`DEBUG` is still on, the login endpoint has no rate limit, and there is no server-side logout.
+`DEBUG` is still on, the login endpoint has no rate limit, and there is no server-side logout, and the API docs are public.
 
 ## Differences from the course
 
