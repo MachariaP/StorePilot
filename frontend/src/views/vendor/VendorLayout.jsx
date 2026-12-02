@@ -2,6 +2,7 @@ import { NavLink, Outlet } from 'react-router-dom'
 
 export const LINKS = [
   ['dashboard', 'Dashboard', 'fa-gauge'],
+  ['products', 'Products', 'fa-box'],
   // vendor links
 ]
 

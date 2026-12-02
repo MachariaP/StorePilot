@@ -1,0 +1,50 @@
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { useCurrencyStore } from '../../store/currency'
+import { money } from '../../utils/money'
+import useGet from '../../utils/useGet'
+import Loaded from '../Loaded'
+
+const STATUSES = [['', 'All'], ['published', 'Published'], ['draft', 'Draft'], ['in_review', 'In review'], ['disabled', 'Disabled']]
+
+export const ProductTable = ({ products }) => {
+  const currency = useCurrencyStore((state) => state.currency)
+  if (products.length === 0) return <p>No products here.</p>
+  return (
+    <div className="table-responsive">
+      <table className="table align-middle">
+        <thead><tr><th>Product</th><th className="text-end">Price</th><th className="text-end">Stock</th><th>Status</th></tr></thead>
+        <tbody>
+          {products.map((product) => (
+            <tr key={product.id}>
+              <th scope="row">
+                {product.status === 'published' ? <Link to={`/detail/${product.slug}`}>{product.title}</Link> : product.title}
+              </th>
+              <td className="text-end">{money(product.price, currency)}</td>
+              <td className="text-end">{product.stock_qty}</td>
+              <td className="text-capitalize">{product.status.replace('_', ' ')}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+const Products = () => {
+  const [status, setStatus] = useState('')
+  const products = useGet(`vendor/products/?status=${status}`, { auth: true })
+
+  return (
+    <>
+      <h1 className="h3 mb-3">Products</h1>
+      <select className="form-select w-auto mb-3" aria-label="Filter by status" value={status}
+        onChange={(event) => setStatus(event.target.value)}>
+        {STATUSES.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+      </select>
+      <Loaded result={products} what="your products">{(data) => <ProductTable products={data} />}</Loaded>
+    </>
+  )
+}
+
+export default Products

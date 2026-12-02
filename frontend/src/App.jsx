@@ -11,6 +11,7 @@ import StoreHeader from './views/base/StoreHeader'
 import Account from './views/customer/Account'
 import Dashboard from './views/vendor/Dashboard'
 import VendorLayout from './views/vendor/VendorLayout'
+import VendorProducts from './views/vendor/Products'
 import CustomerLayout from './views/customer/CustomerLayout'
 import Invoice from './views/customer/Invoice'
 import Notifications from './views/customer/Notifications'
@@ -39,6 +40,7 @@ function App() {
           <Route path="/payment-success/:orderId" element={<PaymentSuccess />} />
           <Route path="/vendor" element={<PrivateRoute><VendorLayout /></PrivateRoute>}>
             <Route path="dashboard" element={<Dashboard />} />
+            <Route path="products" element={<VendorProducts />} />
             {/* vendor pages */}
           </Route>
           <Route path="/customer" element={<PrivateRoute><CustomerLayout /></PrivateRoute>}>
