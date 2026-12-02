@@ -18,10 +18,10 @@ const VendorLayout = () => (
   <main className="container py-4 flex-grow-1">
     <div className="row g-4">
       <nav className="col-md-3 d-print-none" aria-label="My shop">
-        <div className="list-group">
+        <div className="side side-dark">
           {LINKS.map(([to, label, icon]) => (
-            <NavLink className="list-group-item list-group-item-action" to={`/vendor/${to}`} key={to}>
-              <i className={`fa-solid ${icon} fa-fw me-2`} aria-hidden="true" />{label}
+            <NavLink to={`/vendor/${to}`} key={to} end={to === 'products'}>
+              <i className={`fa-solid ${icon} fa-fw`} aria-hidden="true" />{label}
             </NavLink>
           ))}
         </div>

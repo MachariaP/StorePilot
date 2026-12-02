@@ -1,7 +1,7 @@
 import { useCurrencyStore } from '../../store/currency'
 import { money } from '../../utils/money'
 import useGet from '../../utils/useGet'
-import BarChart from '../BarChart'
+import LineChart from '../LineChart'
 import Loaded from '../Loaded'
 import StatCards from '../StatCards'
 
@@ -10,7 +10,7 @@ export const EarningsView = ({ data }) => {
   return (
     <>
       <StatCards stats={[['Last 30 days', money(data.last_30_days, currency)], ['All time', money(data.total, currency)]]} />
-      <BarChart title="Items sold by month" rows={[...data.months].reverse().map((row) => [row.month, row.sales])} />
+      <LineChart title="Items sold by month" rows={[...data.months].reverse().map((row) => [row.month, row.sales])} />
       <table className="table">
         <thead><tr><th>Month</th><th className="text-end">Items sold</th><th className="text-end">Earned</th></tr></thead>
         <tbody>

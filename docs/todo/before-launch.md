@@ -73,7 +73,8 @@ Work to finish before real customers or a buyer use StorePilot.
   Implemented: 2026-12-02, `feat/product-create-api`
 - [ ] **Delete picture files** when a product or picture is removed; the files stay on disk.
 - [ ] **Limit request size at the web server** and delete replaced profile pictures.
-- [ ] **Design the brand:** a logo, colours and real footer content. The current layout is plain Bootstrap.
+- [ ] **Finish the brand:** a real logo, product and category photographs you have the right to use, and
+  footer links to policy and contact pages. The layout and colours were redesigned on 2026-12-02.
 - [ ] **Connect a real email service** so reset links and order emails reach people: set the SMTP settings in `.env`, `DEFAULT_FROM_EMAIL` and `FRONTEND_URL`. Today they are only printed in the server terminal.
 - [ ] **Send email in the background and retry failures;** today a failed order email is only logged.
 - [x] **Check the forgot password page against lecture 32,** whose video would not load at first.

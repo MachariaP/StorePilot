@@ -14,6 +14,7 @@ from store.models import (
     Size,
     Specification,
 )
+from store.serializers import ProductSerializer
 from userauths.serializers import small_picture
 
 from .models import Vendor
@@ -198,3 +199,10 @@ class DeliveryInput(serializers.Serializer):
     delivery_status = serializers.ChoiceField(choices=CartOrderItem.Delivery.choices)
     courier = serializers.CharField(max_length=100, required=False, allow_blank=True)
     tracking_number = serializers.CharField(max_length=100, required=False, allow_blank=True)
+
+
+class VendorProductSerializer(ProductSerializer):
+    orders = serializers.IntegerField(read_only=True)  # paid orders containing the product
+
+    class Meta(ProductSerializer.Meta):
+        fields = [*ProductSerializer.Meta.fields, 'orders']

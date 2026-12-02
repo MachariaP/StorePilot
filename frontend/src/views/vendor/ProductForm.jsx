@@ -3,6 +3,7 @@ import { productForm } from '../../utils/productForm'
 import { send } from '../../utils/send'
 import { notify } from '../../utils/toast'
 import useGet from '../../utils/useGet'
+import Preview from '../Preview'
 import Rows from './Rows'
 
 const EMPTY = { title: '', description: '', category: '', price: '', old_price: '0', shipping_amount: '0', stock_qty: '1', status: 'draft' }
@@ -82,7 +83,7 @@ const ProductForm = ({ product, onSaved }) => {
         <input className="form-control mt-1" type="file" accept="image/png,image/jpeg,image/gif,image/webp"
           onChange={(event) => setImage(event.target.files[0] ?? null)} />
       </label>
-      {image && <p className="small text-secondary">Chosen: {image.name}</p>}
+      <Preview file={image} />
       {LISTS.map(([key, legend, fields]) => (
         <Rows key={key} legend={legend} fields={fields} rows={details[key]}
           onChange={(rows) => setDetails((old) => ({ ...old, [key]: rows }))} />

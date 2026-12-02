@@ -87,3 +87,16 @@ class NotificationSeenAPIView(Mine, generics.GenericAPIView):
         notification.seen = True
         notification.save(update_fields=['seen'])
         return Response({'message': 'Marked as read.'})
+
+
+class SummaryAPIView(Mine, generics.GenericAPIView):
+    """The numbers beside the account menu."""
+
+    serializer_class = serializers.Serializer
+
+    def get(self, request):
+        return Response({
+            'orders': CartOrder.objects.filter(buyer=request.user, payment_status=CartOrder.PaymentStatus.PAID).count(),
+            'wishlist': Wishlist.objects.filter(user=request.user, product__status=Product.Status.PUBLISHED).count(),
+            'notifications': Notification.objects.filter(user=request.user, seen=False).count(),
+        })
