@@ -79,3 +79,13 @@ No transcript appeared for this lecture, so the models were copied from video fr
 |---|---|---|
 | User serializer returns all fields | Only id, email, username, full name and phone | All fields would expose password hashes and permission flags |
 | `to_representation` override to nest the user | Read-only nested `UserSerializer` | Same output, less code |
+
+## Lecture 16: What is JWT?
+
+Treated as theory from its title; no code changes.
+
+## Lecture 17: Login Serializer
+
+| Video | StorePilot | Why |
+|---|---|---|
+| `try`/`except` around the vendor ID | `getattr` with a default of 0 | Same result without hiding other errors |

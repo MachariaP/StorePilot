@@ -1,7 +1,7 @@
 from django.test import TestCase
 
 from .models import Profile, User
-from .serializers import ProfileSerializer
+from .serializers import MyTokenObtainPairSerializer, ProfileSerializer
 
 
 class UserModelTests(TestCase):
@@ -34,3 +34,10 @@ class SerializerTests(TestCase):
         data = ProfileSerializer(user.profile).data
         self.assertEqual(data['user']['email'], 'sam@a.com')
         self.assertEqual(set(data['user']), {'id', 'email', 'username', 'full_name', 'phone'})
+
+
+class TokenTests(TestCase):
+    def test_token_carries_user_details(self):
+        user = User.objects.create_user(username='kim', email='kim@a.com')
+        token = MyTokenObtainPairSerializer.get_token(user)
+        self.assertEqual((token['email'], token['username'], token['vendor_id']), ('kim@a.com', 'kim', 0))
