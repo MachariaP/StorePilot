@@ -150,3 +150,10 @@ Success and error pop-ups come later in the course.
 |---|---|---|
 | Tokens read once when the client is created | Read before every request | Avoids sending a stale token |
 | New token read from `response.data.access` | `access` from the refreshed data | The video's path is empty at that point |
+
+## Lecture 26: App Wrapper
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Blank screen while loading | A short "Loading…" message | Visible and read by screen readers |
+| A failed restore leaves the app loading | The app opens logged out | An unreachable server must not freeze the page |
