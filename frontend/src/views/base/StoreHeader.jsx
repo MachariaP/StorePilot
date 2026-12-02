@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { useAuthStore } from '../../store/auth'
+import { useCurrencyStore } from '../../store/currency'
 
 const StoreHeader = () => {
   const loggedIn = useAuthStore((state) => state.isLoggedIn())
   const [open, setOpen] = useState(false)
+  const { currency, setCurrency } = useCurrencyStore()
   const close = () => setOpen(false)
   const links = loggedIn
     ? [['/logout', 'Log out', 'fa-right-from-bracket']]
@@ -29,6 +31,11 @@ const StoreHeader = () => {
                 </li>
               ))}
             </ul>
+            <select className="form-select form-select-sm w-auto ms-md-3 my-2 my-md-0" aria-label="Currency"
+              value={currency} onChange={(e) => setCurrency(e.target.value)}>
+              <option value="KES">KES (KSh)</option>
+              <option value="USD">USD ($)</option>
+            </select>
           </div>
         </div>
       </nav>

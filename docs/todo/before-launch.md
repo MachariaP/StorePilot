@@ -28,7 +28,10 @@ Work to finish before real customers or a buyer use StorePilot.
 
 ## Product
 
-- [ ] **Choose the shop's currency;** prices are shown with `$`.
+- [x] **Choose the shop's currency:** Kenyan shillings, with a US dollar option.
+  Implemented: 2026-12-02, `feat/currency-choice`
+- [ ] **Keep the dollar rate current.** It is a fixed placeholder (129 KES per USD, `VITE_KES_PER_USD`); use a live rate before charging in dollars.
+- [ ] **Add M-Pesa payments** if Kenyan buyers should pay that way; the course covers only Stripe and PayPal.
 - [ ] **Decide whether products of inactive vendors are shown.** New vendors start inactive, and their published products are currently public.
 - [ ] **Paginate the product list** before the catalogue grows large.
 - [ ] **Add default pictures** `vendor.jpg`, `category.jpg` and `product.jpg` under `backend/media/`.

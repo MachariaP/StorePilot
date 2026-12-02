@@ -338,3 +338,9 @@ Order data includes contact details: the views must only return it to the buyer 
 | Specifications list and sizes left as homework | Done | |
 | Size and colour buttons that do nothing yet | Shown as information until the cart lectures | |
 | No handling for a missing product | "This product is not available" | |
+
+## Currency choice (not in the course)
+
+| Course | StorePilot | Why |
+|---|---|---|
+| US dollars only | Shillings by default; shoppers can switch to a dollar estimate. Prices are entered in KES | The shop is mainly for Kenya |
