@@ -183,6 +183,11 @@ class CartOrder(Amounts):
         PENDING = 'pending', 'Pending'
         PROCESSING = 'processing', 'Processing'
         CANCELLED = 'cancelled', 'Cancelled'
+        REFUNDED = 'refunded', 'Refunded'
+
+    class Method(models.TextChoices):
+        STRIPE = 'stripe', 'Card (Stripe)'
+        MPESA = 'mpesa', 'M-Pesa'
 
     class OrderStatus(models.TextChoices):
         PENDING = 'pending', 'Pending'
@@ -196,6 +201,7 @@ class CartOrder(Amounts):
     cart_id = models.CharField(max_length=1000, blank=True, db_index=True, editable=False)
     stripe_session_id = models.CharField(max_length=1000, blank=True, editable=False)
     mpesa_request_id = models.CharField(max_length=100, blank=True, editable=False)
+    payment_method = models.CharField(max_length=10, choices=Method.choices, blank=True, editable=False)
     initial_total = money_field()  # before coupons
     saved = money_field()
     full_name = models.CharField(max_length=100, null=True, blank=True)
@@ -335,3 +341,29 @@ class Coupon(models.Model):
 
     def __str__(self):
         return self.code
+
+
+class RefundRequest(models.Model):
+    """A request to cancel and refund a paid order. Staff decide in the admin."""
+
+    class Status(models.TextChoices):
+        REQUESTED = 'requested', 'Requested'
+        REFUNDED = 'refunded', 'Refunded'
+        REJECTED = 'rejected', 'Rejected'
+
+    order = models.ForeignKey(CartOrder, on_delete=models.PROTECT, related_name='refunds')
+    reason = models.TextField(max_length=1000)
+    status = models.CharField(max_length=20, choices=Status.choices, default=Status.REQUESTED, editable=False)
+    reference = models.CharField(max_length=100, blank=True,
+                                 help_text='For money returned by hand: the M-Pesa or bank reference')
+    response = models.TextField(max_length=1000, blank=True, help_text='Sent to the buyer')
+    date = models.DateTimeField(auto_now_add=True)
+    decided = models.DateTimeField(null=True, blank=True, editable=False)
+
+    class Meta:
+        ordering = ['-date']
+        constraints = [models.UniqueConstraint(fields=['order'], condition=models.Q(status='requested'),
+                                               name='one_open_refund_per_order')]
+
+    def __str__(self):
+        return f'Refund for {self.order}'

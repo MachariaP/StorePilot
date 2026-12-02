@@ -1080,3 +1080,9 @@ StorePilot's own design with the same layout as the course demo, on Bootstrap, w
 | Rate limits stored in the database when hosted; a backup script | Each process counted separately, and there was no way to copy the data |
 | The API docs page no longer errors on private views, and test runs print only results | Real failures were buried in noise |
 | `check_services` command | Shows whether payment, storage and email settings are accepted, before trying them as a shopper |
+
+## Beyond the course: launch phase 5 (money operations)
+
+| Change | Why |
+|---|---|
+| Refunds in the admin: back to the card through Stripe, or recorded when sent by hand; unshipped goods are restocked and everyone is emailed | Disputes had no process or record |

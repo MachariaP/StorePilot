@@ -1,0 +1,6 @@
+{% autoescape off %}Hello {{ order.full_name }},
+
+{% if request.status == 'refunded' %}Order {{ order.oid }} was cancelled and KSh {{ order.total }} has been refunded (reference {{ request.reference }}).{% else %}We could not refund order {{ order.oid }}.{% endif %}
+{% if request.response %}
+{{ request.response }}{% endif %}
+{% endautoescape %}

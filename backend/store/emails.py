@@ -24,3 +24,14 @@ def send_vendor_sale(order, vendor):
 def send_shipped(order, vendor):
     _send('order_shipped', f'Your StorePilot order {order.oid} is on its way', order.email,
           {'order': order, 'vendor': vendor, 'items': order.items.filter(vendor=vendor).select_related('product')})
+
+
+def send_refund_decision(request):
+    """Tell the buyer what was decided and, after a refund, each shop not to send the goods."""
+    order = request.order
+    _send('refund_decision', f'Your StorePilot order {order.oid}', order.email, {'order': order, 'request': request})
+    if request.status == 'refunded':
+        for vendor in {item.vendor for item in order.items.select_related('vendor__user')}:
+            send_mail(f'Order {order.oid} was refunded',
+                      f'Hello {vendor.name},\n\nOrder {order.oid} was cancelled and refunded. '
+                      'Do not send anything still waiting.', None, [vendor.user.email])
