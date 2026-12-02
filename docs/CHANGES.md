@@ -290,3 +290,15 @@ Default pictures `vendor.jpg`, `category.jpg` and `product.jpg` still have to be
 | No limits on wishlists or coupons | One wish per product, one code per shop, discount 1–100% | |
 | Address and cancelled-order models named in the intro | Not added | The lecture never builds them |
 | Admin setup left as an exercise | All registered with columns and filters | |
+
+## Lecture 41: Store Serializers
+
+| Video | StorePilot | Why |
+|---|---|---|
+| `fields = "__all__"` with `depth = 3` | Every field listed, nesting written out | Depth follows vendors and orders into user accounts, exposing password hashes and emails |
+| Depth switched by request method | No depth | Not needed |
+| `gallery`, `color`, `specification`, `size` filled by model methods | Same names, read from the related records | Same output for the frontend, less code |
+| Writable by default | Read-only for now | Prevents clients setting prices or statuses; input is added with each API |
+| FAQ, review and coupon data in full | Asker emails, reviewer accounts and coupon users left out | Privacy |
+
+Order data includes contact details: the views must only return it to the buyer or the vendors involved.
