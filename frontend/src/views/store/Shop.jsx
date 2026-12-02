@@ -11,6 +11,7 @@ export const ShopHeader = ({ shop }) => (
         onError={(event) => { event.currentTarget.hidden = true }} />
     )}
     <h1 className="h3">{shop.name}</h1>
+    {shop.code && <p className="small text-secondary mb-1">Shop ID {shop.code}</p>}
     <p className="text-secondary" style={{ whiteSpace: 'pre-line' }}>{shop.description}</p>
   </header>
 )

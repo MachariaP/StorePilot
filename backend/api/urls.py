@@ -55,6 +55,7 @@ urlpatterns = [
     path('payment-callback/', store_views.MpesaCallbackAPIView.as_view()),
     path('customer/summary/', customer_views.SummaryAPIView.as_view()),
     path('vendor/register/', vendor_views.ShopRegisterAPIView.as_view()),
+    path('vendor/register/code/', vendor_views.ShopCodeAPIView.as_view()),
     path('contact/', api_views.ContactAPIView.as_view()),
     path('sitemap.xml', api_views.sitemap),
     path('health/', api_views.health),

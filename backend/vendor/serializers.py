@@ -102,8 +102,26 @@ class ShopSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Vendor
-        fields = ['id', 'name', 'description', 'mobile', 'image', 'slug', 'active', 'date']
-        read_only_fields = ['slug', 'active', 'date']  # approval is the platform's decision
+        fields = ['id', 'code', 'name', 'description', 'mobile', 'image', 'slug', 'active', 'verified_phone', 'date']
+        read_only_fields = ['slug', 'active', 'verified_phone', 'date']  # approval is the platform's decision
+
+    def validate_name(self, name):
+        name = ' '.join(name.split())
+        if Vendor.objects.filter(name__iexact=name).exclude(pk=getattr(self.instance, 'pk', None)).exists():
+            raise serializers.ValidationError('Another shop already uses this name.')
+        return name
+
+
+class PhoneSerializer(serializers.Serializer):
+    phone = serializers.RegexField(r'^(\+?254|0)[17]\d{8}$', error_messages={
+        'invalid': 'Enter a Kenyan mobile number, for example 0712345678.'})
+
+    def validate_phone(self, phone):
+        return '254' + phone[-9:]
+
+
+class PhoneCodeSerializer(PhoneSerializer):
+    code = serializers.RegexField(r'^\d{6}$', error_messages={'invalid': 'Enter the 6 digits from the text message.'})
 
 
 class SpecificationInput(serializers.ModelSerializer):

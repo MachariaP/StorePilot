@@ -22,6 +22,13 @@ venv/bin/python manage.py check_services --email you@example.com
 
 - [ ] In the admin, add a category, a vendor, a few published products with stock, a coupon and Kenya's tax rate.
 
+## Seller codes by text message (Africa's Talking)
+
+- [ ] Without keys, register at `/sell` and copy the code from the Django server's terminal.
+- [ ] Sandbox: set `SMS_USERNAME=sandbox`, the sandbox `SMS_API_KEY` and
+  `SMS_URL=https://api.sandbox.africastalking.com/version1/messaging`; check the message in their simulator.
+- [ ] Live: use your own username and key, top up, and send a code to a real phone.
+
 ## M-Pesa (sandbox)
 
 Set `MPESA_CONSUMER_KEY`, `MPESA_CONSUMER_SECRET`, `MPESA_SHORTCODE` and `MPESA_PASSKEY`

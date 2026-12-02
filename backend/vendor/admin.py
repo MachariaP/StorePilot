@@ -16,10 +16,12 @@ def run(modeladmin, request, queryset, work, done):
 
 @admin.register(Vendor)
 class VendorAdmin(admin.ModelAdmin):
-    list_display = ['name', 'user', 'mobile', 'active', 'ready_to_pay', 'date']
+    list_display = ['code', 'name', 'user', 'verified_phone', 'active', 'ready_to_pay', 'date']
+    list_display_links = ['code', 'name']
+    readonly_fields = ['code']
     list_editable = ['active']  # approve shops from the list
     list_filter = ['active', 'date']
-    search_fields = ['name', 'user__email']
+    search_fields = ['code', 'name', 'user__email', 'verified_phone', 'mobile']
     actions = ['make_payouts']
 
     @admin.display(description='Ready to pay')

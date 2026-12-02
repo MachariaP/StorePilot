@@ -1102,3 +1102,12 @@ StorePilot's own design with the same layout as the course demo, on Bootstrap, w
 | Not in the course: Furniture (with four Diplomat safes), Office Equipment and Home Equipment test categories, 10 products each | Asked for |
 | Safe pictures are drawn by `seed_catalogue`; the other new pictures are CC0 StockSnap photos and some are only loose stand-ins | No usable free photo of a safe was found |
 | `seed_catalogue` adds only the categories not yet loaded | New categories reach an existing catalogue without reloading it |
+
+## Separate seller registration with a verified phone and Shop ID
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Not in the course: sellers register at `/sell`, separately from buyers at `/register`. A 6 digit code is texted to their phone, then they create the account and the shop in one form | Asked for |
+| Each shop gets a permanent random Shop ID (`SP-XXXXXX`), shown on its page and searchable in the admin; shop names must be unique | To trace shops in case of fraud and stop look-alike names |
+| One shop per verified number. Vendors can edit their shop later but not the ID or verified number (staff can change the number) | Keeps the trail intact |
+| Texts go through Africa’s Talking; without keys a development server prints the code in its terminal. Codes last 10 minutes, allow 5 tries, and are limited to 5 a day per number | Costs and guessing |

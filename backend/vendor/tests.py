@@ -1,18 +1,24 @@
 import json
+import re
 import tempfile
+from datetime import timedelta
 from io import BytesIO
+from unittest.mock import patch
 
 from django.core import mail
+from django.core.cache import cache
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase, override_settings
 from django.test.client import BOUNDARY, MULTIPART_CONTENT, encode_multipart
+from django.utils import timezone
 from PIL import Image
 from rest_framework_simplejwt.tokens import RefreshToken
 
 from store.models import CartOrder, CartOrderItem, Coupon, Notification, Product, Review
 from userauths.models import User
 
-from .models import Vendor
+from .models import PhoneCode, Vendor
+from .sms import SmsError, send_sms
 
 
 class VendorTestCase(TestCase):
@@ -240,12 +246,95 @@ class ProductOrderCountTests(VendorTestCase):
 
 
 class ShopRegisterTests(VendorTestCase):
-    def test_a_user_asks_for_one_shop_which_starts_unapproved(self):
-        response = self.send('post', 'vendor/register/', {'name': 'Fresh', 'active': True}, self.shopper)
-        self.assertEqual(response.status_code, 201)
-        shop = Vendor.objects.get(user=self.shopper)
+    PHONE = '0712345678'
+
+    def setUp(self):
+        super().setUp()
+        cache.clear()  # rate limits are counted there
+
+    def code(self, phone=PHONE):
+        PhoneCode.objects.update(sent=timezone.now() - timedelta(minutes=2))
+        with patch('vendor.phone.send_sms') as sms:
+            response = self.client.post('/api/v1/vendor/register/code/', {'phone': phone})
+        self.assertEqual(response.status_code, 200, response.content)
+        return re.search(r'\d{6}', sms.call_args.args[1])[0]
+
+    def register(self, user=None, **data):
+        data = {'phone': self.PHONE, 'name': 'Fresh', 'full_name': 'New Seller', 'email': 'new@a.com',
+                'password': 'Strong-pass-481', 'password2': 'Strong-pass-481', **data}
+        return self.client.post('/api/v1/vendor/register/', data, **(self.auth(user) if user else {}))
+
+    def test_a_new_seller_gets_an_account_and_an_unapproved_shop_with_its_own_id(self):
+        response = self.register(code=self.code(), active=True, shop_code='x')
+        self.assertEqual(response.status_code, 201, response.content)
+        shop = Vendor.objects.get(name='Fresh')
         self.assertFalse(shop.active)
-        claims = RefreshToken(response.json()['refresh'])
-        self.assertEqual(claims['vendor_id'], shop.id)
-        self.assertEqual(self.send('post', 'vendor/register/', {'name': 'Again'}, self.shopper).status_code, 400)
-        self.assertEqual(self.client.post('/api/v1/vendor/register/', {'name': 'x'}).status_code, 401)
+        self.assertRegex(shop.code, r'^SP-[2-9A-Z]{6}$')
+        self.assertEqual((shop.verified_phone, shop.mobile, shop.user.phone), ('254712345678',) * 3)
+        self.assertTrue(shop.user.check_password('Strong-pass-481'))
+        self.assertEqual(RefreshToken(response.json()['refresh'])['vendor_id'], shop.id)
+
+    def test_a_signed_in_buyer_can_open_one_shop(self):
+        self.assertEqual(self.register(self.shopper, code=self.code()).status_code, 201)
+        self.assertEqual(Vendor.objects.get(user=self.shopper).name, 'Fresh')
+        self.assertEqual(self.register(self.shopper, name='Again').status_code, 400)
+
+    def test_no_shop_or_account_without_the_right_code(self):
+        self.assertEqual(self.register(code='000000').status_code, 400)  # none was sent
+        code = self.code()
+        wrong = f'{(int(code) + 1) % 10 ** 6:06}'
+        for _ in range(5):
+            self.assertEqual(self.register(code=wrong).status_code, 400)
+        self.assertIn('expired', str(self.register(code=code).json()))  # five tries used it up
+        code = self.code()
+        PhoneCode.objects.update(sent=timezone.now() - timedelta(minutes=11))
+        self.assertEqual(self.register(code=code).status_code, 400)
+        self.assertEqual(self.register(code=self.code(), phone='0799999999').status_code, 400)  # another number
+        self.assertFalse(User.objects.filter(email='new@a.com').exists())
+
+    def test_a_mistake_in_the_form_does_not_spend_the_code(self):
+        code = self.code()
+        errors = self.register(code=code, name='  mine ', password2='other').json()
+        self.assertEqual(set(errors), {'name', 'password'})  # names are unique, whatever the capitals
+        self.assertEqual(self.register(code=code).status_code, 201)
+        again = self.register(code=code, name='Second', email='second@a.com')
+        self.assertEqual(again.status_code, 400)  # a code opens one shop
+
+    def test_one_shop_per_number(self):
+        self.shop.verified_phone = '254712345678'
+        self.shop.save()
+        self.assertIn('already has a shop', str(self.register(code=self.code()).json()))
+
+    def test_codes_are_not_sent_too_often_and_the_number_must_be_kenyan(self):
+        url = '/api/v1/vendor/register/code/'
+        self.assertEqual(self.client.post(url, {'phone': '12345'}).status_code, 400)
+        for _ in range(5):
+            self.code()
+        self.assertEqual(self.client.post(url, {'phone': self.PHONE}).status_code, 429)  # within a minute
+        PhoneCode.objects.update(sent=timezone.now() - timedelta(minutes=2))
+        self.assertEqual(self.client.post(url, {'phone': self.PHONE}).status_code, 429)  # five today
+
+    def test_renaming_keeps_the_id_and_the_proved_number(self):
+        before = self.shop.code
+        response = self.send('patch', 'vendor/shop/', {'name': 'Renamed', 'code': 'SP-AAAAAA',
+                                                       'verified_phone': '254700000000'})
+        self.assertEqual(response.status_code, 200)
+        self.shop.refresh_from_db()
+        self.assertEqual((self.shop.name, self.shop.code, self.shop.verified_phone), ('Renamed', before, None))
+        self.assertEqual(self.send('patch', 'vendor/shop/', {'name': 'THEIRS'}).status_code, 400)
+
+
+class SmsTests(TestCase):
+    @override_settings(DEBUG=False, SMS_USERNAME='', SMS_API_KEY='')
+    def test_a_live_site_without_keys_says_so_and_prints_no_code(self):
+        with self.assertRaises(SmsError):
+            send_sms('254712345678', 'code 123456')
+
+    @override_settings(SMS_USERNAME='u', SMS_API_KEY='k')
+    def test_a_refused_message_is_an_error(self):
+        answer = {'SMSMessageData': {'Recipients': [{'statusCode': 405, 'status': 'InsufficientBalance'}]}}
+        with patch('vendor.sms.requests.post') as post:
+            post.return_value.json.return_value = answer
+            with self.assertRaises(SmsError):
+                send_sms('254712345678', 'hi')
+        self.assertEqual(post.call_args.kwargs['data']['to'], '+254712345678')
