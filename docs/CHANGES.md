@@ -165,3 +165,9 @@ Success and error pop-ups come later in the course.
 | Selects the `isLoggedIn` function itself | Calls it | A function is always truthy, so private pages would be open to everyone |
 
 The wrapper and private route are connected to pages in Section 9.
+
+## Section 8 follow-up: CORS
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Not covered in Section 8 | `django-cors-headers`, limited to the frontend addresses | Without it the browser blocks every call from React |
