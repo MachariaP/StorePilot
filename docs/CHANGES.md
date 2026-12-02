@@ -483,3 +483,10 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 |---|---|---|
 | Cart ID, line ID and user ID in the address | Line ID in the address, cart ID as a parameter, user from the token | A guessed user ID cannot delete someone's items |
 | Missing items raise server errors | "Not found" | |
+
+## Lecture 65: Removing Items in React
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Remove link with `#` | A button | It performs an action, not navigation |
+| Failures only logged | Message on the line | |

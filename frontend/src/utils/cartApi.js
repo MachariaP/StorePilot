@@ -8,3 +8,5 @@ export const fetchCart = async () => {
   const [lines, totals] = await Promise.all([get('cart/'), get('cart/totals/')])
   return { lines, totals }
 }
+
+export const removeLine = (lineId) => createClient().delete(`cart/${lineId}/`, { params: { cart_id: getCartId() } })
