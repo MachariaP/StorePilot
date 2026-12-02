@@ -35,6 +35,7 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
+    'jazzmin',  # must precede django.contrib.admin to override its templates
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -134,3 +135,24 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+JAZZMIN_SETTINGS = {
+    'site_title': 'StorePilot',
+    'site_header': 'StorePilot',
+    'site_brand': 'StorePilot',
+    'welcome_sign': 'Welcome to StorePilot',
+    'copyright': 'StorePilot',
+    'show_sidebar': True,
+}
+
+JAZZMIN_UI_TWEAKS = {
+    'theme': 'cyborg',
+    'default_theme_mode': 'dark',
+    'body_small_text': True,
+    'navbar': 'navbar-purple navbar-dark',
+    'navbar_fixed': True,
+    'sidebar': 'sidebar-dark-purple',
+    'sidebar_fixed': True,
+    'brand_colour': 'navbar-purple',
+    'accent': 'accent-teal',
+}
