@@ -469,3 +469,10 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | Video | StorePilot | Why |
 |---|---|---|
 | One page-wide map of quantities, synced with an effect (caused an endless loop on camera) | Each line keeps its own quantity | Simpler, no loop |
+
+## Lecture 63: Updating the Cart
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Price and shipping sent again from the page | Only choices and quantity sent | The server prices the line |
+| Page needed a reload, then refetch added | Lines and totals refresh after saving | |

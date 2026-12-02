@@ -4,14 +4,14 @@ import { fetchCart } from '../../utils/cartApi'
 import CartLine from './CartLine'
 import CartSummary from './CartSummary'
 
-export const CartView = ({ lines, totals }) => {
+export const CartView = ({ lines, totals, onChange }) => {
   if (lines.length === 0) {
     return <p>Your cart is empty. <Link to="/">Browse products</Link></p>
   }
   return (
     <div className="row g-4">
       <ul className="col-lg-8 list-group list-group-flush">
-        {lines.map((line) => <CartLine key={line.id} line={line} />)}
+        {lines.map((line) => <CartLine key={line.id} line={line} onChange={onChange} />)}
       </ul>
       <div className="col-lg-4"><CartSummary totals={totals} /></div>
     </div>
@@ -38,7 +38,7 @@ const Cart = () => {
       <h1 className="h3 mb-4">Your cart</h1>
       {cart.loading && <p role="status">Loading your cart…</p>}
       {cart.error && <p role="alert" className="alert alert-danger">Could not load your cart.</p>}
-      {cart.lines && <CartView lines={cart.lines} totals={cart.totals} />}
+      {cart.lines && <CartView lines={cart.lines} totals={cart.totals} onChange={load} />}
     </main>
   )
 }

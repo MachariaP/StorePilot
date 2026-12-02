@@ -1,12 +1,32 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { useCountryStore } from '../../store/country'
 import { useCurrencyStore } from '../../store/currency'
+import { addToCart } from '../../utils/addToCart'
 import { money } from '../../utils/money'
+import { notify } from '../../utils/toast'
 
-const CartLine = ({ line }) => {
+const CartLine = ({ line, onChange }) => {
   const currency = useCurrencyStore((state) => state.currency)
   const { product } = line
   const [qty, setQty] = useState(line.qty)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState(null)
+  const country = useCountryStore((state) => state.country)
+
+  const update = async (event) => {
+    event.preventDefault()
+    setBusy(true)
+    setError(null)
+    const choice = { size: line.size ?? '', color: line.color ?? '', qty }
+    const result = await addToCart(product.id, choice, country)
+    if (result.error) setError(result.error)
+    else {
+      notify(result.message)
+      await onChange() // new line and cart totals without reloading the page
+    }
+    setBusy(false)
+  }
   return (
     <li className="list-group-item d-flex gap-3 py-3">
       <img src={product.image} alt="" width="90" height="90" className="rounded" style={{ objectFit: 'cover' }} />
@@ -15,11 +35,17 @@ const CartLine = ({ line }) => {
         {line.size && <div className="small text-secondary">Size: {line.size}</div>}
         {line.color && <div className="small text-secondary">Colour: {line.color}</div>}
         <div className="small mb-2">{money(line.price, currency)} × {line.qty}</div>
+        <form className="d-flex align-items-center gap-2" onSubmit={update}>
         <label className="form-label small d-flex align-items-center gap-2 mb-0">
           Quantity
           <input type="number" name="qty" className="form-control form-control-sm" style={{ width: '6rem' }}
             min="1" max={product.stock_qty} value={qty} onChange={(e) => setQty(e.target.value)} />
         </label>
+          <button type="submit" className="btn btn-sm btn-primary" disabled={busy} aria-label={`Update ${product.title}`}>
+            <i className={`fa-solid fa-rotate${busy ? ' fa-spin' : ''}`} aria-hidden="true" />
+          </button>
+        </form>
+        {error && <p role="alert" className="small text-danger mb-0 mt-1">{error}</p>}
       </div>
       <strong>{money(line.subtotal, currency)}</strong>
     </li>
