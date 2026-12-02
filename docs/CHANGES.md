@@ -1075,3 +1075,4 @@ StorePilot's own design with the same layout as the course demo, on Bootstrap, w
 | Change | Why |
 |---|---|
 | `react-router-dom` upgraded from 6 to 7 | Closes four security advisories, one high |
+| Tests, build, migration and security checks run on GitHub for every change to `main` and every pull request | Nothing ran automatically |
