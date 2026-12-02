@@ -1,5 +1,6 @@
 import dayjs from 'dayjs'
 import useGet from '../../utils/useGet'
+import Stars from '../Stars'
 import ReviewForm from './ReviewForm'
 
 export const ReviewList = ({ reviews }) => {
@@ -15,9 +16,7 @@ export const ReviewList = ({ reviews }) => {
           <div>
             <strong>{item.profile?.full_name || 'A shopper'}</strong>
             <span className="small text-secondary ms-2">{dayjs(item.date).format('D MMMM YYYY')}</span>
-            <div className="text-warning" role="img" aria-label={`${item.rating} out of 5 stars`}>
-              {'★'.repeat(item.rating)}{'☆'.repeat(5 - item.rating)}
-            </div>
+            <div><Stars rating={item.rating} /></div>
             <p className="mb-0" style={{ whiteSpace: 'pre-line' }}>{item.review}</p>
             {item.reply && <p className="mb-0 mt-2 ps-3 border-start"><strong>Shop’s reply:</strong> {item.reply}</p>}
           </div>
