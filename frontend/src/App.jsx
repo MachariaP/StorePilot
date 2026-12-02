@@ -11,6 +11,7 @@ import StoreHeader from './views/base/StoreHeader'
 import Dashboard from './views/customer/Dashboard'
 import Cart from './views/store/Cart'
 import Checkout from './views/store/Checkout'
+import PaymentSuccess from './views/store/PaymentSuccess'
 import ProductDetail from './views/store/ProductDetail'
 import Products from './views/store/Products'
 
@@ -24,6 +25,7 @@ function App() {
           <Route path="/detail/:slug" element={<ProductDetail />} />
           <Route path="/cart" element={<Cart />} />
           <Route path="/checkout/:orderId" element={<Checkout />} />
+          <Route path="/payment-success/:orderId" element={<PaymentSuccess />} />
           <Route path="/dashboard" element={<PrivateRoute><Dashboard /></PrivateRoute>} />
           <Route path="/forgot-password" element={<ForgotPassword />} />
           <Route path="/create-new-password" element={<CreatePassword />} />
