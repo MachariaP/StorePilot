@@ -228,3 +228,8 @@ class MpesaSerializer(serializers.Serializer):
 
     def validate_phone(self, phone):
         return '254' + phone[-9:]
+
+
+class ReviewInputSerializer(serializers.Serializer):
+    rating = serializers.IntegerField(min_value=1, max_value=5)
+    review = serializers.CharField(max_length=2000)

@@ -655,3 +655,13 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 |---|---|---|
 | Every review of the product | Approved reviews only | Reviews are moderated in the admin before they count |
 | Unknown product raises a server error | "Not found", also for unpublished products | |
+
+## Lecture 86: Create Review API
+
+| Video | StorePilot | Why |
+|---|---|---|
+| User ID sent by the page | Taken from the login token | Nobody can review in someone else's name |
+| Guests can post | Signed-in users only | |
+| Any rating or empty text | 1 to 5, text required | |
+| Unlimited reviews per person | One per person per product | |
+| Review live at once (filtering suggested as optional) | Waits for approval in the admin | Spam and abuse never appear unchecked |

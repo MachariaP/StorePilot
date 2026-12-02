@@ -3,7 +3,7 @@ from django.db.models import Q, Sum
 from django.shortcuts import get_object_or_404
 from rest_framework import generics, serializers, status
 from rest_framework.exceptions import PermissionDenied
-from rest_framework.permissions import AllowAny
+from rest_framework.permissions import AllowAny, IsAuthenticatedOrReadOnly
 from rest_framework.response import Response
 from rest_framework.throttling import ScopedRateThrottle
 from rest_framework_simplejwt.authentication import JWTAuthentication
@@ -21,6 +21,7 @@ from .serializers import (
     MpesaSerializer,
     OrderInputSerializer,
     ProductSerializer,
+    ReviewInputSerializer,
     ReviewSerializer,
     VerifyPaymentSerializer,
 )
@@ -238,14 +239,27 @@ class MpesaStatusAPIView(generics.GenericAPIView):
         return Response({'status': check_mpesa(get_object_or_404(visible_orders(request.user), oid=oid))})
 
 
-class ReviewAPIView(generics.ListAPIView):
-    """The approved reviews of one published product."""
+class ReviewAPIView(generics.ListCreateAPIView):
+    """Read a product's approved reviews, or (signed in) POST rating and review."""
 
-    serializer_class = ReviewSerializer
-    permission_classes = [AllowAny]
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticatedOrReadOnly]
+
+    def get_serializer_class(self):
+        return ReviewInputSerializer if self.request.method == 'POST' else ReviewSerializer
 
     def get_product(self):
         return get_object_or_404(Product, pk=self.kwargs['product_id'], status=Product.Status.PUBLISHED)
 
     def get_queryset(self):
         return self.get_product().reviews.filter(active=True).select_related('user__profile')
+
+    def create(self, request, product_id):
+        product = self.get_product()
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        if product.reviews.filter(user=request.user).exists():
+            raise serializers.ValidationError({'review': 'You have already reviewed this product.'})
+        product.reviews.create(user=request.user, **serializer.validated_data)  # inactive until approved
+        return Response({'message': 'Thank you. Your review will appear once approved.'},
+                        status=status.HTTP_201_CREATED)
