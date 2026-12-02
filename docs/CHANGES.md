@@ -250,3 +250,15 @@ The page was first built while the video would not load, then checked against it
 | Alerts for errors and success | Bootstrap messages on the page | |
 | Spinner icon that did not spin | Bootstrap spinner | |
 | Mobile field as a number | Telephone input | |
+
+## Lecture 37: Category, Product and Vendor Models
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Slug copied from the name, or typed by hand | Generated, with a number added when taken | Two products with one name would crash |
+| `in_stock` set by hand for now | Follows `stock_qty` automatically | Cannot disagree with the quantity |
+| Prices accept any number | Negative prices rejected | Protects orders later |
+| Deleting a category (cascade mentioned, then null) | Product keeps existing with no category | Matches the stated intent |
+| Plain admin registration | List columns, search and filters | Easier to manage |
+
+Default pictures `vendor.jpg`, `category.jpg` and `product.jpg` still have to be added under `backend/media/`.
