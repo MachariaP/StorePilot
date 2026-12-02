@@ -516,3 +516,10 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 |---|---|---|
 | Pop-up when a field is empty | The browser marks the missing or invalid field | Accessible, also checks the email |
 | Response logged to the console | Order ID or the reason shown on the page | |
+
+## Lecture 69: Checkout API
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Any order returned to anyone with its ID | A member's order only to that member | Orders hold names, phones and addresses |
+| Unknown ID raises a server error | "Not found" | |

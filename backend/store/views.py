@@ -7,10 +7,11 @@ from rest_framework.response import Response
 from rest_framework_simplejwt.authentication import JWTAuthentication
 
 from .cart import price_line
-from .models import Cart, Category, Product
+from .models import Cart, CartOrder, Category, Product
 from .orders import place_order
 from .serializers import (
     CartInputSerializer,
+    CartOrderSerializer,
     CartSerializer,
     CategorySerializer,
     OrderInputSerializer,
@@ -126,3 +127,21 @@ class CreateOrderAPIView(generics.GenericAPIView):
         buyer = request.user if request.user.is_authenticated else None
         order = place_order(cart_lines(request, cart_id), buyer, cart_id, details)
         return Response({'message': 'Order created.', 'order_id': order.oid}, status=status.HTTP_201_CREATED)
+
+
+class CheckoutAPIView(generics.RetrieveAPIView):
+    """One order: a guest's by its unguessable ID, a member's only for that member."""
+
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [AllowAny]
+    serializer_class = CartOrderSerializer
+    lookup_field = 'oid'
+
+    def get_queryset(self):
+        owner = Q(buyer__isnull=True)
+        if self.request.user.is_authenticated:
+            owner |= Q(buyer=self.request.user)
+        return CartOrder.objects.filter(owner).prefetch_related(
+            'vendor', 'items__product__category', 'items__product__vendor', 'items__product__gallery',
+            'items__product__specifications', 'items__product__sizes', 'items__product__colors',
+            'items__product__reviews')
