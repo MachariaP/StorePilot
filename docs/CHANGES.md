@@ -95,3 +95,12 @@ Treated as theory from its title; no code changes.
 | Video | StorePilot | Why |
 |---|---|---|
 | `create` splits the email into a username again | Left to the `User` model | One place, and it avoids duplicate usernames |
+
+## Lecture 19: Login View
+
+| Video | StorePilot | Why |
+|---|---|---|
+| JWT settings pasted from a snippet | Same values stated in the lecture: 5-minute access, 50-day refresh, rotation and blacklist | The rest are library defaults |
+| Refresh endpoint mentioned for later | `api/v1/user/token/refresh/` added now | The frontend needs it to use rotation |
+
+Before going live, add rate limiting to the login endpoint.
