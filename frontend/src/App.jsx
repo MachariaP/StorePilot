@@ -11,6 +11,7 @@ import StoreHeader from './views/base/StoreHeader'
 import Account from './views/customer/Account'
 import Dashboard from './views/vendor/Dashboard'
 import VendorLayout from './views/vendor/VendorLayout'
+import ShopSettings from './views/vendor/ShopSettings'
 import ProfileSettings from './views/vendor/ProfileSettings'
 import VendorNotifications from './views/vendor/Notifications'
 import EditCoupon from './views/vendor/EditCoupon'
@@ -57,6 +58,7 @@ function App() {
             <Route path="coupons/:couponId" element={<EditCoupon />} />
             <Route path="notifications" element={<VendorNotifications />} />
             <Route path="profile" element={<ProfileSettings />} />
+            <Route path="shop" element={<ShopSettings />} />
             {/* vendor pages */}
           </Route>
           <Route path="/customer" element={<PrivateRoute><CustomerLayout /></PrivateRoute>}>

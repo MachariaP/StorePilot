@@ -9,6 +9,7 @@ export const LINKS = [
   ['coupons', 'Coupons', 'fa-ticket'],
   ['notifications', 'Notifications', 'fa-bell'],
   ['profile', 'Profile', 'fa-user'],
+  ['shop', 'Shop settings', 'fa-gear'],
   // vendor links
 ]
 

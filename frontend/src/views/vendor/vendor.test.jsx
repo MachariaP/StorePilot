@@ -15,6 +15,7 @@ import { CouponTable } from './Coupons'
 import CouponForm from './CouponForm'
 
 import { SaleNotices } from './Notifications'
+import { ShopForm } from './ShopSettings'
 // imports
 
 const render = (element) => renderToStaticMarkup(<MemoryRouter>{element}</MemoryRouter>)
@@ -87,4 +88,9 @@ test('shows unread sale notices with counts', () => {
   const data = { unread: 1, read: 2, total: 3, notifications: [{ id: 1, item: 'Mug', qty: 2, oid: 'abc123', date: '2026-12-02T10:00:00Z' }] }
   const html = render(<SaleNotices data={data} />)
   for (const text of ['New sale: Mug × 2', 'href="/vendor/orders/abc123"', 'Mark as read']) expect(html).toContain(text)
+})
+
+test('the shop form starts filled and says when approval is pending', () => {
+  const html = render(<ShopForm shop={{ name: 'Mine', slug: 'mine', active: false }} />)
+  for (const text of ['value="Mine"', 'awaiting approval', 'href="/shop/mine"']) expect(html).toContain(text)
 })
