@@ -99,7 +99,9 @@ test('shows unread sale notices with counts', () => {
 
 test('the shop form starts filled and says when approval is pending', () => {
   const html = render(<ShopForm shop={{ name: 'Mine', slug: 'mine', active: false }} />)
-  for (const text of ['value="Mine"', 'awaiting approval', 'href="/shop/mine"']) expect(html).toContain(text)
+  for (const text of ['value="Mine"', 'awaiting approval']) expect(html).toContain(text)
+  expect(html).not.toContain('href="/shop/mine"') // the public page appears once approved
+  expect(render(<ShopForm shop={{ name: 'Mine', slug: 'mine', active: true }} />)).toContain('href="/shop/mine"')
 })
 
 test('the shop page shows the shop', () => {
