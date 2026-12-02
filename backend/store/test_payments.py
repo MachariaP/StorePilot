@@ -4,11 +4,12 @@ from unittest.mock import patch
 import stripe
 from django.core.cache import cache
 from django.test import TestCase, override_settings
+from rest_framework_simplejwt.tokens import RefreshToken
 
 from userauths.models import User
 from vendor.models import Vendor
 
-from .models import CartOrder, Coupon, Product
+from .models import CartOrder, Coupon, Notification, Product
 
 CART = 'p' * 32
 DETAILS = {'full_name': 'Ann', 'email': 'ann@a.com', 'mobile': '0700', 'address': '1 Road',
@@ -75,12 +76,13 @@ class StripeCheckoutTests(TestCase):
         CartOrder.objects.update(payment_status='paid')
         self.assertEqual(self.pay().status_code, 400)
 
-    def verify(self, session_id='cs_1', **found):
+    def verify(self, session_id='cs_1', auth=None, **found):
         CartOrder.objects.update(stripe_session_id='cs_1')
         values = {'status': 'complete', 'payment_status': 'paid', 'client_reference_id': self.oid,
                   'amount_total': 11055, 'currency': 'kes', **found}
         with patch(SESSION + 'retrieve', return_value=session(**values)):
-            return self.client.post('/api/v1/payment-success/', {'order_id': self.oid, 'session_id': session_id})
+            return self.client.post('/api/v1/payment-success/', {'order_id': self.oid, 'session_id': session_id},
+                                    **(auth or {}))
 
     def status(self):
         return CartOrder.objects.get().payment_status
@@ -100,3 +102,20 @@ class StripeCheckoutTests(TestCase):
         CartOrder.objects.update(buyer=User.objects.create_user(username='m', email='m@a.com'))
         self.assertEqual(self.verify().status_code, 404)
         self.assertEqual(self.status(), 'pending')
+
+    def test_notifies_buyer_and_vendor_once(self):
+        buyer = User.objects.create_user(username='b', email='b@a.com')
+        CartOrder.objects.update(buyer=buyer)
+        auth = {'HTTP_AUTHORIZATION': f'Bearer {RefreshToken.for_user(buyer).access_token}'}
+        self.verify(auth=auth)
+        self.verify(auth=auth)
+        order = CartOrder.objects.get()
+        self.assertEqual(Notification.objects.filter(order=order).count(), 2)
+        self.assertEqual(Notification.objects.get(user=buyer).vendor, None)
+        self.assertEqual(Notification.objects.get(vendor__name='Shop').order_item, order.items.get())
+
+    def test_a_guest_order_notifies_only_vendors_and_failures_notify_nobody(self):
+        self.verify(status='open', payment_status='unpaid')
+        self.assertFalse(Notification.objects.exists())
+        self.verify()
+        self.assertEqual([n.user for n in Notification.objects.all()], [None])

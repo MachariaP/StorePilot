@@ -7,6 +7,7 @@ from django.db import transaction
 from rest_framework.exceptions import APIException, ValidationError
 
 from .models import CartOrder
+from .notifications import notify_paid
 
 CURRENCY = 'kes'  # the shop's currency
 logger = logging.getLogger(__name__)
@@ -104,4 +105,5 @@ def verify_payment(order, session_id):
         raise ValidationError({'session_id': 'This payment does not match the order. Please contact us.'})
     order.payment_status = CartOrder.PaymentStatus.PAID
     order.save(update_fields=['payment_status'])
+    notify_paid(order)  # reached once: later checks return 'already_paid' above
     return 'paid'
