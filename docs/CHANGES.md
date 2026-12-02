@@ -157,3 +157,11 @@ Success and error pop-ups come later in the course.
 |---|---|---|
 | Blank screen while loading | A short "Loading…" message | Visible and read by screen readers |
 | A failed restore leaves the app loading | The app opens logged out | An unreachable server must not freeze the page |
+
+## Lecture 27: Private Routes
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Selects the `isLoggedIn` function itself | Calls it | A function is always truthy, so private pages would be open to everyone |
+
+The wrapper and private route are connected to pages in Section 9.
