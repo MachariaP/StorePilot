@@ -14,6 +14,7 @@ from .models import (
     Review,
     Size,
     Specification,
+    Tax,
     Wishlist,
 )
 
@@ -93,3 +94,9 @@ class CouponAdmin(admin.ModelAdmin):
     list_display = ['code', 'vendor', 'discount', 'active', 'date']
     list_filter = ['active']
     search_fields = ['code', 'vendor__name']
+
+
+@admin.register(Tax)
+class TaxAdmin(admin.ModelAdmin):
+    list_display = ['country', 'rate', 'active']
+    list_editable = ['rate', 'active']

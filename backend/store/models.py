@@ -138,6 +138,21 @@ class Color(models.Model):
         return self.name
 
 
+class Tax(models.Model):
+    country = models.CharField(max_length=100, unique=True)
+    rate = models.PositiveIntegerField(default=5, validators=[MaxValueValidator(100)],
+                                       help_text='Percent, for example 16')
+    active = models.BooleanField(default=True)
+    date = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name_plural = 'Taxes'
+        ordering = ['country']
+
+    def __str__(self):
+        return self.country
+
+
 class Cart(Amounts):
     product = models.ForeignKey(Product, on_delete=models.CASCADE)
     user = models.ForeignKey(User, on_delete=models.CASCADE, null=True, blank=True)  # empty for guests

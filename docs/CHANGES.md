@@ -353,3 +353,12 @@ Order data includes contact details: the views must only return it to the buyer 
 | User ID sent by the browser | Taken from the login token | Prevents acting as someone else |
 | `GET` lists every cart | Only the cart named by `cart_id`, hiding other accounts' lines | Carts are private |
 | No checks | Published product, enough stock, real size and colour | |
+
+## Lecture 47: Tax and Cart Completion
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Tax = quantity × rate (0.16 per item, whatever the price) | Rate applied to the line's subtotal | The video's formula charges almost no tax |
+| Service fee percentage written in the view | `SERVICE_FEE_PERCENT` setting, default 10 | A business decision, changeable without code |
+| Two copies of the code, for new and existing lines | One path, and a database rule of one line per product per cart | No duplicates |
+| Tax rate as any number | 0–100%, one per country | |

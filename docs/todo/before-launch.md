@@ -28,6 +28,10 @@ Work to finish before real customers or a buyer use StorePilot.
 
 ## Product
 
+- [ ] **Decide the service fee** (default 10% of the subtotal, `SERVICE_FEE_PERCENT`) and tell buyers about it.
+- [ ] **Enter correct tax rates** (for example Kenyan VAT; confirm the rate with an accountant). Countries without a rate pay no tax.
+- [ ] **Recalculate tax from the delivery address at checkout;** the cart trusts the country the browser sends.
+- [ ] **Limit how fast carts can be created,** and clear out abandoned ones.
 - [x] **Choose the shop's currency:** Kenyan shillings, with a US dollar option.
   Implemented: 2026-12-02, `feat/currency-choice`
 - [ ] **Keep the dollar rate current.** It is a fixed placeholder (129 KES per USD, `VITE_KES_PER_USD`); use a live rate before charging in dollars.

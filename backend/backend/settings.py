@@ -162,6 +162,9 @@ REST_FRAMEWORK = {
     'DEFAULT_THROTTLE_RATES': {'password_reset': '5/hour'},
 }
 
+# Percentage of each cart line's subtotal charged to the buyer as the platform fee
+SERVICE_FEE_PERCENT = os.environ.get('SERVICE_FEE_PERCENT', '10')
+
 SIMPLE_JWT = {
     'ACCESS_TOKEN_LIFETIME': timedelta(minutes=5),
     'REFRESH_TOKEN_LIFETIME': timedelta(days=50),
