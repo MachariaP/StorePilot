@@ -227,9 +227,9 @@ class ShopSettingsAPIView(MyShop, generics.RetrieveUpdateAPIView):
 
 
 class ShopAPIView(generics.RetrieveAPIView):
-    """A shop as the public sees it."""
+    """An approved shop as the public sees it."""
 
-    queryset = Vendor.objects.all()
+    queryset = Vendor.objects.filter(active=True)
     serializer_class = VendorSerializer
     permission_classes = [AllowAny]
     lookup_field = 'slug'
@@ -240,4 +240,4 @@ class ShopProductsAPIView(generics.ListAPIView):
     permission_classes = [AllowAny]
 
     def get_queryset(self):
-        return public_products().filter(vendor=get_object_or_404(Vendor, slug=self.kwargs['slug']))
+        return public_products().filter(vendor=get_object_or_404(Vendor, slug=self.kwargs['slug'], active=True))

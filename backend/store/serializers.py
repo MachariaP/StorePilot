@@ -178,7 +178,7 @@ class CartInputSerializer(serializers.Serializer):
 
     cart_id = serializers.CharField(min_length=20, max_length=100)  # unguessable, made by the frontend
     product_id = serializers.PrimaryKeyRelatedField(
-        queryset=Product.objects.filter(status=Product.Status.PUBLISHED), source='product')
+        queryset=Product.on_sale(), source='product')
     qty = serializers.IntegerField(min_value=1)
     size = serializers.CharField(required=False, allow_blank=True, max_length=100)
     color = serializers.CharField(required=False, allow_blank=True, max_length=100)

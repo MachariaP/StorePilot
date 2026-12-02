@@ -84,6 +84,11 @@ class Product(models.Model):
     def __str__(self):
         return self.title
 
+    @classmethod
+    def on_sale(cls):
+        """What the public may see and buy: published, by an approved shop."""
+        return cls.objects.filter(status=cls.Status.PUBLISHED, vendor__active=True)
+
     def update_rating(self):
         average = Review.objects.filter(product=self, active=True).aggregate(value=models.Avg('rating'))['value']
         self.rating = round(Decimal(average or 0), 2)

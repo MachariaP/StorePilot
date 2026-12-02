@@ -16,7 +16,7 @@ class CustomerTestCase(TestCase):
     def setUp(self):
         self.user = User.objects.create_user(username='c', email='c@a.com')
         self.other = User.objects.create_user(username='o', email='o@a.com')
-        vendor = Vendor.objects.create(user=User.objects.create_user(username='v', email='v@a.com'), name='Shop')
+        vendor = Vendor.objects.create(user=User.objects.create_user(username='v', email='v@a.com'), name='Shop', active=True)
         self.product = Product.objects.create(title='Mug', vendor=vendor, price=100, status='published')
 
     def auth(self, user=None):

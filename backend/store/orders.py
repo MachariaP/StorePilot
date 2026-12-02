@@ -14,7 +14,7 @@ AMOUNTS = ['subtotal', 'shipping_amount', 'tax_fee', 'service_fee', 'total']
 def _fresh_line(line, country):
     """The cart line at today's price and the delivery country's tax, if it can still be sold."""
     product = line.product
-    if product.status != Product.Status.PUBLISHED:
+    if product.status != Product.Status.PUBLISHED or not product.vendor.active:
         raise ValidationError({'cart': f'{product.title} is no longer available.'})
     if line.qty > product.stock_qty:
         raise ValidationError({'cart': f'Only {product.stock_qty} of {product.title} left.'})

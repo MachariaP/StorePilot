@@ -32,7 +32,7 @@ class OrderDetailAPIView(PaidOrders, generics.RetrieveAPIView):
 
 class WishlistInputSerializer(serializers.Serializer):
     product_id = serializers.PrimaryKeyRelatedField(
-        queryset=Product.objects.filter(status=Product.Status.PUBLISHED), source='product')
+        queryset=Product.on_sale(), source='product')
 
 
 class WishlistAPIView(Mine, generics.ListCreateAPIView):
@@ -42,7 +42,7 @@ class WishlistAPIView(Mine, generics.ListCreateAPIView):
         return WishlistInputSerializer if self.request.method == 'POST' else WishlistSerializer
 
     def get_queryset(self):
-        return (Wishlist.objects.filter(user=self.request.user, product__status=Product.Status.PUBLISHED)
+        return (Wishlist.objects.filter(user=self.request.user, product__status=Product.Status.PUBLISHED, product__vendor__active=True)
                 .select_related('product__category', 'product__vendor')
                 .prefetch_related('product__gallery', 'product__specifications', 'product__sizes',
                                   'product__colors', 'product__reviews'))
@@ -97,6 +97,6 @@ class SummaryAPIView(Mine, generics.GenericAPIView):
     def get(self, request):
         return Response({
             'orders': CartOrder.objects.filter(buyer=request.user, payment_status=CartOrder.PaymentStatus.PAID).count(),
-            'wishlist': Wishlist.objects.filter(user=request.user, product__status=Product.Status.PUBLISHED).count(),
+            'wishlist': Wishlist.objects.filter(user=request.user, product__status=Product.Status.PUBLISHED, product__vendor__active=True).count(),
             'notifications': Notification.objects.filter(user=request.user, seen=False).count(),
         })

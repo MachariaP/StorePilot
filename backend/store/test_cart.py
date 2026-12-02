@@ -13,7 +13,7 @@ CART = 'c' * 32
 
 class CartApiTests(TestCase):
     def setUp(self):
-        vendor = Vendor.objects.create(user=User.objects.create_user(username='v', email='v@a.com'), name='Shop')
+        vendor = Vendor.objects.create(user=User.objects.create_user(username='v', email='v@a.com'), name='Shop', active=True)
         self.product = Product.objects.create(title='Mug', vendor=vendor, price=100, shipping_amount=10, stock_qty=5)
         Size.objects.create(product=self.product, name='Big', price=150)
         Size.objects.create(product=self.product, name='Standard')  # no price of its own

@@ -13,7 +13,7 @@ class SerializerSafetyTests(TestCase):
     def setUp(self):
         owner = User.objects.create_user(username='own', email='owner@secret.test', password='a-long-test-passphrase')
         buyer = User.objects.create_user(username='buy', email='buyer@secret.test', password='a-long-test-passphrase')
-        vendor = Vendor.objects.create(user=owner, name='Shop')
+        vendor = Vendor.objects.create(user=owner, name='Shop', active=True)
         self.product = Product.objects.create(title='Mug', vendor=vendor)
         Color.objects.create(product=self.product, name='Red', color_code='red')
         Gallery.objects.create(product=self.product)

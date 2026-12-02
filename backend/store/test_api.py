@@ -8,7 +8,7 @@ from .models import Category, Product
 
 class CatalogApiTests(TestCase):
     def setUp(self):
-        vendor = Vendor.objects.create(user=User.objects.create_user(username='v', email='v@a.com'), name='Shop')
+        vendor = Vendor.objects.create(user=User.objects.create_user(username='v', email='v@a.com'), name='Shop', active=True)
         Category.objects.create(title='Shown')
         Category.objects.create(title='Hidden', active=False)
         self.product = Product.objects.create(title='Live', vendor=vendor)

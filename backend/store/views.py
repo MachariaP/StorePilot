@@ -32,8 +32,8 @@ from .serializers import (
 
 
 def public_products():
-    """Only published products, with everything the serializer reads."""
-    return (Product.objects.filter(status=Product.Status.PUBLISHED)
+    """Only products on sale, with everything the serializer reads."""
+    return (Product.on_sale()
             .select_related('category', 'vendor')
             .prefetch_related('gallery', 'specifications', 'sizes', 'colors', 'reviews'))
 
@@ -297,7 +297,7 @@ class ReviewAPIView(generics.ListCreateAPIView):
         return ReviewInputSerializer if self.request.method == 'POST' else ReviewSerializer
 
     def get_product(self):
-        return get_object_or_404(Product, pk=self.kwargs['product_id'], status=Product.Status.PUBLISHED)
+        return get_object_or_404(Product.on_sale(), pk=self.kwargs['product_id'])
 
     def get_queryset(self):
         return self.get_product().reviews.filter(active=True).select_related('user__profile')
