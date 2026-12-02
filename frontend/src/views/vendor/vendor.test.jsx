@@ -11,6 +11,7 @@ import { SalesTable } from './Orders'
 import { EarningsView } from './Earnings'
 import { ReviewReply } from './Reviews'
 import { CouponTable } from './Coupons'
+
 // imports
 
 const render = (element) => renderToStaticMarkup(<MemoryRouter>{element}</MemoryRouter>)
@@ -63,4 +64,8 @@ test('lists and counts coupons', () => {
   const html = render(<CouponTable coupons={[coupon, { ...coupon, id: 2, code: 'OFF', active: false }]} />)
   expect(html).toMatch(/Active<\/dt><dd[^>]*>1/)
   for (const text of ['TEN', 'OFF', '10%']) expect(html).toContain(text)
+})
+
+test('each coupon can be deleted', () => {
+  expect(render(<CouponTable coupons={[coupon]} />)).toContain('aria-label="Delete TEN"')
 })
