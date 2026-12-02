@@ -85,3 +85,23 @@ The hosted database starts empty. Do not point your own computer at it for every
 - [ ] Add `Sitemap: https://YOUR-SITE/sitemap.xml` to `frontend/public/robots.txt`, then register the site with Google Search Console.
 
 Pages are built in the browser, so social networks show only the site-wide title and description.
+
+## 9. Backups and monitoring
+
+- [ ] Turn on Railway's database backups.
+- [ ] Also keep your own copies somewhere else, with the command below (needs the PostgreSQL client tools, same major version as the server or newer).
+
+```bash
+DATABASE_URL=postgresql://... scripts/backup.sh
+```
+
+- [ ] Practise restoring into an **empty** database, never over the live one:
+
+```bash
+pg_restore --no-owner --dbname=postgresql://.../empty_database backups/FILE.dump
+```
+
+- [ ] Turn on versioning for the S3 bucket, so overwritten or deleted pictures can be recovered.
+- [ ] In Railway, set the health check path to `/api/v1/health/`.
+- [ ] Point an uptime monitor at the same address and at the website.
+- [ ] Set `ERROR_EMAIL` so server errors are emailed to you.
