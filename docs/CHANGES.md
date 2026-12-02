@@ -748,3 +748,9 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | Video | StorePilot | Why |
 |---|---|---|
 | `reduce` into a count object | A filter per status, showing 0 when there are none | |
+
+## Lecture 98: Order Detail
+
+| Video | StorePilot | Why |
+|---|---|---|
+| New template with items, amounts and statuses | The checkout order view, plus the delivery status | One layout to maintain |
