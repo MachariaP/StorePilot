@@ -156,6 +156,14 @@ def visible_orders(user):
     return CartOrder.objects.filter(owner)
 
 
+def with_order_details(orders):
+    """Everything the order serializer reads, fetched up front."""
+    return orders.prefetch_related(
+        'vendor', 'items__product__category', 'items__product__vendor', 'items__product__gallery',
+        'items__product__specifications', 'items__product__sizes', 'items__product__colors',
+        'items__product__reviews')
+
+
 class CheckoutAPIView(generics.RetrieveAPIView):
     """One order: a guest's by its unguessable ID, a member's only for that member."""
 
@@ -165,10 +173,7 @@ class CheckoutAPIView(generics.RetrieveAPIView):
     lookup_field = 'oid'
 
     def get_queryset(self):
-        return visible_orders(self.request.user).prefetch_related(
-            'vendor', 'items__product__category', 'items__product__vendor', 'items__product__gallery',
-            'items__product__specifications', 'items__product__sizes', 'items__product__colors',
-            'items__product__reviews')
+        return with_order_details(visible_orders(self.request.user))
 
 
 class CouponAPIView(generics.GenericAPIView):

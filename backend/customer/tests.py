@@ -1,3 +1,32 @@
 from django.test import TestCase
+from rest_framework_simplejwt.tokens import RefreshToken
 
-# Create your tests here.
+from store.models import CartOrder, Product
+from userauths.models import User
+from vendor.models import Vendor
+
+
+class CustomerTestCase(TestCase):
+    def setUp(self):
+        self.user = User.objects.create_user(username='c', email='c@a.com')
+        self.other = User.objects.create_user(username='o', email='o@a.com')
+        vendor = Vendor.objects.create(user=User.objects.create_user(username='v', email='v@a.com'), name='Shop')
+        self.product = Product.objects.create(title='Mug', vendor=vendor, price=100, status='published')
+
+    def auth(self, user=None):
+        return {'HTTP_AUTHORIZATION': f'Bearer {RefreshToken.for_user(user or self.user).access_token}'}
+
+    def get(self, url, user=None):
+        return self.client.get(url, **self.auth(user))
+
+
+class OrderTests(CustomerTestCase):
+    def test_only_my_paid_orders(self):
+        mine = CartOrder.objects.create(buyer=self.user, payment_status='paid')
+        draft = CartOrder.objects.create(buyer=self.user)
+        theirs = CartOrder.objects.create(buyer=self.other, payment_status='paid')
+        self.assertEqual([o['oid'] for o in self.get('/api/v1/customer/orders/').json()], [mine.oid])
+        self.assertEqual(self.get(f'/api/v1/customer/orders/{mine.oid}/').status_code, 200)
+        for hidden in (draft, theirs):
+            self.assertEqual(self.get(f'/api/v1/customer/orders/{hidden.oid}/').status_code, 404)
+        self.assertEqual(self.client.get('/api/v1/customer/orders/').status_code, 401)
