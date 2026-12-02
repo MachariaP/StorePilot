@@ -708,3 +708,9 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | The same fetch copied into each page | Refreshed after adding to the cart and whenever the cart page loads | One place covers every add button |
 | Separate address when signed in, with the user ID | One request; the token says who is asking | |
 | Not refreshed on log in or out | Refreshed | The number follows the account |
+
+## Lecture 92: Customer Order APIs
+
+| Video | StorePilot | Why |
+|---|---|---|
+| User ID in the address, open to anyone (to be locked "before going live") | Signed-in only; the user comes from the token | Anyone could read anyone's orders |
