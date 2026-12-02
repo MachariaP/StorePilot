@@ -201,7 +201,7 @@ FRONTEND_URL = os.environ.get('FRONTEND_URL', 'http://localhost:5173')
 PASSWORD_RESET_TIMEOUT = 60 * 60  # reset links last one hour
 
 REST_FRAMEWORK = {
-    'DEFAULT_THROTTLE_RATES': {'password_reset': '5/hour', 'coupon': '30/hour', 'mpesa': '10/hour'},
+    'DEFAULT_THROTTLE_RATES': {'login': '10/min', 'register': '10/hour', 'password_reset': '5/hour', 'coupon': '30/hour', 'mpesa': '10/hour'},
     # Proxies in front of the app, so rate limits see the visitor and cannot be dodged with a forged header
     'NUM_PROXIES': int(os.environ.get('DJANGO_NUM_PROXIES', '0' if DEBUG else '1')),
 }

@@ -8,9 +8,11 @@ Work to finish before real customers or a buyer use StorePilot.
 ## Security
 
 - [ ] **Protect login tokens.** They sit in cookies that page scripts can read. Have the server set them as `HttpOnly`, `Secure` cookies and add CSRF protection.
-- [ ] **Rate-limit login and registration,** so passwords cannot be guessed without limit.
+- [x] **Rate-limit login and registration,** so passwords cannot be guessed without limit.
+  Implemented: 2026-12-02, `fix/login-limits`
 - [x] **Rate-limit password reset requests.**
   Implemented: 2026-12-02, `feat/password-reset-request`
+- [ ] **Limit admin sign-in attempts** and consider a second factor; `/admin/` is not rate-limited.
 - [ ] **Share rate-limit counters between server processes** (a shared cache such as Redis) once hosted.
 - [ ] **Server-side logout.** Logging out only deletes cookies; blacklist the refresh token too.
 - [ ] **Shorten the refresh token lifetime** from 50 days.

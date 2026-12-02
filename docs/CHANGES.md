@@ -1044,3 +1044,4 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | Payment reduces stock and removes the bought items from the cart; no payment starts for sold-out goods | Items could be sold twice |
 | Stripe webhook, M-Pesa callback and a scheduled `reconcile_payments` check | A buyer who closes the page is still recorded as paid |
 | Vendors mark their lines shipped or delivered with courier and tracking number; buyers see it and get an email | Orders stayed "pending" forever |
+| Sign-in limited to 10 a minute and registration to 10 an hour per visitor | Passwords could be guessed without limit |
