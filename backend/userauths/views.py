@@ -1,9 +1,10 @@
 import logging
 
 from rest_framework import generics
-from rest_framework.permissions import AllowAny
+from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.throttling import ScopedRateThrottle
+from rest_framework_simplejwt.authentication import JWTAuthentication
 from rest_framework_simplejwt.views import TokenObtainPairView
 
 from .emails import send_password_reset
@@ -12,6 +13,7 @@ from .serializers import (
     MyTokenObtainPairSerializer,
     PasswordChangeSerializer,
     PasswordResetSerializer,
+    ProfileSerializer,
     RegisterSerializer,
 )
 
@@ -56,3 +58,14 @@ class PasswordChangeView(generics.GenericAPIView):
         serializer.is_valid(raise_exception=True)
         serializer.save()
         return Response({'message': 'Password changed. You can now log in.'})
+
+
+class ProfileAPIView(generics.RetrieveAPIView):
+    """The signed-in user's own profile."""
+
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
+    serializer_class = ProfileSerializer
+
+    def get_object(self):
+        return self.request.user.profile
