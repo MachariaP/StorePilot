@@ -1,15 +1,15 @@
 /* Bootstrap does the layout; this is the StorePilot look on top of it. One accent, cool greys. */
 :root {
-  --sp-ink: #151a2d;
-  --sp-accent: #3b4cb8;
-  --sp-accent-dark: #2d3b92;
-  --sp-tint: #eef0fa;
-  --bs-primary: #3b4cb8;
-  --bs-primary-rgb: 59, 76, 184;
-  --bs-link-color: #3b4cb8;
-  --bs-link-color-rgb: 59, 76, 184;
-  --bs-link-hover-color: #2d3b92;
-  --bs-body-color: #242a3d;
+  --sp-ink: #25262b;
+  --sp-accent: #b45300;
+  --sp-accent-dark: #8f4200;
+  --sp-tint: #fdf0e3;
+  --bs-primary: #b45300;
+  --bs-primary-rgb: 180, 83, 0;
+  --bs-link-color: #a34b00;
+  --bs-link-color-rgb: 163, 75, 0;
+  --bs-link-hover-color: #8f4200;
+  --bs-body-color: #2b2c31;
   --bs-border-radius: .6rem;
 }
 /* Keeps the footer at the bottom of short pages */
@@ -36,11 +36,20 @@ table, dd, .price { font-variant-numeric: tabular-nums; }
 .skip-link { position: absolute; left: -999px; }
 .skip-link:focus { left: 1rem; top: .5rem; z-index: 1100; background: #fff; padding: .5rem 1rem; }
 
-.site-nav { background: var(--sp-ink); }
-.site-nav summary { cursor: pointer; list-style: none; }
+.promo-bar { background: var(--sp-tint); font-size: .8rem; }
+.promo-bar a { text-decoration: none; font-weight: 600; }
+.site-nav { background: #fff; box-shadow: 0 1px 4px rgb(0 0 0 / .08); }
+.site-nav .navbar-brand { font-size: 1.45rem; letter-spacing: -.03em; color: var(--sp-ink); }
+.site-nav .navbar-brand i { color: #e8770f; }
+.site-nav summary { cursor: pointer; list-style: none; color: var(--sp-ink); }
 .site-nav summary::-webkit-details-marker { display: none; }
 .site-nav .dropdown-menu { display: block; }
-@media (max-width: 991.98px) { .site-nav .dropdown-menu { position: static; } }
+.site-nav .search { flex: 1; max-width: 38rem; }
+@media (max-width: 991.98px) { .site-nav .dropdown-menu { position: static; } .site-nav .search { max-width: none; } }
+.category-bar { background: #fff; border-top: 1px solid #eee; }
+.category-bar ul { display: flex; gap: 1.5rem; overflow-x: auto; white-space: nowrap; }
+.category-bar a { color: var(--sp-ink); text-decoration: none; font-size: .85rem; display: block; padding: .5rem 0; }
+.category-bar a:hover { color: var(--sp-accent); }
 
 .site-footer { background: var(--sp-ink); color: #b9bfd6; }
 .site-footer a { color: #e6e9f5; text-decoration: none; }
@@ -78,3 +87,22 @@ table, dd, .price { font-variant-numeric: tabular-nums; }
   nav > .side:not(.text-center) { display: flex; overflow-x: auto; gap: .25rem; }
   nav > .side:not(.text-center) a { white-space: nowrap; }
 }
+
+/* Marketplace layout: white panels on a grey page */
+body { background: #f2f2f3; }
+.panel { background: #fff; border-radius: .6rem; padding: 1rem; }
+.panel-head { background: var(--sp-accent); color: #fff; border-radius: .6rem .6rem 0 0; padding: .7rem 1rem; }
+.panel-head h2 { color: #fff; font-size: 1.1rem; margin: 0; }
+.panel-head a { color: #fff; font-weight: 600; text-decoration: none; }
+.side-categories a { display: flex; align-items: center; gap: .6rem; padding: .45rem .25rem; color: var(--sp-ink); text-decoration: none; font-size: .9rem; }
+.side-categories a:hover { color: var(--sp-accent); }
+.side-categories img { object-fit: cover; }
+.banner { border-radius: .6rem; background: linear-gradient(120deg, #7a2e00, #c25a00 65%, #e8770f); color: #fff; min-height: 18rem; }
+.banner h1 { color: #fff; }
+.promo { display: block; text-decoration: none; color: var(--sp-ink); }
+.promo:hover { box-shadow: 0 6px 18px rgb(0 0 0 / .1); }
+.deal-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(10.5rem, 1fr); gap: .75rem; overflow-x: auto; padding-bottom: .25rem; }
+.product-card h3 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.5em; line-height: 1.25; font-weight: 400; }
+.product-card .price strong { font-size: 1.05rem !important; }
+.product-card .price s { display: block; margin-left: 0 !important; font-size: .8rem; }
+.off-badge { left: auto; right: .5rem; top: .5rem; background: var(--sp-tint); color: var(--sp-accent-dark); }

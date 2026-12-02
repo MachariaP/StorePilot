@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { useAuthStore } from '../../store/auth'
 import { useCartStore } from '../../store/cart'
 import { useCurrencyStore } from '../../store/currency'
+import CategoryBar from './CategoryBar'
 import Menu from './Menu'
 import SearchBox from './SearchBox'
 
@@ -31,7 +32,14 @@ const StoreHeader = () => {
   return (
     <header className="d-print-none">
       <a className="skip-link" href="#content">Skip to content</a>
-      <nav className="navbar navbar-expand-lg navbar-dark site-nav py-2" aria-label="Main">
+      <div className="promo-bar py-1">
+        <div className="container d-flex justify-content-between gap-3">
+          <Link to="/sell"><i className="fa-solid fa-star me-1" aria-hidden="true" />Sell on StorePilot</Link>
+          <span className="d-none d-sm-inline">Pay by M-Pesa or card</span>
+          <Link to="/help">Help</Link>
+        </div>
+      </div>
+      <nav className="navbar navbar-expand-lg navbar-light site-nav py-2" aria-label="Main">
         <div className="container">
           <Link className="navbar-brand fw-bold" to="/" onClick={close}>
             <i className="fa-solid fa-bag-shopping me-2" aria-hidden="true" />StorePilot
@@ -41,21 +49,21 @@ const StoreHeader = () => {
             <span className="navbar-toggler-icon" />
           </button>
           <div id="main-menu" className={`collapse navbar-collapse${open ? ' show' : ''}`}>
-            {loggedIn && (
-              <ul className="navbar-nav ms-lg-3">
-                <Menu label="Account" icon="fa-user" onNavigate={close} links={ACCOUNT} />
-                {hasShop && <Menu label="Vendor" icon="fa-store" onNavigate={close} links={VENDOR} />}
-              </ul>
-            )}
-            <div className="ms-lg-auto d-flex flex-column flex-lg-row align-items-lg-center gap-2 mt-2 mt-lg-0">
-              <SearchBox onSearch={close} />
+            <div className="search mx-lg-4 my-2 my-lg-0"><SearchBox onSearch={close} /></div>
+            <div className="ms-lg-auto d-flex flex-column flex-lg-row align-items-lg-center gap-2">
+              {loggedIn && (
+                <ul className="navbar-nav">
+                  <Menu label="Account" icon="fa-user" onNavigate={close} links={ACCOUNT} />
+                  {hasShop && <Menu label="Vendor" icon="fa-store" onNavigate={close} links={VENDOR} />}
+                </ul>
+              )}
               {!loggedIn && (
                 <>
-                  <Link className="btn btn-sm btn-outline-light" to="/login" onClick={close}>Log in</Link>
+                  <Link className="btn btn-sm btn-outline-primary" to="/login" onClick={close}>Log in</Link>
                   <Link className="btn btn-sm btn-primary" to="/register" onClick={close}>Register</Link>
                 </>
               )}
-              <Link className="btn btn-sm btn-light" to="/cart" onClick={close}>
+              <Link className="btn btn-sm btn-light border" to="/cart" onClick={close}>
                 <i className="fa-solid fa-cart-shopping me-2" aria-hidden="true" />Cart
                 {count > 0 && (
                   <span className="badge rounded-pill text-bg-danger ms-2">
@@ -72,6 +80,7 @@ const StoreHeader = () => {
           </div>
         </div>
       </nav>
+      <CategoryBar />
       <span id="content" />
     </header>
   )

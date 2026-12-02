@@ -98,7 +98,8 @@ const ProductDetail = () => {
   usePageMeta(product.data?.title ?? 'Product', product.data?.description || undefined)
 
   return (
-    <main className="container py-4 flex-grow-1">
+    <main className="container py-3 flex-grow-1">
+      <div className="panel">
       <p><Link to="/">← All products</Link></p>
       {product.loading && <p role="status">Loading…</p>}
       {product.error && (
@@ -109,6 +110,7 @@ const ProductDetail = () => {
       {product.data && (
         <ProductView key={product.data.id} product={product.data} />
       )}
+      </div>
     </main>
   )
 }

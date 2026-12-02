@@ -1090,3 +1090,4 @@ StorePilot's own design with the same layout as the course demo, on Bootstrap, w
 | Payouts: delivered sales are totalled per shop in the admin, sent by hand and recorded; money for later refunds is taken back from the next payout | Vendors’ money had no way out and no record |
 | A Payouts page for shops | They could not see what they were owed |
 | A checklist for tax, live payment approval and daily money tasks | Those need the owner |
+| Marketplace layout in the style of large Kenyan shops: orange accent, wide search, category bar, banner, deals strip and compact cards; sizes and colours are chosen on the product page | Asked for after phase 5; StorePilot keeps its own name and mark |

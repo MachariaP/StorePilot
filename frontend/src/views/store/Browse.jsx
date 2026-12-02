@@ -59,7 +59,8 @@ const Browse = () => {
   })
 
   return (
-    <main className="container py-4 flex-grow-1">
+    <main className="container py-3 flex-grow-1">
+      <div className="panel">
       <h1 className="h2 mb-3">{title}</h1>
       <Filters params={params} onApply={(values) => setParams(values)} />
       <Loaded result={products} what="products">
@@ -77,6 +78,7 @@ const Browse = () => {
           </>
         )}
       </Loaded>
+      </div>
     </main>
   )
 }
