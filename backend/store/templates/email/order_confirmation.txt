@@ -1,0 +1,18 @@
+{% autoescape off %}Hello {{ order.full_name }},
+
+Thank you for your order. We have received your payment.
+Order ID: {{ order.oid }}
+{% for item in items %}
+- {{ item.product.title }} x {{ item.qty }}: KSh {{ item.subtotal }}{% endfor %}
+
+Subtotal: KSh {{ order.subtotal }}
+Shipping: KSh {{ order.shipping_amount }}
+Tax: KSh {{ order.tax_fee }}
+Service fee: KSh {{ order.service_fee }}{% if order.saved %}
+Discount: -KSh {{ order.saved }}{% endif %}
+Total paid: KSh {{ order.total }}
+
+Delivery to:
+{{ order.full_name }}, {{ order.mobile }}
+{{ order.address }}, {{ order.city }}, {{ order.state }}, {{ order.country }}
+{% endautoescape %}

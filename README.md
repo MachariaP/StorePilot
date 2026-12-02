@@ -7,6 +7,7 @@ A multi-vendor online store with a Django REST backend and a React frontend. Wor
 - Sign-in by email, with a profile created for every user
 - Home page listing products and categories, and a page for each product
 - A cart: add from either page, change quantities, remove items, see totals, create an order, review it at checkout, apply a coupon and pay by card through Stripe (needs a test key)
+- After payment: notifications for the buyer and vendors (visible in the admin) and order emails (printed in the server terminal until SMTP is set up)
 - Prices in Kenyan shillings, with a US dollar estimate (enter product prices in KES)
 - Public API for categories and products
 - Store data managed in the admin: vendors, categories, products, carts, orders, reviews, FAQs, wishlists, notifications and coupons

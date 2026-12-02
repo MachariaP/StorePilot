@@ -2,6 +2,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 import stripe
+from django.core import mail
 from django.core.cache import cache
 from django.test import TestCase, override_settings
 from rest_framework_simplejwt.tokens import RefreshToken
@@ -119,3 +120,21 @@ class StripeCheckoutTests(TestCase):
         self.assertFalse(Notification.objects.exists())
         self.verify()
         self.assertEqual([n.user for n in Notification.objects.all()], [None])
+
+    def test_emails_buyer_and_each_vendor_once_after_payment(self):
+        CartOrder.objects.update(full_name='<b>Ann</b>')
+        with self.captureOnCommitCallbacks(execute=True):
+            self.verify()
+            self.verify()
+        buyer, vendor = mail.outbox
+        self.assertEqual((buyer.to, vendor.to), (['ann@a.com'], ['v@a.com']))
+        self.assertIn('Total paid: KSh 110.55', buyer.body)
+        self.assertIn('&lt;b&gt;Ann', buyer.alternatives[0][0])
+        self.assertIn('Mug x 1', vendor.body)
+        self.assertNotIn('110.55', vendor.body)  # the buyer's total is not the vendor's business
+
+    def test_a_mail_failure_does_not_undo_the_payment(self):
+        with patch('store.emails.send_mail', side_effect=OSError('no server')) as send, \
+                self.assertLogs('django', level='ERROR'), self.captureOnCommitCallbacks(execute=True):
+            self.assertEqual(self.verify().json()['status'], 'paid')
+        self.assertEqual((send.call_count, self.status()), (2, 'paid'))
