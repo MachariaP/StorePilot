@@ -1,12 +1,13 @@
 from decimal import Decimal
 
+from django.core.cache import cache
 from django.test import TestCase, override_settings
 from rest_framework_simplejwt.tokens import RefreshToken
 
 from userauths.models import User
 from vendor.models import Vendor
 
-from .models import Cart, CartOrder, Product, Tax
+from .models import Cart, CartOrder, Coupon, Product, Tax
 
 CART = 'o' * 32
 DETAILS = {'full_name': 'Ann', 'email': 'ann@a.com', 'mobile': '0700', 'address': '1 Road',
@@ -16,6 +17,7 @@ DETAILS = {'full_name': 'Ann', 'email': 'ann@a.com', 'mobile': '0700', 'address'
 @override_settings(SERVICE_FEE_PERCENT='10')
 class CreateOrderTests(TestCase):
     def setUp(self):
+        cache.clear()  # throttle counters
         self.vendor = Vendor.objects.create(user=User.objects.create_user(username='v', email='v@a.com'), name='Shop')
         self.product = Product.objects.create(title='Mug', vendor=self.vendor, price=100, stock_qty=5)
         Tax.objects.create(country='Kenya', rate=16)
@@ -69,3 +71,37 @@ class CreateOrderTests(TestCase):
         auth = {'HTTP_AUTHORIZATION': f'Bearer {RefreshToken.for_user(buyer).access_token}'}
         self.assertEqual(self.client.get(url, **auth).status_code, 200)
         self.assertEqual(self.client.get('/api/v1/checkout/guess/').status_code, 404)
+
+    def coupon(self, order_id, code):
+        return self.client.post('/api/v1/coupon/', {'order_id': order_id, 'coupon_code': code})
+
+    def test_coupon_discounts_only_its_vendors_goods_and_only_once(self):
+        other = Vendor.objects.create(user=User.objects.create_user(username='w', email='w@a.com'), name='Other')
+        pen = Product.objects.create(title='Pen', vendor=other, price=50, stock_qty=5)
+        self.client.post('/api/v1/cart/', {'cart_id': CART, 'product_id': pen.id, 'qty': 1})
+        Coupon.objects.create(vendor=self.vendor, code='TEN', discount=10)
+        Coupon.objects.create(vendor=self.vendor, code='HALF', discount=50)
+        order_id = self.order().json()['order_id']
+        before = CartOrder.objects.get().total
+        self.assertEqual(self.coupon(order_id, 'TEN').json()['icon'], 'success')
+        self.assertEqual(self.coupon(order_id, 'TEN').json()['icon'], 'warning')
+        self.assertEqual(self.coupon(order_id, 'HALF').json()['icon'], 'warning')  # no stacking
+        order = CartOrder.objects.get()
+        self.assertEqual((order.saved, order.total, order.initial_total), (20, before - 20, before))
+        mug, untouched = order.items.get(product=self.product), order.items.get(product=pen)
+        self.assertEqual((mug.saved, mug.total, untouched.saved), (20, mug.initial_total - 20, 0))
+        self.order()  # submitting again prices the order afresh
+        self.assertEqual((CartOrder.objects.get().saved, CartOrder.objects.get().total), (0, before))
+
+    def test_coupon_refusals(self):
+        Coupon.objects.create(vendor=self.vendor, code='TEN', discount=10)
+        Coupon.objects.create(vendor=self.vendor, code='OLD', discount=10, active=False)
+        order_id = self.order().json()['order_id']
+        for code in ('NOPE', 'OLD', ''):
+            self.assertEqual(self.coupon(order_id, code).status_code, 400)
+        self.assertEqual(self.coupon('guess', 'TEN').status_code, 404)
+        CartOrder.objects.update(buyer=User.objects.create_user(username='m', email='m@a.com'))
+        self.assertEqual(self.coupon(order_id, 'TEN').status_code, 404)  # somebody else's
+        CartOrder.objects.update(buyer=None, payment_status='paid')
+        self.assertEqual(self.coupon(order_id, 'TEN').status_code, 400)
+        self.assertEqual(CartOrder.objects.get().saved, 0)

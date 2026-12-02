@@ -538,3 +538,15 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | Read-only input boxes | Plain text | Clearly not editable |
 | Order lines added with a model method | Already in the order serializer | |
 | Coupon box moved here | Added in the coupon section | |
+
+## Lecture 72: Coupon API
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Any order changed by anyone with its ID, paid or not | Same access rule as checkout; unpaid orders only | A paid amount must not change |
+| Percentage taken off the line total, then off both subtotal and total | Taken off the goods' subtotal; only the total drops, the amount is kept as "saved" | Shipping and fees are not discounted, and the rows still add up |
+| Different coupons from one vendor stack | One coupon per order line | Codes cannot be combined into a near-free order |
+| First coupon with the code | Each vendor's own coupon applies to its goods | Two vendors may use the same code |
+| Inactive coupons accepted | Refused | |
+| Unknown code or order crashes (changed to a message in lecture 73) | 400 with a message, or "not found" | |
+| Unlimited attempts | 30 an hour per visitor | Codes cannot be guessed by trying many |

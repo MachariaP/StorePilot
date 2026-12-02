@@ -4,8 +4,8 @@ from decimal import Decimal
 from django.db import transaction
 from rest_framework.exceptions import ValidationError
 
-from .cart import price_line
-from .models import CartOrder, CartOrderItem, Product
+from .cart import price_line, round_money
+from .models import CartOrder, CartOrderItem, Coupon, Product
 
 AMOUNTS = ['subtotal', 'shipping_amount', 'tax_fee', 'service_fee', 'total']
 
@@ -51,3 +51,32 @@ def place_order(lines, buyer, cart_id, details):
         )
     order.vendor.set({line.product.vendor for line in lines})
     return order
+
+
+@transaction.atomic
+def apply_coupon(order, code):
+    """Take a vendor's percentage off the goods that vendor sells in this unpaid order.
+
+    One coupon per line. Returns False if every line it could discount already has one.
+    """
+    order = CartOrder.objects.select_for_update().get(pk=order.pk)
+    if order.payment_status != CartOrder.PaymentStatus.PENDING:
+        raise ValidationError({'coupon_code': 'This order can no longer be changed.'})
+    coupons = {c.vendor_id: c for c in Coupon.objects.filter(code=code, active=True)}
+    if not coupons:
+        raise ValidationError({'coupon_code': 'Coupon does not exist.'})
+    lines = list(order.items.filter(vendor__in=coupons))
+    if not lines:
+        raise ValidationError({'coupon_code': 'This coupon does not apply to anything in your order.'})
+    lines = [line for line in lines if not line.coupon.exists()]
+    for line in lines:
+        # Off the goods only: shipping, tax and fees stay as they are
+        discount = round_money(line.subtotal * coupons[line.vendor_id].discount / 100)
+        line.total -= discount
+        line.saved += discount
+        line.save()
+        line.coupon.add(coupons[line.vendor_id])
+        order.total -= discount
+        order.saved += discount
+    order.save()
+    return bool(lines)

@@ -217,6 +217,7 @@ class CartOrderItem(Amounts):
     qty = models.PositiveIntegerField(default=0)
     color = models.CharField(max_length=100, null=True, blank=True)
     size = models.CharField(max_length=100, null=True, blank=True)
+    coupon = models.ManyToManyField('store.Coupon', blank=True)
     price = money_field()
     initial_total = money_field()
     saved = money_field()
