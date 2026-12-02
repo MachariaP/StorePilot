@@ -1,2 +1,48 @@
-/* Bootstrap does the styling; this keeps the footer at the bottom of short pages */
-#root { display: flex; flex-direction: column; min-height: 100vh; }
+/* Bootstrap does the layout; this is the StorePilot look on top of it. One accent, cool greys. */
+:root {
+  --sp-ink: #151a2d;
+  --sp-accent: #3b4cb8;
+  --sp-accent-dark: #2d3b92;
+  --sp-tint: #eef0fa;
+  --bs-primary: #3b4cb8;
+  --bs-primary-rgb: 59, 76, 184;
+  --bs-link-color: #3b4cb8;
+  --bs-link-color-rgb: 59, 76, 184;
+  --bs-link-hover-color: #2d3b92;
+  --bs-body-color: #242a3d;
+  --bs-border-radius: .6rem;
+}
+/* Keeps the footer at the bottom of short pages */
+#root { display: flex; flex-direction: column; min-height: 100dvh; }
+h1, h2, .h1, .h2, .h3 { letter-spacing: -.02em; font-weight: 700; text-wrap: balance; color: var(--sp-ink); }
+table, dd, .price { font-variant-numeric: tabular-nums; }
+
+.btn { font-weight: 600; transition: background-color .2s, border-color .2s, transform .1s; }
+.btn:active { transform: translateY(1px); }
+.btn-primary {
+  --bs-btn-bg: var(--sp-accent); --bs-btn-border-color: var(--sp-accent);
+  --bs-btn-hover-bg: var(--sp-accent-dark); --bs-btn-hover-border-color: var(--sp-accent-dark);
+  --bs-btn-active-bg: var(--sp-accent-dark); --bs-btn-active-border-color: var(--sp-accent-dark);
+  --bs-btn-disabled-bg: var(--sp-accent); --bs-btn-disabled-border-color: var(--sp-accent);
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--sp-accent); --bs-btn-border-color: var(--sp-accent);
+  --bs-btn-hover-bg: var(--sp-accent); --bs-btn-hover-border-color: var(--sp-accent);
+  --bs-btn-active-bg: var(--sp-accent); --bs-btn-active-border-color: var(--sp-accent);
+}
+.text-bg-primary { background-color: var(--sp-accent) !important; }
+.list-group { --bs-list-group-active-bg: var(--sp-accent); --bs-list-group-active-border-color: var(--sp-accent); }
+
+.skip-link { position: absolute; left: -999px; }
+.skip-link:focus { left: 1rem; top: .5rem; z-index: 1100; background: #fff; padding: .5rem 1rem; }
+
+.site-nav { background: var(--sp-ink); }
+.site-nav summary { cursor: pointer; list-style: none; }
+.site-nav summary::-webkit-details-marker { display: none; }
+.site-nav .dropdown-menu { display: block; }
+@media (max-width: 991.98px) { .site-nav .dropdown-menu { position: static; } }
+
+.site-footer { background: var(--sp-ink); color: #b9bfd6; }
+.site-footer a { color: #e6e9f5; text-decoration: none; }
+.site-footer a:hover { text-decoration: underline; }
+.site-footer h2 { color: #fff; font-size: .95rem; letter-spacing: 0; }

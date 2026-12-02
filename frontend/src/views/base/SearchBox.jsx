@@ -12,7 +12,7 @@ const SearchBox = ({ onSearch }) => {
   }
 
   return (
-    <form className="d-flex ms-lg-3 my-2 my-lg-0" role="search" onSubmit={submit}>
+    <form className="d-flex" role="search" onSubmit={submit}>
       <input className="form-control form-control-sm me-2" type="search" name="query" maxLength="100"
         placeholder="Search products" aria-label="Search products" />
       <button type="submit" className="btn btn-sm btn-outline-light">Search</button>

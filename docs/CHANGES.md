@@ -1047,3 +1047,11 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | Sign-in limited to 10 a minute and registration to 10 an hour per visitor | Passwords could be guessed without limit |
 | Logging out cancels the refresh token on the server | A copied token stayed usable. An access token still lasts up to 5 minutes |
 | A "page not found" page | Unknown addresses showed an empty page |
+
+## Beyond the course: launch phase 2 (design)
+
+StorePilot's own design with the same layout as the course demo, on Bootstrap, without the instructor's templates or new packages.
+
+| Change | Why |
+|---|---|
+| One accent colour; header with Account and Vendor menus, Log in and Register buttons and a cart button; footer with columns that link only to real pages; own favicon | The site looked unfinished |
