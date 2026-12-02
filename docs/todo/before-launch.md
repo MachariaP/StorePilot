@@ -42,7 +42,8 @@ Work to finish before real customers or a buyer use StorePilot.
 - [ ] **Let vendors mark orders as fulfilled;** only the admin can today.
 - [ ] **Never load demo data on the live site;** `seed_demo` refuses while debug is off.
 - [ ] **Delete abandoned unpaid orders** after a while; they hold names, phone numbers and addresses.
-- [ ] **Add a Stripe webhook,** so a payment is recorded even if the buyer never returns to the site.
+- [x] **Add a Stripe webhook,** so a payment is recorded even if the buyer never returns to the site.
+  Implemented: 2026-12-02, `feat/payment-reconciliation`
 - [x] **Empty the cart after payment.**
   Implemented: 2026-12-02, `fix/stock-and-cart`
 - [ ] **Confirm Stripe is available to your business** and charges in shillings; cards only for now.
@@ -59,7 +60,8 @@ Work to finish before real customers or a buyer use StorePilot.
 - [x] **Add M-Pesa payments** (instead of PayPal).
   Implemented: 2026-12-02, `feat/mpesa`
 - [ ] **Test M-Pesa against Safaricom:** add sandbox keys to `.env` and pay once; then apply for live (Go Live) credentials.
-- [ ] **Record M-Pesa payments when the buyer leaves the page;** today they are confirmed only while checkout is open or when Pay is pressed again.
+- [x] **Record M-Pesa payments when the buyer leaves the page;** today they are confirmed only while checkout is open or when Pay is pressed again.
+  Implemented: 2026-12-02, `feat/payment-reconciliation`
 - [ ] **Decide whether products of inactive vendors are shown.** New vendors start inactive, and their published products are currently public.
 - [ ] **Paginate the product list** before the catalogue grows large.
 - [ ] **Add default pictures** `vendor.jpg`, `category.jpg` and `product.jpg` under `backend/media/`.

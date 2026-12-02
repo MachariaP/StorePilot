@@ -208,6 +208,7 @@ REST_FRAMEWORK = {
 
 # Card payments. Use a test key (sk_test_...) until the shop is ready to take real money.
 STRIPE_SECRET_KEY = os.environ.get('STRIPE_SECRET_KEY', '')
+STRIPE_WEBHOOK_SECRET = os.environ.get('STRIPE_WEBHOOK_SECRET', '')  # whsec_..., from the webhook's page
 
 # M-Pesa (Safaricom Daraja). Defaults to the sandbox; live use needs https://api.safaricom.co.ke
 MPESA_BASE_URL = os.environ.get('MPESA_BASE_URL', 'https://sandbox.safaricom.co.ke')
@@ -215,7 +216,7 @@ MPESA_CONSUMER_KEY = os.environ.get('MPESA_CONSUMER_KEY', '')
 MPESA_CONSUMER_SECRET = os.environ.get('MPESA_CONSUMER_SECRET', '')
 MPESA_SHORTCODE = os.environ.get('MPESA_SHORTCODE', '')
 MPESA_PASSKEY = os.environ.get('MPESA_PASSKEY', '')
-# Safaricom requires a public https address you control; its messages are not relied on
+# https://YOUR-API/api/v1/payment-callback/ so payments are checked as soon as Safaricom reports them
 MPESA_CALLBACK_URL = os.environ.get('MPESA_CALLBACK_URL', '')
 
 # Percentage of each cart line's subtotal charged to the buyer as the platform fee

@@ -1,3 +1,5 @@
+import stripe
+from django.conf import settings
 from django.db import transaction
 from django.db.models import Q, Sum
 from django.shortcuts import get_object_or_404
@@ -279,3 +281,47 @@ class ReviewAPIView(generics.ListCreateAPIView):
         product.reviews.create(user=request.user, **serializer.validated_data)  # inactive until approved
         return Response({'message': 'Thank you. Your review will appear once approved.'},
                         status=status.HTTP_201_CREATED)
+
+
+class StripeWebhookAPIView(generics.GenericAPIView):
+    """Stripe reports a finished payment, signed with the webhook secret."""
+
+    authentication_classes = []
+    permission_classes = [AllowAny]
+    serializer_class = serializers.Serializer
+
+    def post(self, request):
+        if not settings.STRIPE_WEBHOOK_SECRET:
+            return Response(status=status.HTTP_503_SERVICE_UNAVAILABLE)
+        try:
+            event = stripe.Webhook.construct_event(
+                request.body, request.headers.get('Stripe-Signature', ''), settings.STRIPE_WEBHOOK_SECRET)
+        except (ValueError, stripe.SignatureVerificationError):
+            return Response(status=status.HTTP_400_BAD_REQUEST)
+        if event.type == 'checkout.session.completed':
+            session = event.data.object
+            order = CartOrder.objects.filter(
+                oid=session.client_reference_id, stripe_session_id=session.id,
+                payment_status=CartOrder.PaymentStatus.PENDING).first()
+            if order:
+                verify_payment(order, session.id)  # asks Stripe again and checks the amount
+        return Response({'received': True})
+
+
+class MpesaCallbackAPIView(generics.GenericAPIView):
+    """Safaricom reports an answer to a prompt. Unsigned, so it only makes us go and ask."""
+
+    authentication_classes = []
+    permission_classes = [AllowAny]
+    serializer_class = serializers.Serializer
+
+    def post(self, request):
+        try:
+            request_id = str(request.data['Body']['stkCallback']['CheckoutRequestID'])
+        except (KeyError, TypeError):
+            return Response(status=status.HTTP_400_BAD_REQUEST)
+        order = CartOrder.objects.filter(
+            mpesa_request_id=request_id, payment_status=CartOrder.PaymentStatus.PENDING).first() if request_id else None
+        if order:
+            check_mpesa(order)
+        return Response({'ResultCode': 0, 'ResultDesc': 'Received'})
