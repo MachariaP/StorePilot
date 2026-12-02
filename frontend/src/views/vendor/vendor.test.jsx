@@ -16,6 +16,7 @@ import CouponForm from './CouponForm'
 
 import { SaleNotices } from './Notifications'
 import { ShopForm } from './ShopSettings'
+import { ShopHeader } from '../store/Shop'
 // imports
 
 const render = (element) => renderToStaticMarkup(<MemoryRouter>{element}</MemoryRouter>)
@@ -93,4 +94,10 @@ test('shows unread sale notices with counts', () => {
 test('the shop form starts filled and says when approval is pending', () => {
   const html = render(<ShopForm shop={{ name: 'Mine', slug: 'mine', active: false }} />)
   for (const text of ['value="Mine"', 'awaiting approval', 'href="/shop/mine"']) expect(html).toContain(text)
+})
+
+test('the shop page shows the shop', () => {
+  const html = render(<ShopHeader shop={{ name: 'Mine', description: '<b>x</b>' }} />)
+  expect(html).toContain('Mine')
+  expect(html).not.toContain('<b>x')
 })

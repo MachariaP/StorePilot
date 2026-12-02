@@ -54,6 +54,12 @@ Until then, emails are printed in the Django server terminal.
 - [ ] After a real payment, the order, invoice and notification appear under **My account**.
 - [ ] Print an invoice to PDF.
 
+## Vendor area
+
+- [ ] In the admin, create a vendor for a test account, log in as it and open **My shop**.
+- [ ] After a real payment, the sale, earnings and notification appear for that vendor only.
+- [ ] Create, edit and delete a coupon; reply to a review; upload a shop picture.
+
 ## Full journey in the browser
 
 - [ ] As a guest: browse, add to cart, create an order, apply a coupon, pay.

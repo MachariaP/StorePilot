@@ -32,6 +32,7 @@ export const ProductView = ({ product }) => {
     <div className="col-md-6">
       <h1 className="h3">{product.title}</h1>
       {product.category && <p className="text-secondary">{product.category.title}</p>}
+      {product.vendor && <p>Sold by <Link to={`/shop/${product.vendor.slug}`}>{product.vendor.name}</Link></p>}
       <Price product={shown} />
       <p className={product.in_stock ? 'text-success' : 'text-danger'}>
         {product.in_stock ? 'In stock' : 'Out of stock'}
