@@ -3,7 +3,7 @@ from django.test import TestCase
 from userauths.models import User
 from vendor.models import Vendor
 
-from .models import Product
+from .models import Category, Product
 
 
 class SearchTests(TestCase):
@@ -19,3 +19,26 @@ class SearchTests(TestCase):
         self.assertEqual(titles('/api/v1/search/?query=MUG'), ['Red Mug'])
         for empty in ('/api/v1/search/', '/api/v1/search/?query=%20', '/api/v1/search/?query=zzz'):
             self.assertEqual(titles(empty), [])
+
+
+class BrowseTests(TestCase):
+    def setUp(self):
+        vendor = Vendor.objects.create(user=User.objects.create_user(username='v', email='v@a.com'), name='Shop', active=True)
+        home = Category.objects.create(title='Kitchen')
+        for n in range(14):
+            Product.objects.create(title=f'Item {n:02}', vendor=vendor, price=n * 10, stock_qty=n % 2,
+                                   category=home if n < 3 else None, status='published')
+
+    def get(self, query):
+        return self.client.get(f'/api/v1/products/{query}')
+
+    def test_filters_sorts_and_pages(self):
+        self.assertEqual(len(self.get('').json()), 14)
+        page = self.get('?page=1&sort=price').json()
+        self.assertEqual((page['count'], len(page['results']), page['results'][0]['title']), (14, 12, 'Item 00'))
+        self.assertEqual(len(self.get('?page=2').json()['results']), 2)
+        self.assertEqual(len(self.get('?category=kitchen').json()), 3)
+        self.assertEqual({p['title'] for p in self.get('?min_price=10&max_price=30&in_stock=true').json()}, {'Item 01', 'Item 03'})
+        for bad in ('?sort=secret', '?min_price=abc', '?page=99'):
+            self.assertGreaterEqual(self.get(bad).status_code, 400)
+        self.assertEqual(len(self.client.get('/api/v1/search/?query=kitch').json()), 3)

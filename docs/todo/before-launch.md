@@ -67,7 +67,8 @@ Work to finish before real customers or a buyer use StorePilot.
 - [x] **Record M-Pesa payments when the buyer leaves the page;** today they are confirmed only while checkout is open or when Pay is pressed again.
   Implemented: 2026-12-02, `feat/payment-reconciliation`
 - [ ] **Decide whether products of inactive vendors are shown.** New vendors start inactive, and their published products are currently public.
-- [ ] **Paginate the product list** before the catalogue grows large.
+- [x] **Paginate the product list** before the catalogue grows large.
+  Implemented: 2026-12-02, `feat/browse-and-filters`
 - [ ] **Add default pictures** `vendor.jpg`, `category.jpg` and `product.jpg` under `backend/media/`.
 - [x] **Restrict uploaded file types and sizes** for vendor, shop and profile pictures.
   Implemented: 2026-12-02, `feat/product-create-api`

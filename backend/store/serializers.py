@@ -233,3 +233,11 @@ class MpesaSerializer(serializers.Serializer):
 class ReviewInputSerializer(serializers.Serializer):
     rating = serializers.IntegerField(min_value=1, max_value=5)
     review = serializers.CharField(max_length=2000)
+
+
+class ProductFilterSerializer(serializers.Serializer):
+    category = serializers.SlugField(required=False, allow_blank=True, max_length=500)
+    min_price = serializers.DecimalField(required=False, max_digits=12, decimal_places=2, min_value=0)
+    max_price = serializers.DecimalField(required=False, max_digits=12, decimal_places=2, min_value=0)
+    in_stock = serializers.BooleanField(required=False)
+    sort = serializers.ChoiceField(required=False, choices=['featured', 'newest', 'price', '-price', 'rating'])

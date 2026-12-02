@@ -34,6 +34,7 @@ import Wishlist from './views/customer/Wishlist'
 import Cart from './views/store/Cart'
 import Checkout from './views/store/Checkout'
 import PaymentSuccess from './views/store/PaymentSuccess'
+import Browse from './views/store/Browse'
 import ProductDetail from './views/store/ProductDetail'
 import Products from './views/store/Products'
 import Search from './views/store/Search'
@@ -47,6 +48,8 @@ function App() {
         <Routes>
           <Route path="/" element={<Products />} />
           <Route path="/detail/:slug" element={<ProductDetail />} />
+          <Route path="/products" element={<Browse />} />
+          <Route path="/category/:slug" element={<Browse />} />
           <Route path="/search" element={<Search />} />
           <Route path="/shop/:slug" element={<Shop />} />
           <Route path="/cart" element={<Cart />} />

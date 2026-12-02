@@ -25,7 +25,7 @@ const StoreFooter = () => {
               A marketplace of independent shops. Prices are in Kenyan shillings; pay by M-Pesa or card.
             </p>
           </div>
-          <Column title="Shop" links={[['/', 'All products'], ['/search', 'Search'], ['/cart', 'Your cart']]} />
+          <Column title="Shop" links={[['/products', 'All products'], ['/search', 'Search'], ['/cart', 'Your cart']]} />
           <Column title="Account" links={loggedIn
             ? [['/customer/orders', 'Orders'], ['/customer/wishlist', 'Wishlist'], ['/customer/settings', 'Settings'],
               ...(hasShop ? [['/vendor/dashboard', 'My shop']] : [])]

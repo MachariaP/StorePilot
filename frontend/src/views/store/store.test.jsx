@@ -5,7 +5,8 @@ import ProductCard from './ProductCard'
 import { ProductView } from './ProductDetail'
 import { ReviewList } from './ProductReviews'
 import SearchBox from '../base/SearchBox'
-import { Categories, shelf } from './Products'
+import { browsePath, Filters } from './Browse'
+import { Categories } from './Products'
 import Search from './Search'
 
 const product = {
@@ -55,12 +56,11 @@ test('search has a labelled box and asks for a word before searching', () => {
   expect(render(<Search />)).toContain('Type a product name')
 })
 
-test('categories filter the shelf and featured products lead', () => {
-  const html = render(<Categories categories={[{ id: 1, slug: 'home', title: 'Home', image: '/h.png' }]} selected="home" />)
-  expect(html).toContain('aria-current="true"')
-  const products = [{ id: 1, category: { slug: 'home' } }, { id: 2, category: null }, { id: 3, featured: true, category: { slug: 'home' } }]
-  expect(shelf(products, 'home').map((item) => item.id)).toEqual([3, 1])
-  expect(shelf(products, null)).toHaveLength(3)
+test('categories lead to their own pages, which filter and page on the server', () => {
+  expect(render(<Categories categories={[{ id: 1, slug: 'home', title: 'Home', image: '/h.png' }]} />)).toContain('href="/category/home"')
+  const path = browsePath('home', new URLSearchParams('min_price=5&page=2&junk=1'))
+  expect(path).toBe('products/?page=2&sort=newest&category=home&min_price=5')
+  expect(render(<Filters params={new URLSearchParams('sort=price')} />)).toContain('value="price" selected')
 })
 
 test('the product page has tabs, a rating line and a discount', () => {
