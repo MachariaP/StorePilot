@@ -14,7 +14,8 @@ Work to finish before real customers or a buyer use StorePilot.
   Implemented: 2026-12-02, `feat/password-reset-request`
 - [ ] **Limit admin sign-in attempts** and consider a second factor; `/admin/` is not rate-limited.
 - [ ] **Share rate-limit counters between server processes** (a shared cache such as Redis) once hosted.
-- [ ] **Server-side logout.** Logging out only deletes cookies; blacklist the refresh token too.
+- [x] **Server-side logout.** Logging out only deletes cookies; blacklist the refresh token too.
+  Implemented: 2026-12-02, `fix/server-logout`
 - [ ] **Shorten the refresh token lifetime** from 50 days.
 - [x] **Restrict or remove the public API docs** at the site root: off when hosted.
   Implemented: 2026-12-02, `feat/production-settings`
