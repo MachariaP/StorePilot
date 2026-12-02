@@ -262,3 +262,10 @@ The page was first built while the video would not load, then checked against it
 | Plain admin registration | List columns, search and filters | Easier to manage |
 
 Default pictures `vendor.jpg`, `category.jpg` and `product.jpg` still have to be added under `backend/media/`.
+
+## Lecture 38: Gallery, Specification, Size and Colour Models
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Gallery ID must be changed by hand for each image | Generated and hidden | Nobody should have to type unique IDs |
+| Four copied inline classes | One helper that builds them | Less repetition |

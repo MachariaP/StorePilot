@@ -68,3 +68,44 @@ class Product(models.Model):
             self.slug = unique_slug(self, self.title)
         self.in_stock = self.stock_qty > 0
         super().save(*args, **kwargs)
+
+
+class Gallery(models.Model):
+    product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name='gallery')
+    image = models.FileField(upload_to='products', default='product.jpg')
+    active = models.BooleanField(default=True)
+    date = models.DateTimeField(auto_now_add=True)
+    gid = ShortUUIDField(unique=True, length=10, max_length=20, alphabet='abcdefg12345', editable=False)
+
+    class Meta:
+        verbose_name_plural = 'Product images'
+
+    def __str__(self):
+        return f'{self.product} image {self.gid}'
+
+
+class Specification(models.Model):
+    product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name='specifications')
+    title = models.CharField(max_length=1000)
+    content = models.CharField(max_length=1000)
+
+    def __str__(self):
+        return self.title
+
+
+class Size(models.Model):
+    product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name='sizes')
+    name = models.CharField(max_length=100)
+    price = money_field()
+
+    def __str__(self):
+        return self.name
+
+
+class Color(models.Model):
+    product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name='colors')
+    name = models.CharField(max_length=100)
+    color_code = models.CharField(max_length=100)
+
+    def __str__(self):
+        return self.name
