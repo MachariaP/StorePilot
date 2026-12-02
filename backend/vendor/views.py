@@ -1,7 +1,7 @@
 """The signed-in vendor's own shop. Which shop is always taken from the login, never from the address."""
 from datetime import timedelta
 
-from django.db.models import Count, F, Prefetch, ProtectedError, Q, Sum
+from django.db.models import Count, Prefetch, ProtectedError, Q, Sum
 from django.db.models.functions import TruncMonth
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
@@ -17,6 +17,7 @@ from userauths.serializers import token_pair
 
 from .delivery import update_delivery
 from .models import Vendor
+from .payouts import EARNED
 from .serializers import (
     DeliveryInput,
     ProductInputSerializer,
@@ -27,10 +28,6 @@ from .serializers import (
     VendorProductSerializer,
     VendorReviewSerializer,
 )
-
-# What a vendor earns from a line: goods and shipping, less their own coupon. Tax and the fee are not theirs
-EARNED = F('subtotal') + F('shipping_amount') - F('saved')
-
 
 class HasShop(IsAuthenticated):
     message = 'You do not have a shop.'

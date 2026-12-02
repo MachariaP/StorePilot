@@ -1087,3 +1087,4 @@ StorePilot's own design with the same layout as the course demo, on Bootstrap, w
 |---|---|
 | Refunds in the admin: back to the card through Stripe, or recorded when sent by hand; unshipped goods are restocked and everyone is emailed | Disputes had no process or record |
 | Buyers ask to cancel or return a paid order from its page and see the outcome; refunded orders stay in their history | There was no way to ask |
+| Payouts: delivered sales are totalled per shop in the admin, sent by hand and recorded; money for later refunds is taken back from the next payout | Vendors’ money had no way out and no record |
