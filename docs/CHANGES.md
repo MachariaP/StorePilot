@@ -523,3 +523,10 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 |---|---|---|
 | Any order returned to anyone with its ID | A member's order only to that member | Orders hold names, phones and addresses |
 | Unknown ID raises a server error | "Not found" | |
+
+## Lecture 70: Checkout Page
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Instructor's checkout template, with coupon and payment buttons | Own page; coupon and payment arrive with their sections | No buttons that do nothing |
+| Navigates to the checkout after ordering | Same | |
