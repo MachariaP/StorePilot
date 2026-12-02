@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { useCountryStore } from '../../store/country'
+import { createOrder } from '../../utils/createOrder'
+import { notify } from '../../utils/toast'
 
 const GROUPS = [
   ['Contact information', [
@@ -15,16 +17,30 @@ const GROUPS = [
   ]],
 ]
 
-// shortcut: collects details only; the order lectures send them to the server
-const ShippingForm = () => {
+const ShippingForm = ({ onOrder }) => {
   const country = useCountryStore((state) => state.country)
   const [details, setDetails] = useState({
     full_name: '', email: '', mobile: '', address: '', city: '', state: '', country,
   })
+  const [order, setOrder] = useState({})
+  const [busy, setBusy] = useState(false)
   const change = ({ target }) => setDetails((old) => ({ ...old, [target.name]: target.value }))
 
+  const submit = async (event) => {
+    event.preventDefault()
+    setBusy(true)
+    setOrder({})
+    const result = await createOrder(details)
+    setOrder(result)
+    if (result.orderId) {
+      notify('Order created')
+      await onOrder?.() // the cart's tax now follows the delivery country
+    }
+    setBusy(false)
+  }
+
   return (
-    <form className="mt-4" onSubmit={(event) => event.preventDefault()}>
+    <form className="mt-4" onSubmit={submit}>
       {GROUPS.map(([legend, fields]) => (
         <fieldset className="mb-4" key={legend}>
           <legend className="h5">{legend}</legend>
@@ -39,7 +55,15 @@ const ShippingForm = () => {
           </div>
         </fieldset>
       ))}
-      <button type="submit" className="btn btn-primary" disabled>Checkout is coming soon</button>
+      {order.error && <p role="alert" className="alert alert-danger">{order.error}</p>}
+      {order.orderId && (
+        <p role="status" className="alert alert-success">
+          Order <strong>{order.orderId}</strong> created. Payment is not available yet.
+        </p>
+      )}
+      <button type="submit" className="btn btn-primary" disabled={busy}>
+        {busy ? 'Creating order…' : 'Proceed to checkout'}
+      </button>
     </form>
   )
 }

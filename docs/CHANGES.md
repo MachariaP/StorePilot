@@ -509,3 +509,10 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | Short order ID | 22 random characters | It will let a guest open their order |
 | No checks | Empty cart, stock, availability and options checked | |
 | Buyer missing at first (fixed on camera) | Set | |
+
+## Lecture 68: Create Order in React
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Pop-up when a field is empty | The browser marks the missing or invalid field | Accessible, also checks the email |
+| Response logged to the console | Order ID or the reason shown on the page | |

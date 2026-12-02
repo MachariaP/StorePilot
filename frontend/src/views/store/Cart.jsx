@@ -15,7 +15,7 @@ export const CartView = ({ lines, totals, onChange }) => {
         <ul className="list-group list-group-flush">
           {lines.map((line) => <CartLine key={line.id} line={line} onChange={onChange} />)}
         </ul>
-        <ShippingForm />
+        <ShippingForm onOrder={onChange} />
       </div>
       <div className="col-lg-4"><CartSummary totals={totals} /></div>
     </div>

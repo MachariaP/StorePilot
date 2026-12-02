@@ -17,6 +17,7 @@ test('lists what is in the cart', () => {
   expect(html).toContain('name="qty"')
   expect(html).toContain('aria-label="Update Red Mug"')
   expect(html).toContain('aria-label="Remove Red Mug"')
+  expect(html).toContain('Proceed to checkout')
   for (const name of ['full_name', 'email', 'mobile', 'address', 'city', 'state', 'country']) {
     expect(html).toContain(`name="${name}"`)
   }
