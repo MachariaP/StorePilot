@@ -1,0 +1,663 @@
+{
+ "note": "Development test data only. Pictures are CC0 photos linked from StockSnap, found through Openverse; they do not show real goods for sale.",
+ "categories": {
+  "Phones": [
+   {
+    "noun": "Smartphone",
+    "price": 18000,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/IU6HNPC2NT.jpg",
+    "source": "https://stocksnap.io/photo/smartphone-mobile-IU6HNPC2NT"
+   },
+   {
+    "noun": "Smartphone",
+    "price": 18000,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/DLITZEAVJJ.jpg",
+    "source": "https://stocksnap.io/photo/mobile-smartphone-DLITZEAVJJ"
+   },
+   {
+    "noun": "Mobile Phone",
+    "price": 9500,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/ONCJB6GHAY.jpg",
+    "source": "https://stocksnap.io/photo/mobile-phone-ONCJB6GHAY"
+   },
+   {
+    "noun": "Mobile Phone",
+    "price": 9500,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/GCOH4COB2N.jpg",
+    "source": "https://stocksnap.io/photo/mobile-phone-GCOH4COB2N"
+   },
+   {
+    "noun": "Phone Charger",
+    "price": 900,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/1KQALMC305.jpg",
+    "source": "https://stocksnap.io/photo/iphone-mobile-1KQALMC305"
+   },
+   {
+    "noun": "Phone Charger",
+    "price": 900,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/OZQYQOCG3K.jpg",
+    "source": "https://stocksnap.io/photo/food-kids-OZQYQOCG3K"
+   },
+   {
+    "noun": "Headphones",
+    "price": 3200,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/NOLZXJLYKF.jpg",
+    "source": "https://stocksnap.io/photo/woman-headphones-NOLZXJLYKF"
+   },
+   {
+    "noun": "Headphones",
+    "price": 3200,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/EA89EFBCDA.jpg",
+    "source": "https://stocksnap.io/photo/microphone-headphones-EA89EFBCDA"
+   },
+   {
+    "noun": "Tablet",
+    "price": 22000,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/4SGERWWL1U.jpg",
+    "source": "https://stocksnap.io/photo/ipad-tablet-4SGERWWL1U"
+   },
+   {
+    "noun": "Tablet",
+    "price": 22000,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/SKGNYY6PK9.jpg",
+    "source": "https://stocksnap.io/photo/ipad-tablet-SKGNYY6PK9"
+   }
+  ],
+  "Computing": [
+   {
+    "noun": "Laptop",
+    "price": 55000,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/DWLWL9USBG.jpg",
+    "source": "https://stocksnap.io/photo/macbook-laptop-DWLWL9USBG"
+   },
+   {
+    "noun": "Laptop",
+    "price": 55000,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/UNB7V2H5L4.jpg",
+    "source": "https://stocksnap.io/photo/macbook-laptop-UNB7V2H5L4"
+   },
+   {
+    "noun": "Keyboard",
+    "price": 2500,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/BA9AFFE0BF.jpg",
+    "source": "https://stocksnap.io/photo/mac-keyboard-BA9AFFE0BF"
+   },
+   {
+    "noun": "Keyboard",
+    "price": 2500,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/R7GVMRJWW9.jpg",
+    "source": "https://stocksnap.io/photo/iphone-keyboard-R7GVMRJWW9"
+   },
+   {
+    "noun": "Computer Mouse",
+    "price": 900,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/T4ON307LSL.jpg",
+    "source": "https://stocksnap.io/photo/mouse-computer-T4ON307LSL"
+   },
+   {
+    "noun": "Computer Mouse",
+    "price": 900,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/R66E2T133W.jpg",
+    "source": "https://stocksnap.io/photo/macbook-laptop-R66E2T133W"
+   },
+   {
+    "noun": "Monitor",
+    "price": 16000,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/SLZRDLFT96.jpg",
+    "source": "https://stocksnap.io/photo/computer-monitors-SLZRDLFT96"
+   },
+   {
+    "noun": "Monitor",
+    "price": 16000,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/RALDM02X8S.jpg",
+    "source": "https://stocksnap.io/photo/monitor-mouse-RALDM02X8S"
+   },
+   {
+    "noun": "Work Desk Set",
+    "price": 8000,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/6UHHE19YG7.jpg",
+    "source": "https://stocksnap.io/photo/macbook-computer-6UHHE19YG7"
+   },
+   {
+    "noun": "Work Desk Set",
+    "price": 8000,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/4O4FZUVSIU.jpg",
+    "source": "https://stocksnap.io/photo/laptop-computer-4O4FZUVSIU"
+   }
+  ],
+  "Electronics": [
+   {
+    "noun": "Camera",
+    "price": 34000,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/WHTEJ8X4SX.jpg",
+    "source": "https://stocksnap.io/photo/iphone-camera-WHTEJ8X4SX"
+   },
+   {
+    "noun": "Camera",
+    "price": 34000,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/VD8VMOR1EZ.jpg",
+    "source": "https://stocksnap.io/photo/camera-flash-VD8VMOR1EZ"
+   },
+   {
+    "noun": "Speaker",
+    "price": 4500,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/WKV40ATLIY.jpg",
+    "source": "https://stocksnap.io/photo/speaker-music-WKV40ATLIY"
+   },
+   {
+    "noun": "Speaker",
+    "price": 4500,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/C088941D0B.jpg",
+    "source": "https://stocksnap.io/photo/speaker-sound-C088941D0B"
+   },
+   {
+    "noun": "Television",
+    "price": 28000,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/UNR73B9XH9.jpg",
+    "source": "https://stocksnap.io/photo/tv-television-UNR73B9XH9"
+   },
+   {
+    "noun": "Television",
+    "price": 28000,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/32PHX17FRE.jpg",
+    "source": "https://stocksnap.io/photo/tv-television-32PHX17FRE"
+   },
+   {
+    "noun": "Radio",
+    "price": 2800,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/QEY806M77E.jpg",
+    "source": "https://stocksnap.io/photo/radios-vintage-QEY806M77E"
+   },
+   {
+    "noun": "Radio",
+    "price": 2800,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/62CBB24BEE.jpg",
+    "source": "https://stocksnap.io/photo/radios-vintage-62CBB24BEE"
+   },
+   {
+    "noun": "Camera Lens",
+    "price": 12000,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/W7RWLHPKX4.jpg",
+    "source": "https://stocksnap.io/photo/camera-lens-W7RWLHPKX4"
+   },
+   {
+    "noun": "Camera Lens",
+    "price": 12000,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/OAIDO9GSRD.jpg",
+    "source": "https://stocksnap.io/photo/camera-lens-OAIDO9GSRD"
+   }
+  ],
+  "Home": [
+   {
+    "noun": "Table Lamp",
+    "price": 2400,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/184CEE6460.jpg",
+    "source": "https://stocksnap.io/photo/lamps-lights-184CEE6460"
+   },
+   {
+    "noun": "Table Lamp",
+    "price": 2400,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/XZWQWSIHM5.jpg",
+    "source": "https://stocksnap.io/photo/light-lamp-XZWQWSIHM5"
+   },
+   {
+    "noun": "Chair",
+    "price": 6500,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/7OPWOSQFXS.jpg",
+    "source": "https://stocksnap.io/photo/table-chairs-7OPWOSQFXS"
+   },
+   {
+    "noun": "Chair",
+    "price": 6500,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/3J10QN5PTS.jpg",
+    "source": "https://stocksnap.io/photo/chair-dentist-3J10QN5PTS"
+   },
+   {
+    "noun": "Basket",
+    "price": 1500,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/4D1E9UO127.jpg",
+    "source": "https://stocksnap.io/photo/basket-eggs-4D1E9UO127"
+   },
+   {
+    "noun": "Basket",
+    "price": 1500,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/NFS944393R.jpg",
+    "source": "https://stocksnap.io/photo/pumpkins-basket-NFS944393R"
+   },
+   {
+    "noun": "Pillow",
+    "price": 1100,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/M0YZ9Q79DZ.jpg",
+    "source": "https://stocksnap.io/photo/pillows-sheets-M0YZ9Q79DZ"
+   },
+   {
+    "noun": "Pillow",
+    "price": 1100,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/V24XMHT4Q6.jpg",
+    "source": "https://stocksnap.io/photo/chair-pillow-V24XMHT4Q6"
+   },
+   {
+    "noun": "Wall Clock",
+    "price": 1700,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/68OYUIZOUP.jpg",
+    "source": "https://stocksnap.io/photo/pocketwatch-clock-68OYUIZOUP"
+   },
+   {
+    "noun": "Wall Clock",
+    "price": 1700,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/72R81VRMM0.jpg",
+    "source": "https://stocksnap.io/photo/clock-time-72R81VRMM0"
+   }
+  ],
+  "Kitchen": [
+   {
+    "noun": "Coffee Mug",
+    "price": 650,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/884KIHU30I.jpg",
+    "source": "https://stocksnap.io/photo/cup-mug-884KIHU30I"
+   },
+   {
+    "noun": "Coffee Mug",
+    "price": 650,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/BF24DAFE14.jpg",
+    "source": "https://stocksnap.io/photo/mug-cup-BF24DAFE14"
+   },
+   {
+    "noun": "Kettle",
+    "price": 2900,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/2YBMYEQUPR.jpg",
+    "source": "https://stocksnap.io/photo/kettle-fire-2YBMYEQUPR"
+   },
+   {
+    "noun": "Kettle",
+    "price": 2900,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/LVSRR5HGRB.jpg",
+    "source": "https://stocksnap.io/photo/vintage-kettle-LVSRR5HGRB"
+   },
+   {
+    "noun": "Cooking Pan",
+    "price": 2100,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/HBKNN7QLOS.jpg",
+    "source": "https://stocksnap.io/photo/pan-food-HBKNN7QLOS"
+   },
+   {
+    "noun": "Cooking Pan",
+    "price": 2100,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/I4MIIMHZ5M.jpg",
+    "source": "https://stocksnap.io/photo/pasta-flour-I4MIIMHZ5M"
+   },
+   {
+    "noun": "Plate Set",
+    "price": 1900,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/ZRHJGSLPMZ.jpg",
+    "source": "https://stocksnap.io/photo/diamond-plate-ZRHJGSLPMZ"
+   },
+   {
+    "noun": "Plate Set",
+    "price": 1900,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/YEBI1N2K7S.jpg",
+    "source": "https://stocksnap.io/photo/food-plate-YEBI1N2K7S"
+   },
+   {
+    "noun": "Cutlery Set",
+    "price": 1600,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/QMKX4QNQ27.jpg",
+    "source": "https://stocksnap.io/photo/table-cutlery-QMKX4QNQ27"
+   },
+   {
+    "noun": "Cutlery Set",
+    "price": 1600,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/47E77904CB.jpg",
+    "source": "https://stocksnap.io/photo/restaurant-food-47E77904CB"
+   }
+  ],
+  "Fashion": [
+   {
+    "noun": "Sneakers",
+    "price": 4200,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/53ZL5GR6DC.jpg",
+    "source": "https://stocksnap.io/photo/nike-sneakers-53ZL5GR6DC"
+   },
+   {
+    "noun": "Sneakers",
+    "price": 4200,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/1U68PK9DJ0.jpg",
+    "source": "https://stocksnap.io/photo/clothes-sneakers-1U68PK9DJ0"
+   },
+   {
+    "noun": "Backpack",
+    "price": 2700,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/38E811B1DF.jpg",
+    "source": "https://stocksnap.io/photo/students-backpack-38E811B1DF"
+   },
+   {
+    "noun": "Backpack",
+    "price": 2700,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/4MT4167LN3.jpg",
+    "source": "https://stocksnap.io/photo/backpack-gear-4MT4167LN3"
+   },
+   {
+    "noun": "Sunglasses",
+    "price": 1300,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/EVAARS1W4M.jpg",
+    "source": "https://stocksnap.io/photo/sunglasses-summer-EVAARS1W4M"
+   },
+   {
+    "noun": "Sunglasses",
+    "price": 1300,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/1V4XONID9H.jpg",
+    "source": "https://stocksnap.io/photo/sunglasses-summer-1V4XONID9H"
+   },
+   {
+    "noun": "Wrist Watch",
+    "price": 3900,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/Y2NF162MKJ.jpg",
+    "source": "https://stocksnap.io/photo/hand-watch-Y2NF162MKJ"
+   },
+   {
+    "noun": "Wrist Watch",
+    "price": 3900,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/XDWXIWFBDK.jpg",
+    "source": "https://stocksnap.io/photo/watch-time-XDWXIWFBDK"
+   },
+   {
+    "noun": "Jacket",
+    "price": 4800,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/J18ZCO3IPA.jpg",
+    "source": "https://stocksnap.io/photo/suit-jacket-J18ZCO3IPA"
+   },
+   {
+    "noun": "Jacket",
+    "price": 4800,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/C6J16TFD75.jpg",
+    "source": "https://stocksnap.io/photo/yellow-jacket-C6J16TFD75"
+   }
+  ],
+  "Beauty": [
+   {
+    "noun": "Perfume",
+    "price": 3500,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/KFMR70XLYS.jpg",
+    "source": "https://stocksnap.io/photo/chanel-perfume-KFMR70XLYS"
+   },
+   {
+    "noun": "Perfume",
+    "price": 3500,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/0BZ1W3NNQK.jpg",
+    "source": "https://stocksnap.io/photo/perfume-bottle-0BZ1W3NNQK"
+   },
+   {
+    "noun": "Lipstick",
+    "price": 850,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/UUW7JAWUU1.jpg",
+    "source": "https://stocksnap.io/photo/woman-lipstick-UUW7JAWUU1"
+   },
+   {
+    "noun": "Lipstick",
+    "price": 850,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/7BQYY7CGAE.jpg",
+    "source": "https://stocksnap.io/photo/lipstick-beauty-7BQYY7CGAE"
+   },
+   {
+    "noun": "Makeup Brushes",
+    "price": 1900,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/IJSBS0EFPO.jpg",
+    "source": "https://stocksnap.io/photo/makeup-brush-IJSBS0EFPO"
+   },
+   {
+    "noun": "Makeup Brushes",
+    "price": 1900,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/34MSYVUYS0.jpg",
+    "source": "https://stocksnap.io/photo/beauty-makeup-34MSYVUYS0"
+   },
+   {
+    "noun": "Soap",
+    "price": 300,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/9229CE4F6D.jpg",
+    "source": "https://stocksnap.io/photo/bubble-soap-9229CE4F6D"
+   },
+   {
+    "noun": "Soap",
+    "price": 300,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/BAP2TUBT3D.jpg",
+    "source": "https://stocksnap.io/photo/bath-soap-BAP2TUBT3D"
+   },
+   {
+    "noun": "Cosmetics Set",
+    "price": 2600,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/QGRV9ZQ8U6.jpg",
+    "source": "https://stocksnap.io/photo/wellness-cosmetics-QGRV9ZQ8U6"
+   },
+   {
+    "noun": "Cosmetics Set",
+    "price": 2600,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/GZAJOCOQCW.jpg",
+    "source": "https://stocksnap.io/photo/cosmetics-care-GZAJOCOQCW"
+   }
+  ],
+  "Sports": [
+   {
+    "noun": "Football",
+    "price": 1800,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/SJEY5HPUSX.jpg",
+    "source": "https://stocksnap.io/photo/children-football-SJEY5HPUSX"
+   },
+   {
+    "noun": "Football",
+    "price": 1800,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/HWDNFMZHRP.jpg",
+    "source": "https://stocksnap.io/photo/sports-ball-HWDNFMZHRP"
+   },
+   {
+    "noun": "Bicycle",
+    "price": 17500,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/6B6C7FF9C1.jpg",
+    "source": "https://stocksnap.io/photo/speedbike-bicycle-6B6C7FF9C1"
+   },
+   {
+    "noun": "Bicycle",
+    "price": 17500,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/QGS22ZDL4M.jpg",
+    "source": "https://stocksnap.io/photo/bike-bicycle-QGS22ZDL4M"
+   },
+   {
+    "noun": "Dumbbells",
+    "price": 3300,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/QP7WI19WFG.jpg",
+    "source": "https://stocksnap.io/photo/weights-dumbbells-QP7WI19WFG"
+   },
+   {
+    "noun": "Dumbbells",
+    "price": 3300,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/3H89EH3WIJ.jpg",
+    "source": "https://stocksnap.io/photo/weights-fitness-3H89EH3WIJ"
+   },
+   {
+    "noun": "Tennis Racket",
+    "price": 5200,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/8ODE0WIMD9.jpg",
+    "source": "https://stocksnap.io/photo/tennis-racket-8ODE0WIMD9"
+   },
+   {
+    "noun": "Tennis Racket",
+    "price": 5200,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/T4LLIX5GEX.jpg",
+    "source": "https://stocksnap.io/photo/tennis-court-T4LLIX5GEX"
+   },
+   {
+    "noun": "Skateboard",
+    "price": 4100,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/0UR6B61LVN.jpg",
+    "source": "https://stocksnap.io/photo/skateboard-skateboarding-0UR6B61LVN"
+   },
+   {
+    "noun": "Skateboard",
+    "price": 4100,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/5OTFJYVYSE.jpg",
+    "source": "https://stocksnap.io/photo/skateboard-skater-5OTFJYVYSE"
+   }
+  ],
+  "Groceries": [
+   {
+    "noun": "Coffee Beans",
+    "price": 950,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/X2JNLNHCT9.jpg",
+    "source": "https://stocksnap.io/photo/coffee-beans-X2JNLNHCT9"
+   },
+   {
+    "noun": "Coffee Beans",
+    "price": 950,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/OTQJFKY0L7.jpg",
+    "source": "https://stocksnap.io/photo/coffee-beans-OTQJFKY0L7"
+   },
+   {
+    "noun": "Fresh Fruit",
+    "price": 450,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/F8B73CPSBK.jpg",
+    "source": "https://stocksnap.io/photo/fruit-vegetables-F8B73CPSBK"
+   },
+   {
+    "noun": "Fresh Fruit",
+    "price": 450,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/GM3FAABVJ8.jpg",
+    "source": "https://stocksnap.io/photo/avocado-fruit-GM3FAABVJ8"
+   },
+   {
+    "noun": "Vegetables",
+    "price": 380,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/9XFUIPUXDB.jpg",
+    "source": "https://stocksnap.io/photo/vegetables-food-9XFUIPUXDB"
+   },
+   {
+    "noun": "Vegetables",
+    "price": 380,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/ES1JJ1RI3I.jpg",
+    "source": "https://stocksnap.io/photo/fruits-vegetables-ES1JJ1RI3I"
+   },
+   {
+    "noun": "Honey",
+    "price": 700,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/97LJAKWL36.jpg",
+    "source": "https://stocksnap.io/photo/honey-jars-97LJAKWL36"
+   },
+   {
+    "noun": "Honey",
+    "price": 700,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/TPZVAKR2HA.jpg",
+    "source": "https://stocksnap.io/photo/food-honey-TPZVAKR2HA"
+   },
+   {
+    "noun": "Bread",
+    "price": 200,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/9J9OUZYDZ3.jpg",
+    "source": "https://stocksnap.io/photo/bread-baguette-9J9OUZYDZ3"
+   },
+   {
+    "noun": "Bread",
+    "price": 200,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/16661D4C1C.jpg",
+    "source": "https://stocksnap.io/photo/bread-food-16661D4C1C"
+   }
+  ],
+  "Books": [
+   {
+    "noun": "Books",
+    "price": 1200,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/S059QDGBOG.jpg",
+    "source": "https://stocksnap.io/photo/school-books-S059QDGBOG"
+   },
+   {
+    "noun": "Books",
+    "price": 1200,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/ANC5ACJ7V0.jpg",
+    "source": "https://stocksnap.io/photo/books-wall-ANC5ACJ7V0"
+   },
+   {
+    "noun": "Notebook",
+    "price": 350,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/816KPMNUS2.jpg",
+    "source": "https://stocksnap.io/photo/notebook-notepad-816KPMNUS2"
+   },
+   {
+    "noun": "Notebook",
+    "price": 350,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/H5Y00D4OFT.jpg",
+    "source": "https://stocksnap.io/photo/notebook-notepad-H5Y00D4OFT"
+   },
+   {
+    "noun": "Pencils",
+    "price": 250,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/UYKW8TJK1Z.jpg",
+    "source": "https://stocksnap.io/photo/pencils-colors-UYKW8TJK1Z"
+   },
+   {
+    "noun": "Pencils",
+    "price": 250,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/0P6FVF3Q5L.jpg",
+    "source": "https://stocksnap.io/photo/pencils-writing-0P6FVF3Q5L"
+   },
+   {
+    "noun": "Journal",
+    "price": 600,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/DPKNIIN5X3.jpg",
+    "source": "https://stocksnap.io/photo/journal-notepad-DPKNIIN5X3"
+   },
+   {
+    "noun": "Journal",
+    "price": 600,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/JMDDUP42F4.jpg",
+    "source": "https://stocksnap.io/photo/business-journal-JMDDUP42F4"
+   },
+   {
+    "noun": "Fountain Pen",
+    "price": 900,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/U68NITW3EI.jpg",
+    "source": "https://stocksnap.io/photo/notepad-pen-U68NITW3EI"
+   },
+   {
+    "noun": "Fountain Pen",
+    "price": 900,
+    "image": "https://cdn.stocksnap.io/img-thumbs/280h/2H0QPGDVGZ.jpg",
+    "source": "https://stocksnap.io/photo/notebook-pen-2H0QPGDVGZ"
+   }
+  ]
+ },
+ "existing": {
+  "demo-ceramic-mug": {
+   "image": "https://cdn.stocksnap.io/img-thumbs/280h/NVKXLIKJ25.jpg",
+   "source": "https://stocksnap.io/photo/coffee-mug-NVKXLIKJ25"
+  },
+  "demo-sisal-basket": {
+   "image": "https://cdn.stocksnap.io/img-thumbs/280h/ARX16X3SS6.jpg",
+   "source": "https://stocksnap.io/photo/woven-basket-ARX16X3SS6"
+  },
+  "demo-leather-wallet": {
+   "image": "https://cdn.stocksnap.io/img-thumbs/280h/Y4IBN1USSQ.jpg",
+   "source": "https://stocksnap.io/photo/leather-purse-Y4IBN1USSQ"
+  },
+  "demo-kikoy-scarf": {
+   "image": "https://cdn.stocksnap.io/img-thumbs/280h/M2U9VL0ZWG.jpg",
+   "source": "https://stocksnap.io/photo/beanie-scarf-M2U9VL0ZWG"
+  },
+  "demo-desk-lamp": {
+   "image": "https://cdn.stocksnap.io/img-thumbs/280h/G8H5ZG3PAN.jpg",
+   "source": "https://stocksnap.io/photo/black-lamp-G8H5ZG3PAN"
+  },
+  "demo-wireless-earbuds": {
+   "image": "https://cdn.stocksnap.io/img-thumbs/280h/DTPML21WLD.jpg",
+   "source": "https://stocksnap.io/photo/headphones-earbuds-DTPML21WLD"
+  },
+  "demo-power-bank": {
+   "image": "https://cdn.stocksnap.io/img-thumbs/280h/LPUWSQBPGV.jpg",
+   "source": "https://stocksnap.io/photo/powerbank-battery-LPUWSQBPGV"
+  },
+  "demo-maasai-sandals": {
+   "image": "https://cdn.stocksnap.io/img-thumbs/280h/KD9KF8BPKH.jpg",
+   "source": "https://stocksnap.io/photo/sandals-footwear-KD9KF8BPKH"
+  },
+  "demo-coffee-beans-500g": {
+   "image": "https://cdn.stocksnap.io/img-thumbs/280h/OTQJFKY0L7.jpg",
+   "source": "https://stocksnap.io/photo/coffee-beans-OTQJFKY0L7"
+  }
+ }
+}

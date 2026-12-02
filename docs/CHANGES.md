@@ -1091,3 +1091,4 @@ StorePilot's own design with the same layout as the course demo, on Bootstrap, w
 | A Payouts page for shops | They could not see what they were owed |
 | A checklist for tax, live payment approval and daily money tasks | Those need the owner |
 | Marketplace layout in the style of large Kenyan shops: orange accent, wide search, category bar, banner, deals strip and compact cards; sizes and colours are chosen on the product page | Asked for after phase 5; StorePilot keeps its own name and mark |
+| `seed_catalogue`: 100 test products with small pictures linked from StockSnap (CC0), removable in one command | Asked for, to try the shop with a full catalogue |

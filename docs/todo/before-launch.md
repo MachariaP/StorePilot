@@ -47,7 +47,9 @@ Work to finish before real customers or a buyer use StorePilot.
   Implemented: 2026-12-02, `feat/vendor-payouts`
 - [x] **Let vendors mark orders as fulfilled;** only the admin can today.
   Implemented: 2026-12-02, `feat/delivery-status`
-- [ ] **Never load demo data on the live site;** `seed_demo` refuses while debug is off.
+- [ ] **Never load demo data on the live site;** `seed_demo` and `seed_catalogue` refuse while debug is off.
+- [ ] **Remove the test catalogue** (`python manage.py seed_catalogue --remove`) before real shoppers arrive; its
+  pictures are loaded from another website.
 - [ ] **Delete abandoned unpaid orders** after a while; they hold names, phone numbers and addresses.
 - [x] **Add a Stripe webhook,** so a payment is recorded even if the buyer never returns to the site.
   Implemented: 2026-12-02, `feat/payment-reconciliation`
