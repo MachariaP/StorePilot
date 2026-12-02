@@ -133,3 +133,10 @@ class HostedSettingsTests(SimpleTestCase):
     def test_hosting_without_a_secret_key_is_refused(self):
         with self.assertRaisesMessage(AssertionError, 'DJANGO_SECRET_KEY'):
             load_settings(RAILWAY_PUBLIC_DOMAIN='x.up.railway.app')
+
+
+class DatabaseSettingsTests(SimpleTestCase):
+    def test_uses_postgres_only_when_given_an_address(self):
+        self.assertIn('sqlite', load_settings()['db'])
+        hosted = load_settings(DATABASE_URL='postgresql://u:p@db.test/n', DJANGO_SECRET_KEY='x' * 50)
+        self.assertEqual((hosted['db'], hosted['debug']), ('django.db.backends.postgresql', False))

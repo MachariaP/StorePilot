@@ -23,7 +23,9 @@ Work to finish before real customers or a buyer use StorePilot.
 
 ## Hosting
 
-- [ ] **Use a production database** (for example PostgreSQL) instead of SQLite, with backups.
+- [x] **Use a production database:** PostgreSQL through `DATABASE_URL`.
+  Implemented: 2026-12-02, `feat/postgres`
+- [ ] **Run the tests against PostgreSQL** and turn on database backups.
 - [x] **Serve static and uploaded files:** WhiteNoise for static files, Amazon S3 for uploads once a bucket is set.
   Implemented: 2026-12-02, `feat/s3-media` and `feat/production-settings`
 - [x] **Run under a production server** (Gunicorn), not `runserver`.

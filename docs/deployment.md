@@ -52,3 +52,11 @@ python3 -c "import secrets; print(secrets.token_urlsafe(64))"
 
 - [ ] After the first deploy, open `/admin/` and create your superuser (run `python manage.py createsuperuser` in the service's shell).
 - [ ] Do **not** set `ALLOWED_HOSTS` to `*` or `DJANGO_DEBUG` to `true`.
+
+## 4. Postgres database
+
+- [ ] In the Railway project, add a PostgreSQL database.
+- [ ] Set `DATABASE_URL` on the API service to the database's **private** address (a variable reference, so no password is copied).
+- [ ] Turn on backups, and try restoring one.
+
+The hosted database starts empty. Do not point your own computer at it for everyday work.
