@@ -70,6 +70,9 @@ is plain Bootstrap.
 
 ## 5. Why it does not look like the video
 
+> **Phase 2 done on 2026-12-02:** own design with the demo's layout. Still open: real product photography,
+> the instructor-style emails, and policy and contact links in the footer (phase 3).
+
 The video uses the instructor's ready-made templates. StorePilot deliberately used plain Bootstrap
 pages ("Instructor's template" rows in [../CHANGES.md](../CHANGES.md)).
 

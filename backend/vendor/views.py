@@ -1,7 +1,7 @@
 """The signed-in vendor's own shop. Which shop is always taken from the login, never from the address."""
 from datetime import timedelta
 
-from django.db.models import Count, F, Prefetch, ProtectedError, Sum
+from django.db.models import Count, F, Prefetch, ProtectedError, Q, Sum
 from django.db.models.functions import TruncMonth
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
@@ -23,6 +23,7 @@ from .serializers import (
     VendorCouponSerializer,
     VendorNotificationSerializer,
     VendorOrderSerializer,
+    VendorProductSerializer,
     VendorReviewSerializer,
 )
 
@@ -80,7 +81,7 @@ class ProductListAPIView(MyShop, generics.ListCreateAPIView):
     """All of my products, drafts included; POST a form to add one."""
 
     def get_serializer_class(self):
-        return ProductInputSerializer if self.request.method == 'POST' else ProductSerializer
+        return ProductInputSerializer if self.request.method == 'POST' else VendorProductSerializer
 
     def perform_create(self, serializer):
         serializer.save(vendor=self.shop)
@@ -89,6 +90,8 @@ class ProductListAPIView(MyShop, generics.ListCreateAPIView):
         products = (Product.objects.filter(vendor=self.shop).select_related('category', 'vendor')
                     .prefetch_related('gallery', 'specifications', 'sizes', 'colors', 'reviews'))
         status = self.request.query_params.get('status')
+        paid = Q(cartorderitem__order__payment_status=CartOrder.PaymentStatus.PAID)
+        products = products.annotate(orders=Count('cartorderitem__order', filter=paid, distinct=True)).order_by('-date')
         return products.filter(status=status) if status else products
 
 

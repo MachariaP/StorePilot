@@ -51,6 +51,7 @@ urlpatterns = [
     path('shop/<slug:slug>/products/', vendor_views.ShopProductsAPIView.as_view()),
     path('stripe-webhook/', store_views.StripeWebhookAPIView.as_view()),
     path('payment-callback/', store_views.MpesaCallbackAPIView.as_view()),
+    path('customer/summary/', customer_views.SummaryAPIView.as_view()),
     path('orders/', store_views.CreateOrderAPIView.as_view()),
     path('category/', store_views.CategoryListAPIView.as_view()),
     path('products/', store_views.ProductListAPIView.as_view()),

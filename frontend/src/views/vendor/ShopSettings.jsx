@@ -5,6 +5,7 @@ import { toForm } from '../../utils/toForm'
 import { notify } from '../../utils/toast'
 import useGet from '../../utils/useGet'
 import Loaded from '../Loaded'
+import Preview from '../Preview'
 
 export const ShopForm = ({ shop, onSaved }) => {
   const [values, setValues] = useState({ name: shop.name, mobile: shop.mobile ?? '', description: shop.description ?? '' })
@@ -32,6 +33,7 @@ export const ShopForm = ({ shop, onSaved }) => {
         <input className="form-control mt-1" type="file" accept="image/png,image/jpeg,image/gif,image/webp"
           onChange={(event) => setImage(event.target.files[0] ?? null)} />
       </label>
+      <Preview file={image} />
       <label className="form-label w-100">Shop name
         <input className="form-control mt-1" name="name" maxLength="100" required value={values.name} onChange={change} />
       </label>

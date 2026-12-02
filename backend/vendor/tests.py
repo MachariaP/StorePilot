@@ -228,3 +228,10 @@ class DeliveryTests(VendorTestCase):
         self.assertEqual(self.patch('shipped').status_code, 400)
         CartOrder.objects.update(order_status='pending', payment_status='pending')
         self.assertEqual(self.patch('shipped').status_code, 404)
+
+
+class ProductOrderCountTests(VendorTestCase):
+    def test_each_product_shows_its_paid_orders(self):
+        self.assertEqual(self.get('vendor/products/').json()[0]['orders'], 1)
+        CartOrder.objects.update(payment_status='pending')
+        self.assertEqual(self.get('vendor/products/').json()[0]['orders'], 0)

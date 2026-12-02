@@ -4,7 +4,7 @@ import { expect, test } from 'vitest'
 import VendorLayout from './VendorLayout'
 import Loaded from '../Loaded'
 import StatCards from '../StatCards'
-import BarChart from '../BarChart'
+import LineChart from '../LineChart'
 import { ProductTable } from './Products'
 import { SaleView } from './OrderDetail'
 import { SalesTable } from './Orders'
@@ -36,9 +36,10 @@ test('shows figures, and explains when there is no shop', () => {
   expect(render(<Loaded result={result} what="x">{() => null}</Loaded>)).toContain('do not have a shop')
 })
 
-test('bars are scaled to the largest and keep their numbers', () => {
-  const html = render(<BarChart title="Orders" rows={[['2026-11', 2], ['2026-12', 4]]} />)
-  for (const text of ['width:50%', 'width:100%', '2026-11']) expect(html).toContain(text)
+test('the chart draws a line and lists its numbers', () => {
+  const html = render(<LineChart title="Orders" rows={[['2026-11', 2], ['2026-12', 4]]} />)
+  for (const text of ['points="20,85 580,20"', '2026-11', '<strong>4</strong>']) expect(html).toContain(text)
+  expect(render(<LineChart title="Orders" rows={[]} />)).toContain('Nothing yet')
 })
 
 test('lists drafts without a public link', () => {

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useOutletContext } from 'react-router-dom'
 import { notify } from '../../utils/toast'
 import { updateProfile } from '../../utils/updateProfile'
+import Preview from '../Preview'
 
 const FIELDS = [
   ['full_name', 'Full name', 'name'], ['address', 'Address', 'street-address'], ['city', 'City or town', 'address-level2'],
@@ -33,6 +34,7 @@ export const SettingsForm = ({ profile, onSaved }) => {
         <input className="form-control mt-1" type="file" accept="image/png,image/jpeg,image/gif,image/webp"
           onChange={(event) => setImage(event.target.files[0] ?? null)} />
       </label>
+      <Preview file={image} />
       {FIELDS.map(([name, label, autoComplete]) => (
         <label className="form-label w-100" key={name}>
           {label}

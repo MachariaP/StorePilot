@@ -99,3 +99,11 @@ class ProfileUpdateTests(CustomerTestCase):
     def test_refuses_what_is_not_a_small_picture(self):
         for name, body in (('x.png', b'<script>'), ('x.svg', b'<svg/>'), ('big.png', b'0' * 3_000_000)):
             self.assertEqual(self.patch(image=SimpleUploadedFile(name, body)).status_code, 400)
+
+
+class SummaryTests(CustomerTestCase):
+    def test_counts_only_my_own(self):
+        CartOrder.objects.create(buyer=self.user, payment_status='paid')
+        CartOrder.objects.create(buyer=self.other, payment_status='paid')
+        Notification.objects.create(user=self.user)
+        self.assertEqual(self.get('/api/v1/customer/summary/').json(), {'orders': 1, 'wishlist': 0, 'notifications': 1})
