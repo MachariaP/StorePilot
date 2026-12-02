@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { send } from '../../utils/send'
 import { notify } from '../../utils/toast'
 import useGet from '../../utils/useGet'
@@ -15,7 +16,7 @@ export const CouponTable = ({ coupons, onDelete }) => (
         <tbody>
           {coupons.map((coupon) => (
             <tr key={coupon.id}>
-              <th scope="row">{coupon.code}</th>
+              <th scope="row"><Link to={`/vendor/coupons/${coupon.id}`}>{coupon.code}</Link></th>
               <td className="text-end">{coupon.discount}%</td>
               <td>{coupon.active ? 'Active' : 'Off'}</td>
               <td className="text-end">
