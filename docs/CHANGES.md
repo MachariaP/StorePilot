@@ -104,3 +104,10 @@ Treated as theory from its title; no code changes.
 | Refresh endpoint mentioned for later | `api/v1/user/token/refresh/` added now | The frontend needs it to use rotation |
 
 Before going live, add rate limiting to the login endpoint.
+
+## Lecture 20: Register View
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Fixes username and password bugs in the serializer on camera | Not needed; handled since lecture 18 | |
+| Logout handled by deleting tokens in the frontend | Same for now | A server-side logout that blacklists the refresh token is worth adding before launch |

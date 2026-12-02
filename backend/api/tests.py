@@ -21,3 +21,14 @@ class LoginTests(TestCase):
         self.assertEqual(self.client.post('/api/v1/user/token/refresh/', refresh).status_code, 200)
         # a used refresh token must not work twice
         self.assertEqual(self.client.post('/api/v1/user/token/refresh/', refresh).status_code, 401)
+
+
+class RegisterApiTests(TestCase):
+    def test_register_then_log_in(self):
+        password = 'a-long-test-passphrase'
+        data = {'full_name': 'Rae', 'email': 'rae@a.com', 'phone': '0700',
+                'password': password, 'password2': password}
+        self.assertEqual(self.client.post('/api/v1/user/register/', data).status_code, 201)
+        self.assertEqual(self.client.post('/api/v1/user/register/', data).status_code, 400)  # same email
+        login = self.client.post('/api/v1/user/token/', {'email': 'rae@a.com', 'password': password})
+        self.assertEqual(login.status_code, 200)
