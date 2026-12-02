@@ -1,3 +1,4 @@
+import tempfile
 from io import StringIO
 
 from django.core.management import CommandError, call_command
@@ -10,7 +11,7 @@ from vendor.models import Vendor
 from .models import CartOrder, CartOrderItem, Category, Product
 
 
-@override_settings(DEBUG=True)
+@override_settings(DEBUG=True, MEDIA_ROOT=tempfile.mkdtemp())
 class CatalogueTests(TestCase):
     def run_command(self, **options):
         call_command('seed_catalogue', stdout=StringIO(), **options)
@@ -19,10 +20,10 @@ class CatalogueTests(TestCase):
         admin = User.objects.create_superuser(username='boss', email='boss@a.com')
         Vendor.objects.create(user=admin, name='Mine', active=True)
 
-    def test_adds_a_hundred_spread_evenly_with_linked_pictures_and_removes_them(self):
+    def test_adds_ten_per_category_spread_evenly_with_linked_pictures_and_removes_them(self):
         self.run_command()
         self.run_command()
-        self.assertEqual(Product.objects.count(), 100)
+        self.assertEqual(Product.objects.count(), 130)
         self.assertEqual({row['n'] for row in Category.objects.annotate(n=Count('product')).values('n')}, {10})
         spread = [row['n'] for row in Vendor.objects.annotate(n=Count('product')).values('n') if row['n']]
         self.assertLessEqual(max(spread) - min(spread), 1)
@@ -36,6 +37,16 @@ class CatalogueTests(TestCase):
         self.run_command(remove=True)
         self.assertEqual(list(Product.objects.values_list('status', flat=True)), ['disabled'])
         self.assertEqual(Category.objects.count(), 1)
+
+    def test_adds_only_missing_categories_and_draws_the_safes(self):
+        self.run_command()
+        Product.objects.filter(category__title='Furniture').delete()
+        self.run_command()
+        self.assertEqual(Product.objects.count(), 130)
+        safes = Product.objects.filter(title__startswith='Diplomat')
+        self.assertEqual(safes.count(), 4)
+        shown = self.client.get(f'/api/v1/products/{safes.first().slug}/').json()
+        self.assertTrue(shown['image'].endswith('.png') and 'demo-safe' in shown['image'], shown['image'])
 
     def test_refused_outside_development(self):
         with override_settings(DEBUG=False), self.assertRaises(CommandError):
