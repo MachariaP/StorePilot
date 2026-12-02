@@ -807,3 +807,9 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 |---|---|---|
 | Instructor's invoice template and stylesheet | A plain Bootstrap invoice that prints without the site menus | |
 | No way to download | "Print or save as PDF" from the browser | No PDF library needed |
+
+## Lecture 106: Vendor Dashboard
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Instructor's vendor template and routes added one by one | A login-only `/vendor` area with a shared menu; "My shop" in the header for shop owners | Sign-in also checked by every vendor API |
