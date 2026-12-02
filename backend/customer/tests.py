@@ -38,3 +38,21 @@ class ProfileTests(CustomerTestCase):
         self.assertEqual(response.json()['user']['email'], 'c@a.com')
         self.assertNotIn('password', response.content.decode())
         self.assertEqual(self.client.get('/api/v1/user/profile/').status_code, 401)
+
+
+class WishlistTests(CustomerTestCase):
+    def toggle(self, user=None, **data):
+        return self.client.post('/api/v1/customer/wishlist/', {'product_id': self.product.id, **data},
+                                **self.auth(user))
+
+    def test_posting_adds_then_removes_and_stays_private(self):
+        self.assertEqual(self.toggle(user_id=self.other.id).status_code, 201)
+        self.assertEqual(len(self.get('/api/v1/customer/wishlist/').json()), 1)
+        self.assertEqual(self.get('/api/v1/customer/wishlist/', self.other).json(), [])
+        self.assertEqual(self.toggle().status_code, 200)
+        self.assertEqual(self.get('/api/v1/customer/wishlist/').json(), [])
+
+    def test_refuses_guests_and_unpublished_products(self):
+        self.assertEqual(self.client.post('/api/v1/customer/wishlist/', {'product_id': 1}).status_code, 401)
+        Product.objects.update(status='draft')
+        self.assertEqual(self.toggle().status_code, 400)

@@ -754,3 +754,11 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | Video | StorePilot | Why |
 |---|---|---|
 | New template with items, amounts and statuses | The checkout order view, plus the delivery status | One layout to maintain |
+
+## Lecture 99: Wishlist API
+
+| Video | StorePilot | Why |
+|---|---|---|
+| User ID in the address and body | From the token | |
+| Unpublished products accepted | Published only | |
+| Missing arguments error, fixed on camera | Not applicable | |
