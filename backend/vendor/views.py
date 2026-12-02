@@ -90,6 +90,20 @@ class ProductListAPIView(MyShop, generics.ListCreateAPIView):
         return products.filter(status=status) if status else products
 
 
+class ProductDetailAPIView(MyShop, generics.RetrieveUpdateAPIView):
+    """Read or PATCH one of my products."""
+
+    lookup_field = 'pid'
+    http_method_names = ['get', 'patch', 'head', 'options']
+
+    def get_serializer_class(self):
+        return ProductInputSerializer if self.request.method == 'PATCH' else ProductSerializer
+
+    def get_queryset(self):
+        return (Product.objects.filter(vendor=self.shop).select_related('category', 'vendor')
+                .prefetch_related('gallery', 'specifications', 'sizes', 'colors', 'reviews'))
+
+
 class MyOrders(MyShop):
     serializer_class = VendorOrderSerializer
 

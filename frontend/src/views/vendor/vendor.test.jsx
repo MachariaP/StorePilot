@@ -19,6 +19,7 @@ import { ShopForm } from './ShopSettings'
 import { ShopHeader } from '../store/Shop'
 import ProductForm, { startingValues } from './ProductForm'
 import Rows from './Rows'
+
 // imports
 
 const render = (element) => renderToStaticMarkup(<MemoryRouter>{element}</MemoryRouter>)
@@ -113,4 +114,14 @@ test('the product form starts empty or with the saved product', () => {
 test('rows can be added and removed', () => {
   const html = render(<Rows legend="Sizes" fields={[['name', 'Name', 'text']]} rows={[{ name: 'XL' }]} />)
   for (const text of ['value="XL"', 'aria-label="Remove Sizes 1"', '>Add<']) expect(html).toContain(text)
+})
+
+test('a product can be edited, with its pictures offered for removal', () => {
+  const product = {
+    id: 1, pid: 'p1', slug: 'mug', title: 'Mug', price: '100.00', stock_qty: 3, status: 'draft', category: null,
+    specification: [], color: [], size: [{ name: 'XL', price: '0.00' }], gallery: [{ id: 9, image: '/g.png' }],
+  }
+  expect(render(<ProductTable products={[product]} />)).toContain('href="/vendor/products/p1/edit"')
+  const html = render(<ProductForm product={product} />)
+  for (const text of ['value="Mug"', 'value="XL"', '/g.png', 'Tick the pictures to remove']) expect(html).toContain(text)
 })

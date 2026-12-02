@@ -32,6 +32,7 @@ const ProductForm = ({ product, onSaved }) => {
   const [image, setImage] = useState(null)
   const [gallery, setGallery] = useState([])
   const [details, setDetails] = useState(() => startingDetails(product))
+  const [remove, setRemove] = useState([])
   const categories = useGet('category/')
   const [error, setError] = useState(null)
   const [busy, setBusy] = useState(false)
@@ -41,7 +42,9 @@ const ProductForm = ({ product, onSaved }) => {
     event.preventDefault()
     setBusy(true)
     setError(null)
-    const result = await send('post', 'vendor/products/', productForm(values, details, image, gallery), 'Could not save the product.')
+    const form = productForm(values, { ...details, remove_images: remove }, image, gallery)
+    const path = product ? `vendor/products/${product.pid}/` : 'vendor/products/'
+    const result = await send(product ? 'patch' : 'post', path, form, 'Could not save the product.')
     setBusy(false)
     if (result.error) return setError(result.error)
     notify('Product saved')
@@ -84,6 +87,21 @@ const ProductForm = ({ product, onSaved }) => {
         <Rows key={key} legend={legend} fields={fields} rows={details[key]}
           onChange={(rows) => setDetails((old) => ({ ...old, [key]: rows }))} />
       ))}
+      {product?.gallery.length > 0 && (
+        <fieldset className="mb-3">
+          <legend className="h6">Tick the pictures to remove</legend>
+          <div className="d-flex flex-wrap gap-3">
+            {product.gallery.map((item, index) => (
+              <label className="text-center" key={item.id}>
+                <img src={item.image} alt={`Picture ${index + 1}`} width="80" height="80" className="rounded d-block mb-1"
+                  style={{ objectFit: 'cover' }} />
+                <input type="checkbox" checked={remove.includes(item.id)}
+                  onChange={() => setRemove((old) => (old.includes(item.id) ? old.filter((id) => id !== item.id) : [...old, item.id]))} />
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )}
       <label className="form-label w-100">More pictures (up to 8)
         <input className="form-control mt-1" type="file" multiple accept="image/png,image/jpeg,image/gif,image/webp"
           onChange={(event) => setGallery([...event.target.files])} />

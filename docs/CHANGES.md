@@ -983,3 +983,11 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 |---|---|---|
 | Every field appended by hand | One helper builds the form | |
 | Errors logged in the console | The reason shown under the form | |
+
+## Lecture 132: Editing Products
+
+| Video | StorePilot | Why |
+|---|---|---|
+| A copy of the whole create page and view | The same form and serializer | One place to change |
+| All lists and pictures deleted and added again on every edit | Lists replaced only when sent; pictures stay unless ticked for removal | Editing the title cannot lose the pictures |
+| Product found by ID, with the vendor ID in the address | Only among your own products | |

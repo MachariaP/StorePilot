@@ -171,3 +171,23 @@ class ProductWriteTests(VendorTestCase):
 
     def test_needs_a_shop(self):
         self.assertEqual(self.form('post', 'vendor/products/', user=self.shopper, title='x').status_code, 403)
+
+    def test_edits_only_my_product_and_only_what_was_sent(self):
+        self.create(details={'sizes': [{'name': 'XL', 'price': '7'}], 'colors': [{'name': 'Red', 'color_code': 'red'}]},
+                    gallery=[picture()])
+        cup = Product.objects.get(title='Cup')
+        url = f'vendor/products/{cup.pid}/'
+        self.assertEqual(self.form('patch', url, user=self.rival, title='Stolen').status_code, 404)
+        stranger = self.mug.gallery.create(image='x.png')
+        removed = cup.gallery.get().id
+        response = self.form('patch', url, title='Big cup', details={'sizes': [], 'remove_images': [removed, stranger.id]})
+        self.assertEqual(response.status_code, 200, response.content)
+        cup.refresh_from_db()
+        self.assertEqual((cup.title, cup.sizes.count(), cup.colors.count(), cup.gallery.count()), ('Big cup', 0, 1, 0))
+        self.assertTrue(self.mug.gallery.filter(pk=stranger.pk).exists())
+        too_many = [picture(f'{n}.png') for n in range(8)]
+        self.assertEqual(self.form('patch', url, gallery=too_many[:5]).status_code, 200)
+        self.assertEqual(self.form('patch', url, title='Nope', gallery=[picture(f'{n}.png') for n in range(4)]).status_code, 400)
+        cup.refresh_from_db()
+        self.assertEqual((cup.title, cup.gallery.count()), ('Big cup', 5))
+        self.assertEqual(self.get(url).json()['title'], 'Big cup')

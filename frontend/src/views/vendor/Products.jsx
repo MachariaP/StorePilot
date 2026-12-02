@@ -13,7 +13,7 @@ export const ProductTable = ({ products }) => {
   return (
     <div className="table-responsive">
       <table className="table align-middle">
-        <thead><tr><th>Product</th><th className="text-end">Price</th><th className="text-end">Stock</th><th>Status</th></tr></thead>
+        <thead><tr><th>Product</th><th className="text-end">Price</th><th className="text-end">Stock</th><th>Status</th><th /></tr></thead>
         <tbody>
           {products.map((product) => (
             <tr key={product.id}>
@@ -23,6 +23,12 @@ export const ProductTable = ({ products }) => {
               <td className="text-end">{money(product.price, currency)}</td>
               <td className="text-end">{product.stock_qty}</td>
               <td className="text-capitalize">{product.status.replace('_', ' ')}</td>
+              <td className="text-end text-nowrap">
+                <Link className="btn btn-sm btn-outline-primary" to={`/vendor/products/${product.pid}/edit`}
+                  aria-label={`Edit ${product.title}`}>
+                  <i className="fa-solid fa-pen" aria-hidden="true" />
+                </Link>
+              </td>
             </tr>
           ))}
         </tbody>
