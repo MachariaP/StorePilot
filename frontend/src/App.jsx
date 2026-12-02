@@ -8,7 +8,8 @@ import Logout from './views/auth/Logout'
 import Register from './views/auth/Register'
 import StoreFooter from './views/base/StoreFooter'
 import StoreHeader from './views/base/StoreHeader'
-import Dashboard from './views/customer/Dashboard'
+import Account from './views/customer/Account'
+import CustomerLayout from './views/customer/CustomerLayout'
 import Cart from './views/store/Cart'
 import Checkout from './views/store/Checkout'
 import PaymentSuccess from './views/store/PaymentSuccess'
@@ -28,7 +29,9 @@ function App() {
           <Route path="/cart" element={<Cart />} />
           <Route path="/checkout/:orderId" element={<Checkout />} />
           <Route path="/payment-success/:orderId" element={<PaymentSuccess />} />
-          <Route path="/dashboard" element={<PrivateRoute><Dashboard /></PrivateRoute>} />
+          <Route path="/customer" element={<PrivateRoute><CustomerLayout /></PrivateRoute>}>
+            <Route path="account" element={<Account />} />
+          </Route>
           <Route path="/forgot-password" element={<ForgotPassword />} />
           <Route path="/create-new-password" element={<CreatePassword />} />
           <Route path="/login" element={<Login />} />

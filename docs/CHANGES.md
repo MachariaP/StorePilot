@@ -714,3 +714,11 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | Video | StorePilot | Why |
 |---|---|---|
 | User ID in the address, open to anyone (to be locked "before going live") | Signed-in only; the user comes from the token | Anyone could read anyone's orders |
+
+## Lecture 93: Account Area
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Instructor's template, sidebar copied into each page | One Bootstrap layout with a menu, shared by the account pages | One place to change |
+| Each page wrapped separately for login | The whole `/customer` area requires login | A new page cannot be left open by mistake |
+| Placeholder dashboard at `/dashboard` | Replaced by `/customer/account` | |
