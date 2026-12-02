@@ -1,9 +1,26 @@
+import json
+import os
+import subprocess
+import sys
 from urllib.parse import parse_qs, urlsplit
 
+from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.core import mail
 from django.core.cache import cache
-from django.test import TestCase
+from django.test import SimpleTestCase, TestCase
+
+
+def load_settings(**env):
+    """Read the settings afresh in a clean process with only these variables set."""
+    code = ('import json, backend.settings as s; print(json.dumps({"debug": s.DEBUG, '
+            '"hosts": s.ALLOWED_HOSTS, "storage": s.STORAGES["default"]["BACKEND"], '
+            '"db": s.DATABASES["default"]["ENGINE"], "docs": getattr(s, "API_DOCS", None)}))')
+    clean = {'PATH': os.environ['PATH'], 'PYTHON_DOTENV_DISABLED': '1', **env}
+    done = subprocess.run([sys.executable, '-c', code], cwd=settings.BASE_DIR, env=clean, capture_output=True, text=True)
+    if done.returncode:
+        raise AssertionError(done.stderr.strip().splitlines()[-1])
+    return json.loads(done.stdout)
 
 
 class AdminTests(TestCase):
@@ -99,3 +116,9 @@ class PasswordChangeTests(TestCase):
         self.assertEqual(self.post('password-change', {**data, 'password': self.old}).status_code, 400)
         self.assertEqual(self.post('token/refresh', {'refresh': refresh}).status_code, 401)
         self.assertEqual(self.post('token', {'email': 'ray@a.com', 'password': self.new}).status_code, 200)
+
+
+class StorageSettingsTests(SimpleTestCase):
+    def test_uploads_go_to_s3_only_when_a_bucket_is_named(self):
+        self.assertIn('FileSystemStorage', load_settings()['storage'])
+        self.assertIn('S3Storage', load_settings(AWS_STORAGE_BUCKET_NAME='b')['storage'])

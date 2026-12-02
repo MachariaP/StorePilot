@@ -143,6 +143,21 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
+STORAGES = {
+    'default': {'BACKEND': 'django.core.files.storage.FileSystemStorage'},
+    'staticfiles': {'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage'},
+}
+
+# Uploaded files go to Amazon S3 when a bucket is named; otherwise they stay in backend/media
+if os.environ.get('AWS_STORAGE_BUCKET_NAME'):
+    STORAGES['default'] = {'BACKEND': 'storages.backends.s3.S3Storage', 'OPTIONS': {
+        'bucket_name': os.environ['AWS_STORAGE_BUCKET_NAME'],
+        'region_name': os.environ.get('AWS_S3_REGION_NAME') or None,
+        'querystring_auth': False,  # pictures are public; the bucket policy allows reading only
+        'file_overwrite': False,    # two uploads called photo.jpg must not replace each other
+        'object_parameters': {'CacheControl': 'max-age=86400'},
+    }}  # keys are read from AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY
+
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
