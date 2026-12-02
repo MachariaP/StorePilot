@@ -94,3 +94,13 @@ class CartTotalsAPIView(generics.GenericAPIView):
         fields = ['subtotal', 'shipping_amount', 'tax_fee', 'service_fee', 'total']
         sums = cart_lines(request).aggregate(**{f'sum_{name}': Sum(name) for name in fields})
         return Response({name: f'{sums[f"sum_{name}"] or 0:.2f}' for name in fields})
+
+
+class CartLineDeleteAPIView(generics.DestroyAPIView):
+    """Remove one line: DELETE /cart/<id>/?cart_id="""
+
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [AllowAny]
+
+    def get_queryset(self):
+        return cart_lines(self.request)  # a line outside your cart is simply "not found"
