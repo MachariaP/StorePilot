@@ -10,6 +10,7 @@ export const LINKS = [
   ['notifications', 'Notifications', 'fa-bell'],
   ['profile', 'Profile', 'fa-user'],
   ['shop', 'Shop settings', 'fa-gear'],
+  ['products/new', 'Add product', 'fa-plus'],
   // vendor links
 ]
 

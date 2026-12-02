@@ -17,6 +17,7 @@ import CouponForm from './CouponForm'
 import { SaleNotices } from './Notifications'
 import { ShopForm } from './ShopSettings'
 import { ShopHeader } from '../store/Shop'
+import ProductForm, { startingValues } from './ProductForm'
 // imports
 
 const render = (element) => renderToStaticMarkup(<MemoryRouter>{element}</MemoryRouter>)
@@ -100,4 +101,10 @@ test('the shop page shows the shop', () => {
   const html = render(<ShopHeader shop={{ name: 'Mine', description: '<b>x</b>' }} />)
   expect(html).toContain('Mine')
   expect(html).not.toContain('<b>x')
+})
+
+test('the product form starts empty or with the saved product', () => {
+  expect(startingValues().status).toBe('draft')
+  expect(startingValues({ title: 'Mug', category: { id: 3 }, description: null })).toMatchObject({ title: 'Mug', category: 3, description: '' })
+  expect(render(<ProductForm />)).toContain('name="shipping_amount"')
 })

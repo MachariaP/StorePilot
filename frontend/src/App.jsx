@@ -11,6 +11,7 @@ import StoreHeader from './views/base/StoreHeader'
 import Account from './views/customer/Account'
 import Dashboard from './views/vendor/Dashboard'
 import VendorLayout from './views/vendor/VendorLayout'
+import AddProduct from './views/vendor/AddProduct'
 import ShopSettings from './views/vendor/ShopSettings'
 import ProfileSettings from './views/vendor/ProfileSettings'
 import VendorNotifications from './views/vendor/Notifications'
@@ -61,6 +62,7 @@ function App() {
             <Route path="notifications" element={<VendorNotifications />} />
             <Route path="profile" element={<ProfileSettings />} />
             <Route path="shop" element={<ShopSettings />} />
+            <Route path="products/new" element={<AddProduct />} />
             {/* vendor pages */}
           </Route>
           <Route path="/customer" element={<PrivateRoute><CustomerLayout /></PrivateRoute>}>
