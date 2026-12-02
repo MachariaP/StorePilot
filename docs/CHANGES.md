@@ -599,3 +599,12 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | Checks for "processing", changed to "pending" on video in lecture 79 | Pending, from the start | New orders are pending |
 | Message text compared by the page | A short status code plus a message | Rewording cannot break the page |
 | Notifications and emails noted for later | Added with Section 26 | |
+
+## Lecture 78: Payment Success Page
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Instructor's success template with a pop-up order summary | The checkout page's order view, shown on the page | One layout to maintain, nothing hidden |
+| Thanks shown to anyone who opens the address | The heading follows the order's real status | |
+| "We have sent the order details to your email" | Left out | No email is sent yet |
+| View order, download invoice and go home buttons | Go home; invoices are not built yet | No buttons that do nothing |

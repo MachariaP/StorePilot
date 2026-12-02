@@ -3,6 +3,7 @@ import { MemoryRouter } from 'react-router-dom'
 import { expect, test } from 'vitest'
 import { CartView } from './Cart'
 import { OrderView } from './Checkout'
+import { SuccessView } from './PaymentSuccess'
 
 const line = {
   id: 1, qty: 2, price: '45.00', subtotal: '90.00', size: 'XL', color: null,
@@ -45,4 +46,10 @@ test('checkout shows the items, delivery details and totals', () => {
   expect(discounted).toContain('9.00')
   expect(render(<OrderView order={{ ...order, payment_status: 'paid' }} />)).not.toContain('Coupon code')
   expect(render(<OrderView order={{ ...order, payment_status: 'paid' }} />)).not.toContain('Pay with Stripe')
+})
+
+test('success page only thanks for orders that are paid', () => {
+  const order = { ...totals, oid: 'abc123', items: [], payment_status: 'paid' }
+  expect(render(<SuccessView order={order} />)).toContain('your order is paid')
+  expect(render(<SuccessView order={{ ...order, payment_status: 'pending' }} />)).toContain('not paid yet')
 })
