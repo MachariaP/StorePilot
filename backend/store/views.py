@@ -1,5 +1,5 @@
 from django.db import transaction
-from django.db.models import Q
+from django.db.models import Q, Sum
 from rest_framework import generics, status
 from rest_framework.exceptions import PermissionDenied
 from rest_framework.permissions import AllowAny
@@ -41,6 +41,14 @@ class ProductDetailAPIView(generics.RetrieveAPIView):
         return public_products()
 
 
+def cart_lines(request):
+    """Only the named cart, and never lines that belong to somebody else's account."""
+    owner = Q(user__isnull=True)
+    if request.user.is_authenticated:
+        owner |= Q(user=request.user)
+    return Cart.objects.filter(owner, cart_id=request.query_params.get('cart_id', ''))
+
+
 class CartAPIView(generics.ListCreateAPIView):
     """List one cart (GET ?cart_id=) or add and update a line in it (POST). Guests welcome."""
 
@@ -51,12 +59,7 @@ class CartAPIView(generics.ListCreateAPIView):
         return CartInputSerializer if self.request.method == 'POST' else CartSerializer
 
     def get_queryset(self):
-        # Only the named cart, and never lines that belong to somebody else's account
-        owner = Q(user__isnull=True)
-        if self.request.user.is_authenticated:
-            owner |= Q(user=self.request.user)
-        cart_id = self.request.query_params.get('cart_id', '')
-        return Cart.objects.filter(owner, cart_id=cart_id).select_related('product__category', 'product__vendor')
+        return cart_lines(self.request).select_related('product__category', 'product__vendor')
 
     @transaction.atomic
     def create(self, request):
@@ -79,3 +82,15 @@ class CartAPIView(generics.ListCreateAPIView):
             {'message': 'Added to cart.' if created else 'Cart updated.'},
             status=status.HTTP_201_CREATED if created else status.HTTP_200_OK,
         )
+
+
+class CartTotalsAPIView(generics.GenericAPIView):
+    """Sums for one cart: GET ?cart_id="""
+
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [AllowAny]
+
+    def get(self, request):
+        fields = ['subtotal', 'shipping_amount', 'tax_fee', 'service_fee', 'total']
+        sums = cart_lines(request).aggregate(**{f'sum_{name}': Sum(name) for name in fields})
+        return Response({name: f'{sums[f"sum_{name}"] or 0:.2f}' for name in fields})
