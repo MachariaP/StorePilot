@@ -143,3 +143,10 @@ Before going live, add rate limiting to the login endpoint.
 
 Tokens are in cookies readable by JavaScript, as in the course. HttpOnly cookies set by the server would be safer before launch.
 Success and error pop-ups come later in the course.
+
+## Lecture 25: Authenticated Axios Client
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Tokens read once when the client is created | Read before every request | Avoids sending a stale token |
+| New token read from `response.data.access` | `access` from the refreshed data | The video's path is empty at that point |
