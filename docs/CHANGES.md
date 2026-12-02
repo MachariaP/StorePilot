@@ -125,3 +125,9 @@ Before going live, add rate limiting to the login endpoint.
 |---|---|---|
 | `simple-zustand-devtools` package | Zustand's built-in `devtools` middleware, development only | One less dependency |
 | No frontend tests | Vitest added (`yarn test`) | Checks the logic before any screen exists |
+
+## Lecture 23: Axios Client
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Backend address written in the file | `VITE_API_URL`, defaulting to the local server | Deploying needs no code change |
