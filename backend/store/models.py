@@ -1,7 +1,9 @@
 from decimal import Decimal
 
-from django.core.validators import MinValueValidator
+from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
+from django.db.models.signals import post_delete, post_save
+from django.dispatch import receiver
 from shortuuid.django_fields import ShortUUIDField
 
 from backend.slugs import unique_slug
@@ -69,7 +71,8 @@ class Product(models.Model):
     status = models.CharField(max_length=100, choices=Status.choices, default=Status.PUBLISHED)
     featured = models.BooleanField(default=False)
     views = models.PositiveIntegerField(default=0)
-    rating = models.PositiveIntegerField(default=0)
+    # Average of approved reviews, kept current by the signal below
+    rating = models.DecimalField(max_digits=3, decimal_places=2, default=Decimal('0.00'), editable=False)
     vendor = models.ForeignKey(Vendor, on_delete=models.CASCADE)
     pid = ShortUUIDField(unique=True, length=10, max_length=20, alphabet='abcdefg12345')
     slug = models.SlugField(unique=True, max_length=500, blank=True)
@@ -80,6 +83,12 @@ class Product(models.Model):
 
     def __str__(self):
         return self.title
+
+    def update_rating(self):
+        average = Review.objects.filter(product=self, active=True).aggregate(value=models.Avg('rating'))['value']
+        self.rating = round(Decimal(average or 0), 2)
+        # update() writes only the rating, so a stale copy cannot overwrite other fields
+        Product.objects.filter(pk=self.pk).update(rating=self.rating)
 
     def save(self, *args, **kwargs):
         if not self.slug:
@@ -198,3 +207,94 @@ class CartOrderItem(Amounts):
 
     def __str__(self):
         return f'{self.product} ({self.oid})'
+
+
+class ProductFaq(models.Model):
+    user = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True)
+    product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name='faqs')
+    email = models.EmailField(null=True, blank=True)
+    question = models.CharField(max_length=1000)
+    answer = models.TextField(null=True, blank=True)
+    active = models.BooleanField(default=False)  # shown once approved
+    date = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = 'Product FAQ'
+        ordering = ['-date']
+
+    def __str__(self):
+        return self.question
+
+
+class Review(models.Model):
+    RATINGS = [(n, f'{n} star{"s" if n > 1 else ""}') for n in range(1, 6)]
+
+    user = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True)
+    product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name='reviews')
+    review = models.TextField()
+    reply = models.TextField(null=True, blank=True)
+    rating = models.IntegerField(choices=RATINGS, validators=[MinValueValidator(1), MaxValueValidator(5)])
+    active = models.BooleanField(default=False)  # counted once approved
+    date = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name_plural = 'Reviews and ratings'
+        ordering = ['-date']
+
+    def __str__(self):
+        return f'{self.product}: {self.rating}'
+
+    @property
+    def profile(self):
+        return getattr(self.user, 'profile', None)
+
+
+@receiver([post_save, post_delete], sender=Review)
+def update_product_rating(sender, instance, raw=False, **kwargs):
+    if not raw:
+        instance.product.update_rating()
+
+
+class Wishlist(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    product = models.ForeignKey(Product, on_delete=models.CASCADE)
+    date = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-date']
+        constraints = [models.UniqueConstraint(fields=['user', 'product'], name='one_wish_per_product')]
+
+    def __str__(self):
+        return str(self.product)
+
+
+class Notification(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE, null=True, blank=True)
+    vendor = models.ForeignKey(Vendor, on_delete=models.CASCADE, null=True, blank=True)
+    order = models.ForeignKey(CartOrder, on_delete=models.SET_NULL, null=True, blank=True)
+    order_item = models.ForeignKey(CartOrderItem, on_delete=models.SET_NULL, null=True, blank=True)
+    seen = models.BooleanField(default=False)
+    date = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-date']
+
+    def __str__(self):
+        return str(self.order) if self.order else 'Notification'
+
+
+class Coupon(models.Model):
+    vendor = models.ForeignKey(Vendor, on_delete=models.CASCADE)
+    used_by = models.ManyToManyField(User, blank=True)
+    code = models.CharField(max_length=1000)
+    discount = models.PositiveIntegerField(default=1, validators=[MinValueValidator(1), MaxValueValidator(100)],
+                                           help_text='Percent off')
+    active = models.BooleanField(default=True)
+    date = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-date']
+        constraints = [models.UniqueConstraint(fields=['vendor', 'code'], name='one_code_per_vendor')]
+
+    def __str__(self):
+        return self.code

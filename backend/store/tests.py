@@ -1,4 +1,5 @@
 from django.core.exceptions import ValidationError
+from django.db import IntegrityError
 from django.db.models import ProtectedError
 from django.test import TestCase
 
@@ -6,7 +7,7 @@ from userauths.models import User
 from userauths.serializers import MyTokenObtainPairSerializer
 from vendor.models import Vendor
 
-from .models import CartOrder, CartOrderItem, Category, Product, Size
+from .models import CartOrder, CartOrderItem, Category, Coupon, Product, Review, Size
 
 
 class CatalogTests(TestCase):
@@ -58,4 +59,32 @@ class CatalogTests(TestCase):
     def test_cart_and_order_admin_pages_load(self):
         self.client.force_login(User.objects.create_superuser(username='boss', email='boss@a.com'))
         for page in ('cart', 'cartorder', 'cartorderitem'):
+            self.assertEqual(self.client.get(f'/admin/store/{page}/add/').status_code, 200)
+
+    def test_rating_averages_approved_reviews_only(self):
+        product = Product.objects.create(title='Cup', vendor=self.vendor)
+
+        def rating():
+            product.refresh_from_db()
+            return float(product.rating)
+
+        Review.objects.create(product=product, review='ok', rating=4, active=True)
+        low = Review.objects.create(product=product, review='meh', rating=1)
+        self.assertEqual(rating(), 4.0)
+        low.active = True
+        low.save()
+        self.assertEqual(rating(), 2.5)
+        low.delete()
+        self.assertEqual(rating(), 4.0)
+
+    def test_coupons_are_limited_and_unique_per_shop(self):
+        Coupon.objects.create(vendor=self.vendor, code='SAVE')
+        with self.assertRaises(ValidationError):
+            Coupon(vendor=self.vendor, code='BIG', discount=101).full_clean()
+        with self.assertRaises(IntegrityError):
+            Coupon.objects.create(vendor=self.vendor, code='SAVE')
+
+    def test_feedback_admin_pages_load(self):
+        self.client.force_login(User.objects.create_superuser(username='boss', email='boss@a.com'))
+        for page in ('productfaq', 'review', 'wishlist', 'notification', 'coupon'):
             self.assertEqual(self.client.get(f'/admin/store/{page}/add/').status_code, 200)
