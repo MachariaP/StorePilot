@@ -12,7 +12,7 @@ export const LINKS = [
 export const ProfileBadge = ({ profile }) => (
   <div className="text-center mb-3">
     {profile.image && (
-      <img src={profile.image} alt="" width="96" height="96" className="rounded-circle d-block mx-auto mb-2"
+      <img src={profile.image} alt="" width="96" height="96" className="rounded-circle mb-2"
         style={{ objectFit: 'cover' }} onError={(event) => { event.currentTarget.hidden = true }} />
     )}
     <strong className="d-block">{profile.full_name}</strong>
