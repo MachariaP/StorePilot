@@ -190,3 +190,10 @@ The wrapper and private route are connected to pages in Section 9.
 | A separate state value per field | One form object | Less repetition |
 | Raw error data shown in an alert | Readable messages on the page | |
 | Number input for the mobile number | Telephone input | Keeps leading zeros and `+` |
+
+## Lecture 30: Logout and Landing Page
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Fixes a naming bug in `logout` on camera | Not present | |
+| Placeholder page says "Home page" or "Dashboard" | Shows the StorePilot name, or the signed-in username | |
