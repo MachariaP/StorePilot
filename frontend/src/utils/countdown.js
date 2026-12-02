@@ -1,3 +1,11 @@
+const deadlines = new WeakMap()
+
+// The moment a fetched sale ends on this device's clock, fixed the first time it is asked for
+export const deadline = (sale, now = Date.now()) => {
+  if (!deadlines.has(sale)) deadlines.set(sale, now + sale.seconds_left * 1000)
+  return deadlines.get(sale)
+}
+
 // "1d 02:03:04" style parts for a number of seconds, never below zero
 export const parts = (seconds) => {
   const left = Math.max(0, Math.floor(seconds))

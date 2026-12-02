@@ -112,10 +112,10 @@ body { background: #f2f2f3; }
 .banner-sale { background-image: linear-gradient(120deg, #5c0b1a, #b3122f 50%, #e8590f); }
 .banner-deals { background-image: linear-gradient(120deg, #123c33, #1d6b5b 55%, #b45300); }
 .banner-shop { background-image: linear-gradient(120deg, #7a2e00, #c25a00 60%, #e8770f); }
-.slide { min-height: 20rem; padding-bottom: 3rem !important; animation: slide-in .6s cubic-bezier(.2, .7, .2, 1) both; }
-.slide-copy { max-width: 24rem; }
-.offer-cards { display: flex; gap: .75rem; }
-.offer-card { position: relative; width: 8.5rem; background: #fff; color: var(--sp-ink); border-radius: .6rem; padding: .5rem; text-decoration: none; display: flex; flex-direction: column; gap: .2rem; animation: rise .6s cubic-bezier(.2, .7, .2, 1) both; transition: transform .2s; }
+.slide { min-height: 25rem; align-content: center; padding-bottom: 3rem !important; animation: slide-in .6s cubic-bezier(.2, .7, .2, 1) both; }
+.slide-copy { max-width: 17.5rem; }
+.offer-cards { display: flex; gap: .6rem; }
+.offer-card { position: relative; width: 6.6rem; background: #fff; color: var(--sp-ink); border-radius: .6rem; padding: .5rem; text-decoration: none; display: flex; flex-direction: column; gap: .2rem; animation: rise .6s cubic-bezier(.2, .7, .2, 1) both; transition: transform .2s; }
 .offer-card:hover { transform: translateY(-6px) rotate(-1deg); }
 .offer-card img { aspect-ratio: 1; object-fit: cover; width: 100%; border-radius: .4rem; }
 .offer-name { font-size: .8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

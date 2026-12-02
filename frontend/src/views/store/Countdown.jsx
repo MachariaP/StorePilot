@@ -1,15 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
-import { parts } from '../../utils/countdown'
+import { deadline, parts } from '../../utils/countdown'
 
 // Counts down from the server's figure against this device's own elapsed time
-const Countdown = ({ seconds, onEnd }) => {
-  const [left, setLeft] = useState(seconds)
+const Countdown = ({ sale, onEnd }) => {
+  const until = deadline(sale)
+  const [left, setLeft] = useState(() => Math.round((until - Date.now()) / 1000))
   const ended = useRef(onEnd)
   useEffect(() => {
     ended.current = onEnd
   }, [onEnd])
   useEffect(() => {
-    const until = Date.now() + seconds * 1000
     const timer = setInterval(() => {
       const rest = Math.round((until - Date.now()) / 1000)
       setLeft(rest)
@@ -19,7 +19,7 @@ const Countdown = ({ seconds, onEnd }) => {
       }
     }, 1000)
     return () => clearInterval(timer)
-  }, [seconds])
+  }, [until])
 
   const shown = parts(left)
   return (

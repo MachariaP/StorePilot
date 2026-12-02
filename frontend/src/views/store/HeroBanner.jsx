@@ -10,7 +10,7 @@ export const buildSlides = (sale, deals) => [
   ...(sale?.products?.length ? [{
     key: 'sale', tone: 'sale', kicker: 'Hot deals', title: `${sale.title}: ${sale.percent}% off`,
     text: 'Prices return to normal when the clock stops.', to: `/detail/${sale.products[0].slug}`, action: 'Grab the deal',
-    products: sale.products.slice(0, 3), seconds: sale.seconds_left,
+    products: sale.products.slice(0, 3), sale,
   }] : []),
   ...(deals.length ? [{
     key: 'deals', tone: 'deals', kicker: 'On offer now', title: `Save up to ${discount(deals[0])}%`,
@@ -53,14 +53,14 @@ const HeroBanner = ({ sale, deals, onSaleEnd }) => {
     <section className={`banner banner-${current.tone} h-100 position-relative overflow-hidden`} aria-roledescription="carousel"
       aria-label="Offers" onMouseEnter={() => setHeld(true)} onMouseLeave={() => setHeld(false)}
       onFocus={() => setHeld(true)} onBlur={() => setHeld(false)}>
-      <div className="slide d-flex flex-wrap align-items-center gap-4 p-4 p-lg-5" key={current.key}>
+      <div className="slide d-flex flex-wrap align-items-center gap-4 p-4" key={current.key}>
         <div className="slide-copy">
           <p className="text-uppercase fw-semibold mb-2">
             {current.key === 'sale' && <i className="fa-solid fa-fire flame me-2" aria-hidden="true" />}{current.kicker}
           </p>
           <h1 className="display-6 fw-bold">{current.title}</h1>
           <p className="mb-3">{current.text}</p>
-          {current.seconds > 0 && <Countdown seconds={current.seconds} onEnd={onSaleEnd} />}
+          {current.sale && <Countdown sale={current.sale} onEnd={onSaleEnd} />}
           <Link className="btn btn-light fw-bold px-4 mt-3 pulse" to={current.to}>{current.action}</Link>
         </div>
         {current.products.length > 0 && (

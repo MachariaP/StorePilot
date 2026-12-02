@@ -29,7 +29,7 @@ export const FlashSale = ({ sale, onEnd }) => {
     <section className="mb-3" aria-labelledby="flash">
       <div className="panel-head flash-head d-flex flex-wrap justify-content-between align-items-center gap-2">
         <h2 id="flash"><i className="fa-solid fa-fire flame me-2" aria-hidden="true" />{sale.title}</h2>
-        <div className="d-flex align-items-center gap-2"><span className="small">Ends in</span><Countdown seconds={sale.seconds_left} onEnd={onEnd} /></div>
+        <div className="d-flex align-items-center gap-2"><span className="small">Ends in</span><Countdown sale={sale} onEnd={onEnd} /></div>
       </div>
       <div className="panel rounded-top-0">
         <div className="deal-row">{sale.products.map((product) => <ProductCard key={product.id} product={product} />)}</div>
