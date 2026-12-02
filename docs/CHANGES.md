@@ -182,3 +182,11 @@ The wrapper and private route are connected to pages in Section 9.
 | CORS opened to every website | Only the frontend addresses (already set up) | Safer |
 | Older `package.json` pasted in, `simple-zustand-devtools` added | Current packages kept | They work together |
 | Vite starter styles commented out | Starter files removed, minimal styles | Templates come in Section 11 |
+
+## Lecture 29: Register Page
+
+| Video | StorePilot | Why |
+|---|---|---|
+| A separate state value per field | One form object | Less repetition |
+| Raw error data shown in an alert | Readable messages on the page | |
+| Number input for the mobile number | Telephone input | Keeps leading zeros and `+` |
