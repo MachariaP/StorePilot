@@ -30,3 +30,11 @@ class OrderTests(CustomerTestCase):
         for hidden in (draft, theirs):
             self.assertEqual(self.get(f'/api/v1/customer/orders/{hidden.oid}/').status_code, 404)
         self.assertEqual(self.client.get('/api/v1/customer/orders/').status_code, 401)
+
+
+class ProfileTests(CustomerTestCase):
+    def test_shows_my_own_profile_without_secrets(self):
+        response = self.get('/api/v1/user/profile/')
+        self.assertEqual(response.json()['user']['email'], 'c@a.com')
+        self.assertNotIn('password', response.content.decode())
+        self.assertEqual(self.client.get('/api/v1/user/profile/').status_code, 401)

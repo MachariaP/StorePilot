@@ -722,3 +722,9 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | Instructor's template, sidebar copied into each page | One Bootstrap layout with a menu, shared by the account pages | One place to change |
 | Each page wrapped separately for login | The whole `/customer` area requires login | A new page cannot be left open by mistake |
 | Placeholder dashboard at `/dashboard` | Replaced by `/customer/account` | |
+
+## Lecture 94: Profile API
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Any profile by user ID | Only your own, from the token | Profiles hold addresses and email |
