@@ -3,6 +3,7 @@ import useGet from '../../utils/useGet'
 
 export const LINKS = [
   ['account', 'Account', 'fa-user'],
+  ['orders', 'Orders', 'fa-bag-shopping'],
 ]
 
 export const ProfileBadge = ({ profile }) => (
