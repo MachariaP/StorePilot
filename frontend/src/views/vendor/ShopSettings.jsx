@@ -28,7 +28,7 @@ export const ShopForm = ({ shop, onSaved }) => {
   return (
     <form onSubmit={submit}>
       {!shop.active && <p className="alert alert-warning">Your shop is awaiting approval.</p>}
-      <p><Link to={`/shop/${shop.slug}`}>View your shop page</Link></p>
+      {shop.active && <p><Link to={`/shop/${shop.slug}`}>View your shop page</Link></p>}
       <label className="form-label w-100">Shop picture
         <input className="form-control mt-1" type="file" accept="image/png,image/jpeg,image/gif,image/webp"
           onChange={(event) => setImage(event.target.files[0] ?? null)} />
