@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { fetchCart } from '../../utils/cartApi'
 import CartLine from './CartLine'
 import CartSummary from './CartSummary'
+import ShippingForm from './ShippingForm'
 
 export const CartView = ({ lines, totals, onChange }) => {
   if (lines.length === 0) {
@@ -10,9 +11,12 @@ export const CartView = ({ lines, totals, onChange }) => {
   }
   return (
     <div className="row g-4">
-      <ul className="col-lg-8 list-group list-group-flush">
-        {lines.map((line) => <CartLine key={line.id} line={line} onChange={onChange} />)}
-      </ul>
+      <div className="col-lg-8">
+        <ul className="list-group list-group-flush">
+          {lines.map((line) => <CartLine key={line.id} line={line} onChange={onChange} />)}
+        </ul>
+        <ShippingForm />
+      </div>
       <div className="col-lg-4"><CartSummary totals={totals} /></div>
     </div>
   )
