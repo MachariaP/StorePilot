@@ -100,3 +100,9 @@ class PasswordChangeSerializer(serializers.Serializer):
         for token in OutstandingToken.objects.filter(user=user):
             BlacklistedToken.objects.get_or_create(token=token)
         return user
+
+
+def token_pair(user):
+    """Fresh login tokens, for when what they say about the user has changed."""
+    refresh = MyTokenObtainPairSerializer.get_token(user)
+    return {'refresh': str(refresh), 'access': str(refresh.access_token)}

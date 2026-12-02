@@ -8,6 +8,7 @@ import Logout from './views/auth/Logout'
 import Register from './views/auth/Register'
 import StoreFooter from './views/base/StoreFooter'
 import NotFound from './views/base/NotFound'
+import Sell from './views/Sell'
 import StoreHeader from './views/base/StoreHeader'
 import Account from './views/customer/Account'
 import Dashboard from './views/vendor/Dashboard'
@@ -50,6 +51,7 @@ function App() {
           <Route path="/detail/:slug" element={<ProductDetail />} />
           <Route path="/products" element={<Browse />} />
           <Route path="/category/:slug" element={<Browse />} />
+          <Route path="/sell" element={<Sell />} />
           <Route path="/search" element={<Search />} />
           <Route path="/shop/:slug" element={<Shop />} />
           <Route path="/cart" element={<Cart />} />
