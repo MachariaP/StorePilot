@@ -24,3 +24,12 @@ class ProductListAPIView(generics.ListAPIView):
 
     def get_queryset(self):
         return public_products()
+
+
+class ProductDetailAPIView(generics.RetrieveAPIView):
+    serializer_class = ProductSerializer
+    permission_classes = [AllowAny]
+    lookup_field = 'slug'
+
+    def get_queryset(self):
+        return public_products()
