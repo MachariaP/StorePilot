@@ -2,6 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { MemoryRouter } from 'react-router-dom'
 import { expect, test } from 'vitest'
 import { errorText } from '../../utils/errorText'
+import ForgotPassword from './ForgotPassword'
 import Login from './Login'
 import Register from './Register'
 
@@ -23,4 +24,9 @@ test('register page asks for every field the API needs', () => {
   for (const name of ['fullName', 'email', 'phone', 'password', 'password2']) {
     expect(html).toContain(`name="${name}"`)
   }
+})
+
+test('login links to the forgotten password page, which asks for an email', () => {
+  expect(render(<Login />)).toContain('href="/forgot-password"')
+  expect(render(<ForgotPassword />)).toContain('type="email"')
 })

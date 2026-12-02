@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Navigate } from 'react-router-dom'
+import { Link, Navigate } from 'react-router-dom'
 import { useAuthStore } from '../../store/auth'
 import { login } from '../../utils/auth'
 import { errorText } from '../../utils/errorText'
@@ -40,6 +40,7 @@ const Login = () => {
         {error && <p role="alert">{errorText(error)}</p>}
         <button type="submit" disabled={busy}>{busy ? 'Logging in…' : 'Log in'}</button>
       </form>
+      <p><Link to="/forgot-password">Forgot your password?</Link></p>
     </main>
   )
 }
