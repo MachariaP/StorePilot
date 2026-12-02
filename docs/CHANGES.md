@@ -278,3 +278,15 @@ Default pictures `vendor.jpg`, `category.jpg` and `product.jpg` still have to be
 | Order items deleted with their product or vendor | Deletion blocked while sales refer to them (disable instead) | Sales history must not vanish |
 | Only the order's buyer kept when a user is deleted (stated) | Buyer cleared, order kept | Matches the stated intent |
 | Extra admin setup left as an exercise | Columns, search, filters and order lines | |
+
+## Lecture 40: FAQs, Reviews, Wishlists, Notifications and Coupons
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Product rating stored as a whole number | Two decimals | An average of 4 and 5 stays 4.5 |
+| Rating recalculated when a review is saved | Also on delete, counting approved reviews only | Removed or unapproved reviews must not count |
+| Reviews' default approval not clear in the lecture | Hidden until approved, like FAQs | Prevents spam appearing at once |
+| Star value optional | Required, 1 to 5 | A review without a rating would skew the average |
+| No limits on wishlists or coupons | One wish per product, one code per shop, discount 1–100% | |
+| Address and cancelled-order models named in the intro | Not added | The lecture never builds them |
+| Admin setup left as an exercise | All registered with columns and filters | |
