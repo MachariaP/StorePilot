@@ -1,5 +1,7 @@
 from django.contrib.auth.models import AbstractUser
 from django.db import models
+from django.db.models.signals import post_save
+from django.dispatch import receiver
 from shortuuid.django_fields import ShortUUIDField
 
 
@@ -49,3 +51,13 @@ class Profile(models.Model):
         if not self.full_name:
             self.full_name = self.user.full_name
         super().save(*args, **kwargs)
+
+
+@receiver(post_save, sender=User)
+def create_or_save_user_profile(sender, instance, created, raw=False, **kwargs):
+    if raw:  # fixtures bring their own profiles
+        return
+    # get_or_create also repairs a user that somehow has no profile
+    profile, new = Profile.objects.get_or_create(user=instance)
+    if not new:
+        profile.save()
