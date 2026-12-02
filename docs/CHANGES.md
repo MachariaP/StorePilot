@@ -841,3 +841,10 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | Video | StorePilot | Why |
 |---|---|---|
 | Chart.js and its React wrapper | Plain HTML bars | No two new packages for two simple charts |
+
+## Lecture 111: Vendor Products, Orders and Revenue APIs
+
+| Video | StorePilot | Why |
+|---|---|---|
+| The whole order returned, including other shops' lines and the buyer's total | Only the shop's own lines and amounts, with delivery details | Vendors must not see each other's sales |
+| Order found by database number | By order ID, among the shop's paid orders | |
