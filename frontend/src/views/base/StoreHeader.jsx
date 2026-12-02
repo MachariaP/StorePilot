@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { useAuthStore } from '../../store/auth'
 import { useCurrencyStore } from '../../store/currency'
+import SearchBox from './SearchBox'
 
 const StoreHeader = () => {
   const loggedIn = useAuthStore((state) => state.isLoggedIn())
@@ -15,7 +16,7 @@ const StoreHeader = () => {
 
   return (
     <header>
-      <nav className="navbar navbar-expand-md navbar-dark bg-dark" aria-label="Main">
+      <nav className="navbar navbar-expand-lg navbar-dark bg-dark" aria-label="Main">
         <div className="container">
           <Link className="navbar-brand" to="/" onClick={close}>StorePilot</Link>
           <button type="button" className="navbar-toggler" aria-expanded={open} aria-controls="main-menu"
@@ -23,6 +24,7 @@ const StoreHeader = () => {
             <span className="navbar-toggler-icon" />
           </button>
           <div id="main-menu" className={`collapse navbar-collapse${open ? ' show' : ''}`}>
+            <SearchBox onSearch={close} />
             <ul className="navbar-nav ms-auto">
               {links.map(([to, label, icon]) => (
                 <li className="nav-item" key={to}>
@@ -32,7 +34,7 @@ const StoreHeader = () => {
                 </li>
               ))}
             </ul>
-            <select className="form-select form-select-sm w-auto ms-md-3 my-2 my-md-0" aria-label="Currency"
+            <select className="form-select form-select-sm w-auto ms-lg-3 my-2 my-lg-0" aria-label="Currency"
               value={currency} onChange={(e) => setCurrency(e.target.value)}>
               <option value="KES">KES (KSh)</option>
               <option value="USD">USD ($)</option>

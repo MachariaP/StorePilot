@@ -1,5 +1,5 @@
 import useGet from '../../utils/useGet'
-import ProductCard from './ProductCard'
+import ProductGrid from './ProductGrid'
 
 export const Categories = ({ categories }) => (
   <ul className="list-unstyled d-flex flex-wrap justify-content-center gap-4">
@@ -23,11 +23,7 @@ const Products = () => {
       {products.loading && <p role="status">Loading products…</p>}
       {products.error && <p role="alert" className="alert alert-danger">Could not load the products.</p>}
       {products.data?.length === 0 && <p>No products yet.</p>}
-      <div className="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
-        {products.data?.map((product) => (
-          <div className="col" key={product.id}><ProductCard product={product} /></div>
-        ))}
-      </div>
+      {products.data && <ProductGrid products={products.data} />}
       {categories.data?.length > 0 && (
         <section className="mt-5">
           <h2 className="h4 text-center mb-3">Categories</h2>
