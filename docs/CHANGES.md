@@ -437,3 +437,9 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | Video | StorePilot | Why |
 |---|---|---|
 | Template page with contact, shipping, coupon and checkout fields | Page and header link only; each part is added when it works | No fields or buttons that do nothing |
+
+## Lecture 58: Cart List API
+
+| Video | StorePilot | Why |
+|---|---|---|
+| New `cart-list/<cart_id>/<user_id>/` addresses | The existing `GET /api/v1/cart/?cart_id=` (lecture 46) | The user comes from the login token; a user ID in the address would let anyone read others' carts |
