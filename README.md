@@ -8,7 +8,7 @@ A multi-vendor online store with a Django REST backend and a React frontend. Wor
 - API registration, login and token refresh (JWT)
 - Interactive API documentation (Swagger)
 - Themed admin for managing users and profiles
-- React frontend scaffold (no store pages yet)
+- Frontend login logic: shared auth state, token renewal and protected routes (no screens yet)
 
 ## Requirements
 
@@ -43,11 +43,14 @@ Tests: `venv/bin/python manage.py test`
 cd frontend
 npx yarn@1 install
 npx yarn@1 dev
+npx yarn@1 test                   # frontend tests
 ```
+
+Run the backend alongside it. To use other addresses, see the `.env.example` files in `backend/` and `frontend/`.
 
 ## Before production
 
-`DEBUG` is still on, the login endpoint has no rate limit, and there is no server-side logout, and the API docs are public.
+`DEBUG` is still on, the login endpoint has no rate limit, and there is no server-side logout, the API docs are public, and login tokens are kept in cookies that scripts can read.
 
 ## Differences from the course
 

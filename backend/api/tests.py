@@ -41,3 +41,14 @@ class ApiDocsTests(TestCase):
         # swagger lists paths relative to the shared prefix
         paths = {schema['basePath'].rstrip('/') + path for path in schema['paths']}
         self.assertLessEqual({'/api/v1/user/register/', '/api/v1/user/token/'}, paths)
+
+
+class CorsTests(TestCase):
+    def test_only_the_frontend_origin_is_allowed(self):
+        def allowed(origin):
+            response = self.client.options('/api/v1/user/token/', HTTP_ORIGIN=origin,
+                                           HTTP_ACCESS_CONTROL_REQUEST_METHOD='POST')
+            return response.headers.get('access-control-allow-origin')
+
+        self.assertEqual(allowed('http://localhost:5173'), 'http://localhost:5173')
+        self.assertIsNone(allowed('https://evil.example'))
