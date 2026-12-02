@@ -58,3 +58,10 @@ No transcript appeared for this lecture, so the models were copied from video fr
 
 `default/default-user.jpg` still has to be added under `backend/media/`.
 **Existing local database:** delete `backend/db.sqlite3`, run `migrate`, then `createsuperuser` again.
+
+## Lecture 13: Signals
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Two signal handlers: create the profile, then save it | One handler using `get_or_create` | Saving a user without a profile cannot crash |
+| `user` changed to a `OneToOneField` after an error | Already one-to-one since lecture 12 | |
