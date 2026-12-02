@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useCartStore } from '../../store/cart'
 import { payWithMpesa } from '../../utils/mpesa'
 import { notify } from '../../utils/toast'
 
@@ -20,6 +21,7 @@ const MpesaForm = ({ orderId, mobile = '', onPaid }) => {
     setBusy(false)
     if (status === 'paid') {
       notify('Payment received')
+      useCartStore.getState().refresh() // paid items have left the cart
       return onPaid?.()
     }
     setMessage(error ?? OUTCOMES[status])

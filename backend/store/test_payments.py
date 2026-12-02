@@ -10,7 +10,7 @@ from rest_framework_simplejwt.tokens import RefreshToken
 from userauths.models import User
 from vendor.models import Vendor
 
-from .models import CartOrder, Coupon, Notification, Product
+from .models import Cart, CartOrder, Coupon, Notification, Product
 
 CART = 'p' * 32
 DETAILS = {'full_name': 'Ann', 'email': 'ann@a.com', 'mobile': '0700', 'address': '1 Road',
@@ -138,3 +138,15 @@ class StripeCheckoutTests(TestCase):
                 self.assertLogs('django', level='ERROR'), self.captureOnCommitCallbacks(execute=True):
             self.assertEqual(self.verify().json()['status'], 'paid')
         self.assertEqual((send.call_count, self.status()), (2, 'paid'))
+
+    def test_a_payment_takes_stock_and_empties_the_cart_once(self):
+        self.verify()
+        self.verify()
+        product = Product.objects.get()
+        self.assertEqual((product.stock_qty, product.in_stock, Cart.objects.count()), (4, True, 0))
+
+    def test_no_payment_starts_for_sold_out_goods(self):
+        Product.objects.update(stock_qty=0)
+        response = self.pay()
+        self.assertEqual(response.status_code, 400)
+        self.assertIn('left', response.content.decode())

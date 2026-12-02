@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
+import { useCartStore } from '../../store/cart'
 import useGet from '../../utils/useGet'
 import { verifyPayment } from '../../utils/verifyPayment'
 import { OrderView } from './Checkout'
@@ -20,6 +21,10 @@ export const SuccessView = ({ order }) => {
 }
 
 const PaidOrder = ({ orderId }) => {
+  const refreshCart = useCartStore((state) => state.refresh)
+  useEffect(() => {
+    refreshCart() // paid items have left the cart
+  }, [refreshCart])
   const order = useGet(`checkout/${encodeURIComponent(orderId)}/`, { auth: true })
 
   return (

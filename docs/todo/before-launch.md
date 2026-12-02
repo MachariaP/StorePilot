@@ -34,7 +34,8 @@ Work to finish before real customers or a buyer use StorePilot.
 
 ## Product
 
-- [ ] **Reduce stock when an order is paid;** nothing does yet, so the last item can be sold twice.
+- [x] **Reduce stock when an order is paid;** nothing does yet, so the last item can be sold twice.
+  Implemented: 2026-12-02, `fix/stock-and-cart`
 - [ ] **Confirm how coupons affect tax.** Tax and the service fee are charged on the price before the discount; check with an accountant.
 - [ ] **Decide who may review.** Any signed-in user can; limiting it to buyers of the product would cut fake reviews.
 - [ ] **Pay vendors.** Earnings are shown (goods and shipping less their coupons) but nothing pays them out; decide how, and who remits tax.
@@ -42,7 +43,8 @@ Work to finish before real customers or a buyer use StorePilot.
 - [ ] **Never load demo data on the live site;** `seed_demo` refuses while debug is off.
 - [ ] **Delete abandoned unpaid orders** after a while; they hold names, phone numbers and addresses.
 - [ ] **Add a Stripe webhook,** so a payment is recorded even if the buyer never returns to the site.
-- [ ] **Empty the cart after payment.**
+- [x] **Empty the cart after payment.**
+  Implemented: 2026-12-02, `fix/stock-and-cart`
 - [ ] **Confirm Stripe is available to your business** and charges in shillings; cards only for now.
 - [ ] **Finish checkout.** Card payment through Stripe is built but untested against Stripe itself: add a test key, pay with card 4242 4242 4242 4242 and confirm the order shows as paid. PayPal was replaced by M-Pesa.
 - [ ] **Choose a location service for production,** or drop the button: the free OpenStreetMap lookup has strict usage limits. Mention it in the privacy policy.
