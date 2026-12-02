@@ -1,7 +1,7 @@
 """The signed-in vendor's own shop. Which shop is always taken from the login, never from the address."""
 from datetime import timedelta
 
-from django.db.models import Count, F, Prefetch, Sum
+from django.db.models import Count, F, Prefetch, ProtectedError, Sum
 from django.db.models.functions import TruncMonth
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
@@ -90,11 +90,18 @@ class ProductListAPIView(MyShop, generics.ListCreateAPIView):
         return products.filter(status=status) if status else products
 
 
-class ProductDetailAPIView(MyShop, generics.RetrieveUpdateAPIView):
-    """Read or PATCH one of my products."""
+class ProductDetailAPIView(MyShop, generics.RetrieveUpdateDestroyAPIView):
+    """Read, PATCH or DELETE one of my products."""
 
     lookup_field = 'pid'
-    http_method_names = ['get', 'patch', 'head', 'options']
+    http_method_names = ['get', 'patch', 'delete', 'head', 'options']
+
+    def perform_destroy(self, product):
+        try:
+            product.delete()
+        except ProtectedError:  # sales records must survive
+            raise serializers.ValidationError(
+                {'product': 'This product has orders and cannot be deleted. Set its status to Disabled instead.'})
 
     def get_serializer_class(self):
         return ProductInputSerializer if self.request.method == 'PATCH' else ProductSerializer

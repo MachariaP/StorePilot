@@ -59,6 +59,7 @@ Until then, emails are printed in the Django server terminal.
 - [ ] In the admin, create a vendor for a test account, log in as it and open **My shop**.
 - [ ] After a real payment, the sale, earnings and notification appear for that vendor only.
 - [ ] Create, edit and delete a coupon; reply to a review; upload a shop picture.
+- [ ] Add a product with pictures, colours and sizes; edit it; delete it. Try publishing before and after approving the shop.
 
 ## Full journey in the browser
 

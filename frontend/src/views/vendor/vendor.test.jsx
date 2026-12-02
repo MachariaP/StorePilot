@@ -20,6 +20,7 @@ import { ShopHeader } from '../store/Shop'
 import ProductForm, { startingValues } from './ProductForm'
 import Rows from './Rows'
 
+
 // imports
 
 const render = (element) => renderToStaticMarkup(<MemoryRouter>{element}</MemoryRouter>)
@@ -124,4 +125,9 @@ test('a product can be edited, with its pictures offered for removal', () => {
   expect(render(<ProductTable products={[product]} />)).toContain('href="/vendor/products/p1/edit"')
   const html = render(<ProductForm product={product} />)
   for (const text of ['value="Mug"', 'value="XL"', '/g.png', 'Tick the pictures to remove']) expect(html).toContain(text)
+})
+
+test('a product can be deleted', () => {
+  const product = { id: 1, pid: 'p1', title: 'Mug', price: '1', stock_qty: 1, status: 'draft' }
+  expect(render(<ProductTable products={[product]} />)).toContain('aria-label="Delete Mug"')
 })
