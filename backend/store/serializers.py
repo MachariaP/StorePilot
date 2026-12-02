@@ -220,3 +220,11 @@ class ApplyCouponSerializer(serializers.Serializer):
 class VerifyPaymentSerializer(serializers.Serializer):
     order_id = serializers.CharField(max_length=22)
     session_id = serializers.CharField(max_length=1000)
+
+
+class MpesaSerializer(serializers.Serializer):
+    phone = serializers.RegexField(r'^(\+?254|0)[17]\d{8}$', error_messages={
+        'invalid': 'Enter a Safaricom number such as 0712345678.'})
+
+    def validate_phone(self, phone):
+        return '254' + phone[-9:]
