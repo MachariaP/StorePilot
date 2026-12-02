@@ -11,6 +11,7 @@ export const SuccessView = ({ order }) => {
       <div className={`alert ${paid ? 'alert-success' : 'alert-warning'}`} role="status">
         <h1 className="h4">{paid ? 'Thank you, your order is paid.' : 'This order is not paid yet.'}</h1>
         <p className="mb-0">Please keep your order ID: <strong>{order.oid}</strong></p>
+        {paid && <p className="mb-0">A summary is on its way to <strong>{order.email}</strong>.</p>}
       </div>
       <OrderView order={order} />
       <Link className="btn btn-secondary" to="/">Go home</Link>

@@ -625,3 +625,15 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | Notification function inside the views file | Its own module, called when an order is first marked paid | Reusable, and sent only once |
 | Database error on a missing vendor, fixed on camera with a migration | The model already allows an empty user or vendor | |
 | Notification model registered in the admin | Registered earlier | |
+
+## Lecture 81: Order Emails
+
+| Video | StorePilot | Why |
+|---|---|---|
+| `django-anymail` with Mailgun keys | Django's own email with SMTP settings in `.env` | Works with any provider, no new package |
+| Message built but not sent at first (fixed on camera) | Sent | |
+| Sent inside the payment request; a failure breaks it | Sent after the payment is saved; failures are logged | A mail problem cannot lose a payment |
+| One vendor email per line, with the whole order | One per vendor, with only their items and the delivery details | Vendors do not see each other's sales |
+| Instructor's email template | Own short HTML and text templates | |
+| New email field on vendors considered | The vendor's account email | Which the video also settles on |
+| Orders reset to pending in the admin to resend | Covered by tests | |

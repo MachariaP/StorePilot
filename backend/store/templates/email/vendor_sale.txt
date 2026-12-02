@@ -1,0 +1,13 @@
+{% autoescape off %}Hello {{ vendor.name }},
+
+You have a new sale. Order ID: {{ order.oid }}
+{% for item in items %}
+- {{ item.product.title }} x {{ item.qty }}{% if item.size %}, {{ item.size }}{% endif %}{% if item.color %}, {{ item.color }}{% endif %}: KSh {{ item.subtotal }}{% endfor %}
+
+Your goods: KSh {{ goods }}{% if discount %}
+Your coupon discount: -KSh {{ discount }}{% endif %}
+
+Deliver to:
+{{ order.full_name }}, {{ order.mobile }}
+{{ order.address }}, {{ order.city }}, {{ order.state }}, {{ order.country }}
+{% endautoescape %}

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<body style="font-family: sans-serif; color: #212529;">
+  <h1 style="font-size: 20px;">You have a new sale, {{ vendor.name }}</h1>
+  <p>Order ID: <strong>{{ order.oid }}</strong></p>
+  <table cellpadding="6" style="border-collapse: collapse;">
+    <tr><th align="left">Item</th><th align="right">Quantity</th><th align="right">Subtotal</th></tr>
+    {% for item in items %}
+    <tr><td>{{ item.product.title }}{% if item.size %}, {{ item.size }}{% endif %}{% if item.color %}, {{ item.color }}{% endif %}</td><td align="right">{{ item.qty }}</td><td align="right">KSh {{ item.subtotal }}</td></tr>
+    {% endfor %}
+    <tr><th colspan="2" align="left">Your goods</th><th align="right">KSh {{ goods }}</th></tr>
+    {% if discount %}<tr><td colspan="2">Your coupon discount</td><td align="right">-KSh {{ discount }}</td></tr>{% endif %}
+  </table>
+  <h2 style="font-size: 16px;">Deliver to</h2>
+  <p>{{ order.full_name }}, {{ order.mobile }}<br>{{ order.address }}, {{ order.city }}, {{ order.state }}, {{ order.country }}</p>
+</body>
+</html>

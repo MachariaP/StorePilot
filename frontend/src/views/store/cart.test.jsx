@@ -50,6 +50,7 @@ test('checkout shows the items, delivery details and totals', () => {
 
 test('success page only thanks for orders that are paid', () => {
   const order = { ...totals, oid: 'abc123', items: [], payment_status: 'paid' }
+  expect(render(<SuccessView order={{ ...order, email: 'ann@a.com' }} />)).toContain('ann@a.com')
   expect(render(<SuccessView order={order} />)).toContain('your order is paid')
   expect(render(<SuccessView order={{ ...order, payment_status: 'pending' }} />)).toContain('not paid yet')
 })
