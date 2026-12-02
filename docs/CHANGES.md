@@ -917,3 +917,9 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | Video | StorePilot | Why |
 |---|---|---|
 | Deleted on one click | Asks first | A slip cannot remove a coupon |
+
+## Lecture 122: Creating Coupons
+
+| Video | StorePilot | Why |
+|---|---|---|
+| A pop-up window with the form | The form above the list | |

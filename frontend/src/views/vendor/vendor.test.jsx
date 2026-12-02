@@ -12,6 +12,7 @@ import { EarningsView } from './Earnings'
 import { ReviewReply } from './Reviews'
 import { CouponTable } from './Coupons'
 
+import CouponForm from './CouponForm'
 // imports
 
 const render = (element) => renderToStaticMarkup(<MemoryRouter>{element}</MemoryRouter>)
@@ -68,4 +69,9 @@ test('lists and counts coupons', () => {
 
 test('each coupon can be deleted', () => {
   expect(render(<CouponTable coupons={[coupon]} />)).toContain('aria-label="Delete TEN"')
+})
+
+test('the coupon form limits the discount', () => {
+  const html = render(<CouponForm />)
+  for (const text of ['name="code"', 'max="100"', 'type="checkbox"']) expect(html).toContain(text)
 })

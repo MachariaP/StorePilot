@@ -4,6 +4,7 @@ import { notify } from '../../utils/toast'
 import useGet from '../../utils/useGet'
 import Loaded from '../Loaded'
 import StatCards from '../StatCards'
+import CouponForm from './CouponForm'
 
 export const CouponTable = ({ coupons, onDelete }) => (
   <>
@@ -48,6 +49,8 @@ const Coupons = () => {
   return (
     <>
       <h1 className="h3 mb-3">Coupons</h1>
+      <h2 className="h6">New coupon</h2>
+      <CouponForm onSaved={coupons.reload} />
       {error && <p role="alert" className="alert alert-danger">{error}</p>}
       <Loaded result={coupons} what="your coupons">{(data) => <CouponTable coupons={data} onDelete={remove} />}</Loaded>
     </>
