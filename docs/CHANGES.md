@@ -443,3 +443,10 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | Video | StorePilot | Why |
 |---|---|---|
 | New `cart-list/<cart_id>/<user_id>/` addresses | The existing `GET /api/v1/cart/?cart_id=` (lecture 46) | The user comes from the login token; a user ID in the address would let anyone read others' carts |
+
+## Lecture 59: Cart Items
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Hides "No size" and "no color" placeholders | Size and colour shown only when set | |
+| Blank page while loading or on failure | Loading, error and empty messages | |
