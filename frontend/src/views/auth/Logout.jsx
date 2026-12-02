@@ -1,11 +1,13 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { logout } from '../../utils/auth'
+import { notify } from '../../utils/toast'
 import { AuthPage } from './AuthLayout'
 
 const Logout = () => {
   useEffect(() => {
     logout()
+    notify('Logged out')
   }, [])
 
   return (

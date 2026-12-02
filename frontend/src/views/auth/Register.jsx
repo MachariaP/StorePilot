@@ -3,6 +3,7 @@ import { Link, Navigate } from 'react-router-dom'
 import { useAuthStore } from '../../store/auth'
 import { register } from '../../utils/auth'
 import { errorText } from '../../utils/errorText'
+import { notify } from '../../utils/toast'
 import { AuthPage, SubmitButton } from './AuthLayout'
 
 const EMPTY = { fullName: '', email: '', phone: '', password: '', password2: '' }
@@ -23,6 +24,7 @@ const Register = () => {
     setBusy(true)
     setError(null)
     const result = await register(form.fullName, form.email, form.phone, form.password, form.password2)
+    if (!result.error) notify('Account created')
     setError(result.error)
     setBusy(false)
   }

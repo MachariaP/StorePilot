@@ -3,6 +3,7 @@ import { Link, Navigate, useLocation } from 'react-router-dom'
 import { useAuthStore } from '../../store/auth'
 import { login } from '../../utils/auth'
 import { errorText } from '../../utils/errorText'
+import { notify } from '../../utils/toast'
 import { AuthPage, SubmitButton } from './AuthLayout'
 
 const Login = () => {
@@ -20,6 +21,7 @@ const Login = () => {
     setBusy(true)
     setError(null)
     const result = await login(email, password)
+    if (!result.error) notify('Logged in')
     setError(result.error)
     setBusy(false)
   }

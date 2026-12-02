@@ -1,17 +1,20 @@
 import { useState } from 'react'
 import { useCountryStore } from '../../store/country'
 import { addToCart } from '../../utils/addToCart'
+import { notify } from '../../utils/toast'
 
 const AddToCart = ({ product, choice }) => {
   const country = useCountryStore((state) => state.country)
-  const [result, setResult] = useState({})
+  const [error, setError] = useState(null)
   const [busy, setBusy] = useState(false)
 
   const add = async (event) => {
     event.preventDefault()
     setBusy(true)
-    setResult({})
-    setResult(await addToCart(product.id, choice, country))
+    setError(null)
+    const result = await addToCart(product.id, choice, country)
+    if (result.error) setError(result.error)
+    else notify(result.message)
     setBusy(false)
   }
 
@@ -24,9 +27,7 @@ const AddToCart = ({ product, choice }) => {
           <><i className="fa-solid fa-cart-plus me-2" aria-hidden="true" />{product.in_stock ? 'Add to cart' : 'Out of stock'}</>
         )}
       </button>
-      <p role="status" className={`small mt-2 mb-0 ${result.error ? 'text-danger' : 'text-success'}`}>
-        {result.error ?? result.message}
-      </p>
+      {error && <p role="alert" className="small mt-2 mb-0 text-danger">{error}</p>}
     </div>
   )
 }
