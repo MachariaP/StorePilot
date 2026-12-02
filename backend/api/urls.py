@@ -42,6 +42,8 @@ urlpatterns = [
     path('vendor/reviews/<int:pk>/', vendor_views.ReviewDetailAPIView.as_view()),
     path('vendor/coupons/', vendor_views.CouponListAPIView.as_view()),
     path('vendor/coupons/<int:pk>/', vendor_views.CouponDetailAPIView.as_view()),
+    path('vendor/notifications/', vendor_views.NotificationListAPIView.as_view()),
+    path('vendor/notifications/<int:pk>/seen/', vendor_views.NotificationSeenAPIView.as_view()),
     path('orders/', store_views.CreateOrderAPIView.as_view()),
     path('category/', store_views.CategoryListAPIView.as_view()),
     path('products/', store_views.ProductListAPIView.as_view()),

@@ -1,7 +1,7 @@
 from django.test import TestCase
 from rest_framework_simplejwt.tokens import RefreshToken
 
-from store.models import CartOrder, CartOrderItem, Coupon, Product, Review
+from store.models import CartOrder, CartOrderItem, Coupon, Notification, Product, Review
 from userauths.models import User
 
 from .models import Vendor
@@ -94,3 +94,15 @@ class CouponTests(VendorTestCase):
         self.assertEqual(self.send('patch', url, {'code': 'TEN', 'active': False}).status_code, 200)
         self.assertEqual(self.send('delete', url, user=self.rival).status_code, 404)
         self.assertEqual(self.send('delete', url).status_code, 204)
+
+
+class NotificationTests(VendorTestCase):
+    def test_summary_and_marking_as_read(self):
+        note = Notification.objects.create(vendor=self.shop, order=self.order, order_item=self.line)
+        Notification.objects.create(vendor=self.other)
+        data = self.get('vendor/notifications/').json()
+        self.assertEqual((data['total'], data['unread'], data['notifications'][0]['item']), (1, 1, 'Mug'))
+        url = f'vendor/notifications/{note.id}/seen/'
+        self.assertEqual(self.send('post', url, user=self.rival).status_code, 404)
+        self.assertEqual(self.send('post', url).status_code, 200)
+        self.assertEqual(self.get('vendor/notifications/').json()['read'], 1)

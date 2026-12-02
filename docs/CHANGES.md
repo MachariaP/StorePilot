@@ -864,3 +864,10 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | Vendor ID sent by the page | From the login; only your own coupons | Anyone could create or delete coupons for any shop |
 | No checks on a new coupon | 1 to 100 percent, and no repeated code in a shop | |
 | Separate statistics endpoint | The page counts the list it already has | Less code |
+
+## Lecture 114: Vendor Notification APIs
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Separate unread, read and summary endpoints | One answer with the counts and the unread list | Less code |
+| Marked as read with a GET request, any shop's | A POST, only your own | |
