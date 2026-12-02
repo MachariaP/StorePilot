@@ -998,3 +998,9 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 |---|---|---|
 | Deleted on one click | Asks first | |
 | Sold products deleted too | Refused, with the advice to disable them | Order records must survive |
+
+## Lecture 134: Pushing to GitHub
+
+| Video | StorePilot | Why |
+|---|---|---|
+| First push made in this lecture, static files removed later | The code has been on GitHub from the start, with ignored files kept out | |
