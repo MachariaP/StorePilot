@@ -40,3 +40,10 @@ class StatsTests(VendorTestCase):
     def test_needs_a_shop(self):
         self.assertEqual(self.get('vendor/stats/', self.shopper).status_code, 403)
         self.assertEqual(self.client.get('/api/v1/vendor/stats/').status_code, 401)
+
+
+class ChartTests(VendorTestCase):
+    def test_monthly_counts(self):
+        data = self.get('vendor/charts/').json()
+        month = self.line.date.strftime('%Y-%m')
+        self.assertEqual(data, {'orders': [{'month': month, 'count': 1}], 'products': [{'month': month, 'count': 1}]})

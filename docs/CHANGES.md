@@ -827,3 +827,11 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | Video | StorePilot | Why |
 |---|---|---|
 | Each figure fetched into its own state | One request, shared loading and error handling | |
+
+## Lecture 109: Chart APIs
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Two function views with the vendor ID | One request for both series | |
+| Grouped by month number | Grouped by year and month | Different years would be added together |
+| All orders counted | Paid sales only | |
