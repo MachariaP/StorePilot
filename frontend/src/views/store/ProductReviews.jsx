@@ -1,5 +1,6 @@
 import dayjs from 'dayjs'
 import useGet from '../../utils/useGet'
+import ReviewForm from './ReviewForm'
 
 export const ReviewList = ({ reviews }) => {
   if (reviews.length === 0) return <p className="text-secondary">No reviews yet.</p>
@@ -31,6 +32,7 @@ const ProductReviews = ({ productId }) => {
   return (
     <section className="mt-4" aria-labelledby="reviews">
       <h2 className="h5" id="reviews">Reviews</h2>
+      <ReviewForm productId={productId} />
       {reviews.loading && <p role="status">Loading reviews…</p>}
       {reviews.error && <p role="alert" className="alert alert-danger">Could not load the reviews.</p>}
       {reviews.data && <ReviewList reviews={reviews.data} />}
