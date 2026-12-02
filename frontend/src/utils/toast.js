@@ -9,4 +9,4 @@ const Toast = Swal.mixin({
 })
 
 // A short pop-up confirming something worked. Errors stay on the page, next to what caused them.
-export const notify = (title) => Toast.fire({ icon: 'success', title })
+export const notify = (title, icon = 'success') => Toast.fire({ icon, title })

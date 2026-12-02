@@ -38,4 +38,10 @@ test('checkout shows the items, delivery details and totals', () => {
   for (const text of ['Red Mug', 'Ann', 'Nairobi', 'Order summary', '118.40', 'Payment is not available yet']) {
     expect(html).toContain(text)
   }
+  expect(html).toContain('Coupon code')
+  expect(html).not.toContain('Discount')
+  const discounted = render(<OrderView order={{ ...order, saved: '9.00' }} />)
+  expect(discounted).toContain('Discount')
+  expect(discounted).toContain('9.00')
+  expect(render(<OrderView order={{ ...order, payment_status: 'paid' }} />)).not.toContain('Coupon code')
 })

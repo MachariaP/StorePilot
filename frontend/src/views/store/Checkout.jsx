@@ -3,13 +3,14 @@ import { useCurrencyStore } from '../../store/currency'
 import { money } from '../../utils/money'
 import useGet from '../../utils/useGet'
 import CartSummary from './CartSummary'
+import CouponForm from './CouponForm'
 
 const DETAILS = [
   ['full_name', 'Full name'], ['email', 'Email'], ['mobile', 'Mobile number'],
   ['address', 'Address'], ['city', 'City or town'], ['state', 'County or state'], ['country', 'Country'],
 ]
 
-export const OrderView = ({ order }) => {
+export const OrderView = ({ order, onChange }) => {
   const currency = useCurrencyStore((state) => state.currency)
   return (
     <div className="row g-4">
@@ -39,6 +40,7 @@ export const OrderView = ({ order }) => {
       </div>
       <div className="col-lg-4">
         <CartSummary totals={order} title="Order summary" />
+        {order.payment_status === 'pending' && <CouponForm orderId={order.oid} onApplied={onChange} />}
         <p className="alert alert-info mt-3">
           {order.payment_status === 'paid' ? 'This order is paid.' : 'Payment is not available yet.'}
         </p>
@@ -63,7 +65,7 @@ const Checkout = () => {
             : 'Could not load your order.'}
         </p>
       )}
-      {order.data && <OrderView order={order.data} />}
+      {order.data && <OrderView order={order.data} onChange={order.reload} />}
     </main>
   )
 }

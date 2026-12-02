@@ -1,10 +1,12 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import apiInstance from './axios'
 import createClient from './useAxios'
 
 // Fetches an API path and reports loading, data or error; `auth` sends the login token
 const useGet = (path, { auth = false } = {}) => {
   const [result, setResult] = useState({ path: null })
+  const [version, setVersion] = useState(0)
+  const reload = useCallback(() => setVersion((old) => old + 1), [])
 
   useEffect(() => {
     let current = true // ignore answers that arrive after the page has moved on
@@ -16,9 +18,9 @@ const useGet = (path, { auth = false } = {}) => {
     return () => {
       current = false
     }
-  }, [path, auth])
+  }, [path, auth, version])
 
-  return result.path === path ? result : { loading: true }
+  return result.path === path ? { ...result, reload } : { loading: true, reload }
 }
 
 export default useGet
