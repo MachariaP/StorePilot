@@ -73,7 +73,7 @@ Run the backend in one terminal and the frontend in another, then open <http://l
 
 ## Before launch
 
-StorePilot is not ready for production. See the checklist in [docs/todo/before-launch.md](docs/todo/before-launch.md).
+StorePilot is not ready for production. See the checklist in [docs/todo/before-launch.md](docs/todo/before-launch.md), and the settings and manual tests still open in [docs/todo/setup-and-testing.md](docs/todo/setup-and-testing.md).
 
 ## Differences from the course
 
