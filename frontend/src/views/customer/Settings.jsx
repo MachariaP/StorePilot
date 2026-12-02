@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useOutletContext } from 'react-router-dom'
 import { notify } from '../../utils/toast'
 import { updateProfile } from '../../utils/updateProfile'
+import PasswordForm from './PasswordForm'
 import Preview from '../Preview'
 
 const FIELDS = [
@@ -60,6 +61,7 @@ const Settings = () => {
       <h1 className="h3 mb-3">Settings</h1>
       {profile.loading && <p role="status">Loading your profile…</p>}
       {profile.data && <SettingsForm profile={profile.data} onSaved={profile.reload} />}
+      <PasswordForm />
     </>
   )
 }
