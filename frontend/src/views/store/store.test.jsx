@@ -3,6 +3,7 @@ import { MemoryRouter } from 'react-router-dom'
 import { expect, test } from 'vitest'
 import ProductCard from './ProductCard'
 import { ProductView } from './ProductDetail'
+import { ReviewList } from './ProductReviews'
 
 const product = {
   id: 1, slug: 'red-mug', title: 'Red Mug', image: '/mug.png', price: '20.00', old_price: '35.00',
@@ -37,4 +38,11 @@ test('product page shows pictures, specifications, sizes and colours', () => {
   expect(html).toContain('name="qty"')
   expect(html).toContain('name="size-1"')
   expect(html).toContain('Out of stock</button>')
+})
+
+test('reviews show the writer, stars and text safely', () => {
+  const html = render(<ReviewList reviews={[{ id: 1, rating: 4, review: '<b>Nice</b>', date: '2026-12-02T10:00:00Z', profile: { full_name: 'Ann' } }]} />)
+  for (const text of ['Ann', '4 out of 5 stars', '★★★★☆', '2 December 2026']) expect(html).toContain(text)
+  expect(html).not.toContain('<b>Nice')
+  expect(render(<ReviewList reviews={[]} />)).toContain('No reviews yet')
 })

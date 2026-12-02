@@ -5,6 +5,7 @@ import AddToCart from './AddToCart'
 import DeliveryCountry from './DeliveryCountry'
 import { Price } from './ProductCard'
 import ProductOptions from './ProductOptions'
+import ProductReviews from './ProductReviews'
 
 export const ProductView = ({ product }) => {
   const [choice, setChoice] = useState({ size: '', color: '', qty: 1 })
@@ -68,7 +69,12 @@ const ProductDetail = () => {
           {product.error.response?.status === 404 ? 'This product is not available.' : 'Could not load the product.'}
         </p>
       )}
-      {product.data && <ProductView key={product.data.id} product={product.data} />}
+      {product.data && (
+        <>
+          <ProductView key={product.data.id} product={product.data} />
+          <ProductReviews key={`reviews-${product.data.id}`} productId={product.data.id} />
+        </>
+      )}
     </main>
   )
 }
