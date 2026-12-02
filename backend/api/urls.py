@@ -4,6 +4,7 @@ from rest_framework_simplejwt.views import TokenRefreshView
 from customer import views as customer_views
 from store import views as store_views
 from userauths import views as userauths_views
+from vendor import views as vendor_views
 
 urlpatterns = [
     path('user/password-change/', userauths_views.PasswordChangeView.as_view()),
@@ -30,6 +31,7 @@ urlpatterns = [
     path('customer/wishlist/', customer_views.WishlistAPIView.as_view()),
     path('customer/notifications/', customer_views.NotificationListAPIView.as_view()),
     path('customer/notifications/<int:pk>/seen/', customer_views.NotificationSeenAPIView.as_view()),
+    path('vendor/stats/', vendor_views.StatsAPIView.as_view()),
     path('orders/', store_views.CreateOrderAPIView.as_view()),
     path('category/', store_views.CategoryListAPIView.as_view()),
     path('products/', store_views.ProductListAPIView.as_view()),
