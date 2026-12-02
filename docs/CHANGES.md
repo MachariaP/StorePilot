@@ -72,3 +72,10 @@ No transcript appeared for this lecture, so the models were copied from video fr
 |---|---|---|
 | User admin built on `ModelAdmin` | Built on Django's `UserAdmin` | `ModelAdmin` would store passwords typed in the admin as plain text |
 | Search and date filter | Search by name or email, filter by join date and status | |
+
+## Lecture 15: User and Profile Serializers
+
+| Video | StorePilot | Why |
+|---|---|---|
+| User serializer returns all fields | Only id, email, username, full name and phone | All fields would expose password hashes and permission flags |
+| `to_representation` override to nest the user | Read-only nested `UserSerializer` | Same output, less code |
