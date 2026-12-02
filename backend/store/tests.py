@@ -1,11 +1,12 @@
 from django.core.exceptions import ValidationError
+from django.db.models import ProtectedError
 from django.test import TestCase
 
 from userauths.models import User
 from userauths.serializers import MyTokenObtainPairSerializer
 from vendor.models import Vendor
 
-from .models import Category, Product, Size
+from .models import CartOrder, CartOrderItem, Category, Product, Size
 
 
 class CatalogTests(TestCase):
@@ -42,3 +43,19 @@ class CatalogTests(TestCase):
         response = self.client.get(f'/admin/store/product/{product.id}/change/')
         for prefix in ('gallery', 'specifications', 'sizes', 'colors'):
             self.assertContains(response, f'{prefix}-TOTAL_FORMS')
+
+    def test_sales_records_survive_deletions(self):
+        buyer = User.objects.create_user(username='buy', email='buy@a.com')
+        product = Product.objects.create(title='Hat', vendor=self.vendor)
+        order = CartOrder.objects.create(buyer=buyer)
+        CartOrderItem.objects.create(order=order, product=product, vendor=self.vendor)
+        buyer.delete()
+        order.refresh_from_db()
+        self.assertIsNone(order.buyer)
+        with self.assertRaises(ProtectedError):
+            product.delete()
+
+    def test_cart_and_order_admin_pages_load(self):
+        self.client.force_login(User.objects.create_superuser(username='boss', email='boss@a.com'))
+        for page in ('cart', 'cartorder', 'cartorderitem'):
+            self.assertEqual(self.client.get(f'/admin/store/{page}/add/').status_code, 200)
