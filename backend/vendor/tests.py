@@ -237,3 +237,15 @@ class ProductOrderCountTests(VendorTestCase):
         self.assertEqual(self.get('vendor/products/').json()[0]['orders'], 1)
         CartOrder.objects.update(payment_status='pending')
         self.assertEqual(self.get('vendor/products/').json()[0]['orders'], 0)
+
+
+class ShopRegisterTests(VendorTestCase):
+    def test_a_user_asks_for_one_shop_which_starts_unapproved(self):
+        response = self.send('post', 'vendor/register/', {'name': 'Fresh', 'active': True}, self.shopper)
+        self.assertEqual(response.status_code, 201)
+        shop = Vendor.objects.get(user=self.shopper)
+        self.assertFalse(shop.active)
+        claims = RefreshToken(response.json()['refresh'])
+        self.assertEqual(claims['vendor_id'], shop.id)
+        self.assertEqual(self.send('post', 'vendor/register/', {'name': 'Again'}, self.shopper).status_code, 400)
+        self.assertEqual(self.client.post('/api/v1/vendor/register/', {'name': 'x'}).status_code, 401)

@@ -13,6 +13,7 @@ from rest_framework_simplejwt.authentication import JWTAuthentication
 from store.models import CartOrder, CartOrderItem, Coupon, Notification, Product, Review
 from store.serializers import ProductSerializer, VendorSerializer
 from store.views import public_products
+from userauths.serializers import token_pair
 
 from .delivery import update_delivery
 from .models import Vendor
@@ -241,3 +242,20 @@ class ShopProductsAPIView(generics.ListAPIView):
 
     def get_queryset(self):
         return public_products().filter(vendor=get_object_or_404(Vendor, slug=self.kwargs['slug'], active=True))
+
+
+class ShopRegisterAPIView(generics.GenericAPIView):
+    """Ask to open a shop. It sells nothing until the platform approves it."""
+
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
+    serializer_class = ShopSerializer
+
+    def post(self, request):
+        if Vendor.objects.filter(user=request.user).exists():
+            raise serializers.ValidationError({'detail': 'You already have a shop.'})
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        serializer.save(user=request.user)
+        return Response({'message': 'Your shop was created and is waiting for approval.', **token_pair(request.user)},
+                        status=201)

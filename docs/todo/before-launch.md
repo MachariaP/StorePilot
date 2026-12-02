@@ -85,3 +85,4 @@ Work to finish before real customers or a buyer use StorePilot.
 - [ ] **Confirm resale rights** with the course instructor in writing, and check the licenses of any templates and libraries.
 - [ ] **Write your own terms of service and privacy policy.**
 - [ ] **Confirm payment options for your market.** M-Pesa and Stripe cards are built.
+- [ ] **Tell shop owners when they are approved,** and tell yourself when a shop is waiting; neither sends email yet.
