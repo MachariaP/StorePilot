@@ -39,6 +39,7 @@ Work to finish before real customers or a buyer use StorePilot.
 - [ ] **Decide who may review.** Any signed-in user can; limiting it to buyers of the product would cut fake reviews.
 - [ ] **Pay vendors.** Earnings are shown (goods and shipping less their coupons) but nothing pays them out; decide how, and who remits tax.
 - [ ] **Let vendors mark orders as fulfilled;** only the admin can today.
+- [ ] **Never load demo data on the live site;** `seed_demo` refuses while debug is off.
 - [ ] **Delete abandoned unpaid orders** after a while; they hold names, phone numbers and addresses.
 - [ ] **Add a Stripe webhook,** so a payment is recorded even if the buyer never returns to the site.
 - [ ] **Empty the cart after payment.**
