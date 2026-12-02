@@ -5,7 +5,7 @@ from userauths.models import User
 from userauths.serializers import MyTokenObtainPairSerializer
 from vendor.models import Vendor
 
-from .models import Category, Product
+from .models import Category, Product, Size
 
 
 class CatalogTests(TestCase):
@@ -34,3 +34,11 @@ class CatalogTests(TestCase):
         for page in ('store/category', 'store/product', 'vendor/vendor'):
             self.assertEqual(self.client.get(f'/admin/{page}/add/').status_code, 200)
         self.assertEqual(MyTokenObtainPairSerializer.get_token(self.user)['vendor_id'], self.vendor.id)
+
+    def test_product_page_edits_its_images_specs_sizes_and_colours(self):
+        product = Product.objects.create(title='Shirt', vendor=self.vendor)
+        Size.objects.create(product=product, name='XL', price=25)
+        self.client.force_login(User.objects.create_superuser(username='boss', email='boss@a.com'))
+        response = self.client.get(f'/admin/store/product/{product.id}/change/')
+        for prefix in ('gallery', 'specifications', 'sizes', 'colors'):
+            self.assertContains(response, f'{prefix}-TOTAL_FORMS')
