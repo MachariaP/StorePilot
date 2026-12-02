@@ -30,7 +30,7 @@ Work to finish before real customers or a buyer use StorePilot.
 
 - [ ] **Reduce stock when an order is paid;** nothing does yet, so the last item can be sold twice.
 - [ ] **Delete abandoned unpaid orders** after a while; they hold names, phone numbers and addresses.
-- [ ] **Finish checkout.** Orders can be created but not yet reviewed or paid.
+- [ ] **Finish checkout.** Orders can be created and reviewed but not yet paid.
 - [ ] **Choose a location service for production,** or drop the button: the free OpenStreetMap lookup has strict usage limits. Mention it in the privacy policy.
 - [ ] **Decide the service fee** (default 10% of the subtotal, `SERVICE_FEE_PERCENT`) and tell buyers about it.
 - [ ] **Enter correct tax rates** (for example Kenyan VAT; confirm the rate with an accountant). Countries without a rate pay no tax.

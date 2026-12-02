@@ -1,11 +1,69 @@
-import { useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
+import { useCurrencyStore } from '../../store/currency'
+import { money } from '../../utils/money'
+import useGet from '../../utils/useGet'
+import CartSummary from './CartSummary'
+
+const DETAILS = [
+  ['full_name', 'Full name'], ['email', 'Email'], ['mobile', 'Mobile number'],
+  ['address', 'Address'], ['city', 'City or town'], ['state', 'County or state'], ['country', 'Country'],
+]
+
+export const OrderView = ({ order }) => {
+  const currency = useCurrencyStore((state) => state.currency)
+  return (
+    <div className="row g-4">
+      <div className="col-lg-8">
+        <h2 className="h5">Items</h2>
+        <ul className="list-group mb-4">
+          {order.items.map((item) => (
+            <li className="list-group-item d-flex justify-content-between gap-3" key={item.id}>
+              <div>
+                <div>{item.product.title} × {item.qty}</div>
+                <div className="small text-secondary">{[item.size, item.color].filter(Boolean).join(', ')}</div>
+              </div>
+              <strong>{money(item.subtotal, currency)}</strong>
+            </li>
+          ))}
+        </ul>
+        <h2 className="h5">Delivery details</h2>
+        <dl className="row">
+          {DETAILS.map(([key, label]) => (
+            <div className="col-md-6" key={key}>
+              <dt className="small text-secondary fw-normal">{label}</dt>
+              <dd>{order[key]}</dd>
+            </div>
+          ))}
+        </dl>
+        <Link to="/cart">Change the cart or these details</Link>
+      </div>
+      <div className="col-lg-4">
+        <CartSummary totals={order} title="Order summary" />
+        <p className="alert alert-info mt-3">
+          {order.payment_status === 'paid' ? 'This order is paid.' : 'Payment is not available yet.'}
+        </p>
+      </div>
+    </div>
+  )
+}
 
 const Checkout = () => {
   const { orderId } = useParams()
+  const order = useGet(`checkout/${encodeURIComponent(orderId)}/`, { auth: true })
+
   return (
     <main className="container py-4 flex-grow-1">
-      <h1 className="h3">Checkout</h1>
-      <p>Order {orderId}</p>
+      <h1 className="h3 mb-1">Checkout</h1>
+      <p className="text-secondary">Order {orderId}</p>
+      {order.loading && <p role="status">Loading your order…</p>}
+      {order.error && (
+        <p role="alert" className="alert alert-danger">
+          {order.error.response?.status === 404
+            ? 'We could not find this order. If you placed it while signed in, log in first.'
+            : 'Could not load your order.'}
+        </p>
+      )}
+      {order.data && <OrderView order={order.data} />}
     </main>
   )
 }

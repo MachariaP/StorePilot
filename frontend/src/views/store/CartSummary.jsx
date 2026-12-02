@@ -9,12 +9,12 @@ const ROWS = [
   ['total', 'Total'],
 ]
 
-const CartSummary = ({ totals }) => {
+const CartSummary = ({ totals, title = 'Cart summary' }) => {
   const currency = useCurrencyStore((state) => state.currency)
   return (
     <section className="card shadow-sm" aria-labelledby="summary">
       <div className="card-body">
-        <h2 className="h5" id="summary">Cart summary</h2>
+        <h2 className="h5" id="summary">{title}</h2>
         <dl className="row mb-0">
           {ROWS.map(([key, label]) => (
             <div className={`d-flex justify-content-between${key === 'total' ? ' border-top pt-2 fw-bold' : ''}`} key={key}>
