@@ -4,6 +4,7 @@ import useGet from '../../utils/useGet'
 export const LINKS = [
   ['account', 'Account', 'fa-user'],
   ['orders', 'Orders', 'fa-bag-shopping'],
+  ['wishlist', 'Wishlist', 'fa-heart'],
 ]
 
 export const ProfileBadge = ({ profile }) => (

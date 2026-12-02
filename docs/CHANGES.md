@@ -762,3 +762,9 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | User ID in the address and body | From the token | |
 | Unpublished products accepted | Published only | |
 | Missing arguments error, fixed on camera | Not applicable | |
+
+## Lecture 100: Wishlist Page
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Product card markup copied from the home page | The shared product grid | No duplicate code |
