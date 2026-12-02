@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { useCountryStore } from '../../store/country'
 import { useCurrencyStore } from '../../store/currency'
 import { addToCart } from '../../utils/addToCart'
+import { removeLine } from '../../utils/cartApi'
 import { money } from '../../utils/money'
 import { notify } from '../../utils/toast'
 
@@ -27,6 +28,19 @@ const CartLine = ({ line, onChange }) => {
     }
     setBusy(false)
   }
+  const remove = async () => {
+    setBusy(true)
+    setError(null)
+    try {
+      await removeLine(line.id)
+      notify('Removed from cart')
+      await onChange()
+    } catch {
+      setError('Could not remove this item.')
+    }
+    setBusy(false)
+  }
+
   return (
     <li className="list-group-item d-flex gap-3 py-3">
       <img src={product.image} alt="" width="90" height="90" className="rounded" style={{ objectFit: 'cover' }} />
@@ -45,6 +59,10 @@ const CartLine = ({ line, onChange }) => {
             <i className={`fa-solid fa-rotate${busy ? ' fa-spin' : ''}`} aria-hidden="true" />
           </button>
         </form>
+        <button type="button" className="btn btn-link btn-sm text-danger px-0" disabled={busy} onClick={remove}
+          aria-label={`Remove ${product.title}`}>
+          <i className="fa-solid fa-trash me-1" aria-hidden="true" />Remove
+        </button>
         {error && <p role="alert" className="small text-danger mb-0 mt-1">{error}</p>}
       </div>
       <strong>{money(line.subtotal, currency)}</strong>

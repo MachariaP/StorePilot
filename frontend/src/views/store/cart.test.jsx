@@ -16,6 +16,7 @@ test('lists what is in the cart', () => {
   expect(html).not.toContain('Colour:')
   expect(html).toContain('name="qty"')
   expect(html).toContain('aria-label="Update Red Mug"')
+  expect(html).toContain('aria-label="Remove Red Mug"')
   for (const text of ['Cart summary', '14.40', '118.40']) expect(html).toContain(text)
 })
 
