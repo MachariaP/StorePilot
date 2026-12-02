@@ -32,3 +32,16 @@ Each entry: what the video does, what this repo does, and why.
 ## Local setup: `.env` file (not in the course so far)
 
 `backend/.env` holds `DJANGO_SECRET_KEY`, loaded with python-dotenv and ignored by Git. `backend/.env.example` lists the variables.
+
+## Lecture 10: What is React?
+
+Theory only; no code changes.
+
+## Lecture 11: React Project Setup
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Vite React template of the recording date | Current Vite template with React 19 | Current release; some later code may need small changes |
+| `npm install --global yarn` | Yarn 1 run with `npx yarn@1` | No global install needed |
+| React Router DOM pinned to an early 6.x release | Latest 6.x | Same API line, with fixes |
+| Date library, `jwt-decode`, `js-cookie`, `axios`, `zustand` | `dayjs` and current releases of the rest | `jwt-decode` 4 uses `import { jwtDecode }` |

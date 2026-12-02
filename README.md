@@ -11,3 +11,9 @@ venv/bin/python manage.py runserver
 ```
 
 Differences from the course are logged in [docs/CHANGES.md](docs/CHANGES.md).
+
+```bash
+cd frontend
+npx yarn@1 install
+npx yarn@1 dev
+```
