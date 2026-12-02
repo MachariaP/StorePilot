@@ -143,6 +143,7 @@ class Command(BaseCommand):
                 order=order, product=product, vendor=product.vendor, qty=priced.qty, price=priced.price,
                 size=size.name if size else None, subtotal=priced.subtotal, shipping_amount=priced.shipping_amount,
                 tax_fee=priced.tax_fee, service_fee=priced.service_fee, saved=off,
+                delivery_status='delivered' if fulfilled else 'pending',
                 initial_total=priced.total, total=priced.total - off)
             if off:
                 line.coupon.add(coupon)

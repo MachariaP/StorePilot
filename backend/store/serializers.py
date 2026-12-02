@@ -119,7 +119,7 @@ class CartOrderItemSerializer(ReadOnlySerializer):
     class Meta:
         model = CartOrderItem
         fields = ['id', 'oid', 'order', 'product', 'vendor', 'qty', 'color', 'size', 'price', *AMOUNTS,
-                  'initial_total', 'saved', 'date']
+                  'initial_total', 'saved', 'delivery_status', 'courier', 'tracking_number', 'date']
 
 
 class CartOrderSerializer(ReadOnlySerializer):

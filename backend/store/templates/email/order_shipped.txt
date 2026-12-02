@@ -1,0 +1,6 @@
+{% autoescape off %}Hello {{ order.full_name }},
+
+{{ vendor.name }} has sent these items from order {{ order.oid }}:
+{% for item in items %}
+- {{ item.product.title }} x {{ item.qty }}{% if item.courier %} with {{ item.courier }}{% endif %}{% if item.tracking_number %}, tracking {{ item.tracking_number }}{% endif %}{% endfor %}
+{% endautoescape %}

@@ -26,7 +26,8 @@ class VendorItemSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = CartOrderItem
-        fields = ['id', 'title', 'qty', 'size', 'color', 'price', 'subtotal', 'shipping_amount', 'saved']
+        fields = ['id', 'title', 'qty', 'size', 'color', 'price', 'subtotal', 'shipping_amount', 'saved',
+                  'delivery_status', 'courier', 'tracking_number']
 
 
 class VendorOrderSerializer(serializers.ModelSerializer):
@@ -191,3 +192,9 @@ class ProductInputSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError({'gallery': f'Up to {MAX_PICTURES} pictures.'})
         self._save_lists(product, details, gallery)
         return product
+
+
+class DeliveryInput(serializers.Serializer):
+    delivery_status = serializers.ChoiceField(choices=CartOrderItem.Delivery.choices)
+    courier = serializers.CharField(max_length=100, required=False, allow_blank=True)
+    tracking_number = serializers.CharField(max_length=100, required=False, allow_blank=True)

@@ -14,8 +14,10 @@ from store.models import CartOrder, CartOrderItem, Coupon, Notification, Product
 from store.serializers import ProductSerializer, VendorSerializer
 from store.views import public_products
 
+from .delivery import update_delivery
 from .models import Vendor
 from .serializers import (
+    DeliveryInput,
     ProductInputSerializer,
     ShopSerializer,
     VendorCouponSerializer,
@@ -125,7 +127,15 @@ class OrderListAPIView(MyOrders, generics.ListAPIView):
 
 
 class OrderDetailAPIView(MyOrders, generics.RetrieveAPIView):
+    """Read one sale, or PATCH how its delivery is going."""
+
     lookup_field = 'oid'
+
+    def patch(self, request, oid):
+        changes = DeliveryInput(data=request.data)
+        changes.is_valid(raise_exception=True)
+        update_delivery(self.get_object(), self.shop, changes.validated_data)
+        return self.retrieve(request, oid=oid)
 
 
 class RevenueAPIView(MyShop, generics.GenericAPIView):
