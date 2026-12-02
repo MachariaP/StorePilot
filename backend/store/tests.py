@@ -13,7 +13,7 @@ from .models import CartOrder, CartOrderItem, Category, Coupon, Product, Review,
 class CatalogTests(TestCase):
     def setUp(self):
         self.user = User.objects.create_user(username='shop', email='shop@a.com')
-        self.vendor = Vendor.objects.create(user=self.user, name='My Shop')
+        self.vendor = Vendor.objects.create(user=self.user, name='My Shop', active=True)
 
     def test_slugs_stay_unique_and_stock_flag_follows_quantity(self):
         category = Category.objects.create(title='Toys')

@@ -124,6 +124,8 @@ class ShopTests(VendorTestCase):
         self.assertEqual((self.shop.name, self.shop.active, self.shop.slug), ('New', False, 'mine'))
 
     def test_the_public_page_shows_published_products_only(self):
+        self.assertEqual(self.client.get('/api/v1/shop/mine/').status_code, 404)  # not approved yet
+        Vendor.objects.update(active=True)
         Product.objects.create(title='Draft', vendor=self.shop, status='draft')
         self.assertEqual(self.client.get('/api/v1/shop/mine/').json()['name'], 'Mine')
         self.assertEqual([p['title'] for p in self.client.get('/api/v1/shop/mine/products/').json()], ['Mug'])

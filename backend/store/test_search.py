@@ -8,7 +8,7 @@ from .models import Category, Product
 
 class SearchTests(TestCase):
     def test_finds_published_products_by_title(self):
-        vendor = Vendor.objects.create(user=User.objects.create_user(username='v', email='v@a.com'), name='Shop')
+        vendor = Vendor.objects.create(user=User.objects.create_user(username='v', email='v@a.com'), name='Shop', active=True)
         Product.objects.create(title='Red Mug', vendor=vendor, status='published')
         Product.objects.create(title='Blue mug', vendor=vendor, status='draft')
         Product.objects.create(title='Pen', vendor=vendor, status='published')
@@ -42,3 +42,12 @@ class BrowseTests(TestCase):
         for bad in ('?sort=secret', '?min_price=abc', '?page=99'):
             self.assertGreaterEqual(self.get(bad).status_code, 400)
         self.assertEqual(len(self.client.get('/api/v1/search/?query=kitch').json()), 3)
+
+
+class UnapprovedShopTests(TestCase):
+    def test_nothing_from_an_unapproved_shop_is_shown_or_sold(self):
+        vendor = Vendor.objects.create(user=User.objects.create_user(username='u', email='u@a.com'), name='New')
+        mug = Product.objects.create(title='Mug', vendor=vendor, price=5, status='published')
+        self.assertEqual(self.client.get('/api/v1/products/').json(), [])
+        self.assertEqual(self.client.get(f'/api/v1/products/{mug.slug}/').status_code, 404)
+        self.assertEqual(self.client.post('/api/v1/cart/', {'cart_id': 'c' * 32, 'product_id': mug.id, 'qty': 1}).status_code, 400)

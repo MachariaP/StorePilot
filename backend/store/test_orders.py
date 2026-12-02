@@ -18,7 +18,7 @@ DETAILS = {'full_name': 'Ann', 'email': 'ann@a.com', 'mobile': '0700', 'address'
 class CreateOrderTests(TestCase):
     def setUp(self):
         cache.clear()  # throttle counters
-        self.vendor = Vendor.objects.create(user=User.objects.create_user(username='v', email='v@a.com'), name='Shop')
+        self.vendor = Vendor.objects.create(user=User.objects.create_user(username='v', email='v@a.com'), name='Shop', active=True)
         self.product = Product.objects.create(title='Mug', vendor=self.vendor, price=100, stock_qty=5)
         Tax.objects.create(country='Kenya', rate=16)
         self.client.post('/api/v1/cart/', {'cart_id': CART, 'product_id': self.product.id, 'qty': 2,
@@ -76,7 +76,7 @@ class CreateOrderTests(TestCase):
         return self.client.post('/api/v1/coupon/', {'order_id': order_id, 'coupon_code': code})
 
     def test_coupon_discounts_only_its_vendors_goods_and_only_once(self):
-        other = Vendor.objects.create(user=User.objects.create_user(username='w', email='w@a.com'), name='Other')
+        other = Vendor.objects.create(user=User.objects.create_user(username='w', email='w@a.com'), name='Other', active=True)
         pen = Product.objects.create(title='Pen', vendor=other, price=50, stock_qty=5)
         self.client.post('/api/v1/cart/', {'cart_id': CART, 'product_id': pen.id, 'qty': 1})
         Coupon.objects.create(vendor=self.vendor, code='TEN', discount=10)

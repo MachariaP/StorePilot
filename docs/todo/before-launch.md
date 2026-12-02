@@ -66,7 +66,8 @@ Work to finish before real customers or a buyer use StorePilot.
 - [ ] **Test M-Pesa against Safaricom:** add sandbox keys to `.env` and pay once; then apply for live (Go Live) credentials.
 - [x] **Record M-Pesa payments when the buyer leaves the page;** today they are confirmed only while checkout is open or when Pay is pressed again.
   Implemented: 2026-12-02, `feat/payment-reconciliation`
-- [ ] **Decide whether products of inactive vendors are shown.** New vendors start inactive, and their published products are currently public.
+- [x] **Decide whether products of inactive vendors are shown.** New vendors start inactive, and their published products are currently public.
+  Implemented: 2026-12-02, `feat/approved-shops-only`
 - [x] **Paginate the product list** before the catalogue grows large.
   Implemented: 2026-12-02, `feat/browse-and-filters`
 - [ ] **Add default pictures** `vendor.jpg`, `category.jpg` and `product.jpg` under `backend/media/`.

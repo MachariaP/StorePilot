@@ -26,7 +26,7 @@ def session(**values):
 class StripeCheckoutTests(TestCase):
     def setUp(self):
         cache.clear()
-        vendor = Vendor.objects.create(user=User.objects.create_user(username='v', email='v@a.com'), name='Shop')
+        vendor = Vendor.objects.create(user=User.objects.create_user(username='v', email='v@a.com'), name='Shop', active=True)
         product = Product.objects.create(title='Mug', vendor=vendor, price='100.50', stock_qty=5)
         Coupon.objects.create(vendor=vendor, code='TEN', discount=10)
         self.client.post('/api/v1/cart/', {'cart_id': CART, 'product_id': product.id, 'qty': 1})

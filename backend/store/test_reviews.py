@@ -10,7 +10,7 @@ from .models import Product, Review
 class ReviewTests(TestCase):
     def setUp(self):
         self.user = User.objects.create_user(username='r', email='r@a.com')
-        vendor = Vendor.objects.create(user=User.objects.create_user(username='v', email='v@a.com'), name='Shop')
+        vendor = Vendor.objects.create(user=User.objects.create_user(username='v', email='v@a.com'), name='Shop', active=True)
         self.product = Product.objects.create(title='Mug', vendor=vendor, price=100)
         self.url = f'/api/v1/reviews/{self.product.id}/'
 
