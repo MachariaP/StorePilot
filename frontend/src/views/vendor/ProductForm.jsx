@@ -1,10 +1,24 @@
 import { useState } from 'react'
 import useGet from '../../utils/useGet'
+import Rows from './Rows'
 
 const EMPTY = { title: '', description: '', category: '', price: '', old_price: '0', shipping_amount: '0', stock_qty: '1', status: 'draft' }
 const NUMBERS = [['price', 'Price (KES)', '0.01'], ['old_price', 'Old price (KES)', '0.01'],
   ['shipping_amount', 'Shipping (KES)', '0.01'], ['stock_qty', 'In stock', '1']]
 const STATUSES = [['draft', 'Draft'], ['in_review', 'In review'], ['published', 'Published'], ['disabled', 'Disabled']]
+
+const LISTS = [
+  ['specifications', 'Specifications', [['title', 'Title', 'text'], ['content', 'Content', 'text']]],
+  ['colors', 'Colours', [['name', 'Name', 'text'], ['color_code', 'Colour', 'color', '#000000']]],
+  ['sizes', 'Sizes', [['name', 'Name', 'text'], ['price', 'Price (KES, 0 keeps the product price)', 'number', '0']]],
+]
+
+// The API calls them specification, color and size when reading
+export const startingDetails = (product) => ({
+  specifications: (product?.specification ?? []).map(({ title, content }) => ({ title, content })),
+  colors: (product?.color ?? []).map(({ name, color_code }) => ({ name, color_code })),
+  sizes: (product?.size ?? []).map(({ name, price }) => ({ name, price })),
+})
 
 export const startingValues = (product) =>
   Object.fromEntries(Object.keys(EMPTY).map((name) =>
@@ -13,6 +27,8 @@ export const startingValues = (product) =>
 const ProductForm = ({ product }) => {
   const [values, setValues] = useState(() => startingValues(product))
   const [image, setImage] = useState(null)
+  const [gallery, setGallery] = useState([])
+  const [details, setDetails] = useState(() => startingDetails(product))
   const categories = useGet('category/')
   const change = ({ target }) => setValues((old) => ({ ...old, [target.name]: target.value }))
 
@@ -48,6 +64,15 @@ const ProductForm = ({ product }) => {
           onChange={(event) => setImage(event.target.files[0] ?? null)} />
       </label>
       {image && <p className="small text-secondary">Chosen: {image.name}</p>}
+      {LISTS.map(([key, legend, fields]) => (
+        <Rows key={key} legend={legend} fields={fields} rows={details[key]}
+          onChange={(rows) => setDetails((old) => ({ ...old, [key]: rows }))} />
+      ))}
+      <label className="form-label w-100">More pictures (up to 8)
+        <input className="form-control mt-1" type="file" multiple accept="image/png,image/jpeg,image/gif,image/webp"
+          onChange={(event) => setGallery([...event.target.files])} />
+      </label>
+      {gallery.length > 0 && <p className="small text-secondary">Chosen: {gallery.map((file) => file.name).join(', ')}</p>}
       <button type="submit" className="btn btn-primary" disabled>Saving is coming soon</button>
     </form>
   )

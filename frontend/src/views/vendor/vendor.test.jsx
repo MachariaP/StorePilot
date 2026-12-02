@@ -18,6 +18,7 @@ import { SaleNotices } from './Notifications'
 import { ShopForm } from './ShopSettings'
 import { ShopHeader } from '../store/Shop'
 import ProductForm, { startingValues } from './ProductForm'
+import Rows from './Rows'
 // imports
 
 const render = (element) => renderToStaticMarkup(<MemoryRouter>{element}</MemoryRouter>)
@@ -107,4 +108,9 @@ test('the product form starts empty or with the saved product', () => {
   expect(startingValues().status).toBe('draft')
   expect(startingValues({ title: 'Mug', category: { id: 3 }, description: null })).toMatchObject({ title: 'Mug', category: 3, description: '' })
   expect(render(<ProductForm />)).toContain('name="shipping_amount"')
+})
+
+test('rows can be added and removed', () => {
+  const html = render(<Rows legend="Sizes" fields={[['name', 'Name', 'text']]} rows={[{ name: 'XL' }]} />)
+  for (const text of ['value="XL"', 'aria-label="Remove Sizes 1"', '>Add<']) expect(html).toContain(text)
 })
