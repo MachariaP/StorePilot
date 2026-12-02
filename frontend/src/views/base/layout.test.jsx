@@ -7,6 +7,7 @@ import StoreHeader from './StoreHeader'
 test('header offers log in and register to visitors', () => {
   const html = renderToStaticMarkup(<MemoryRouter><StoreHeader /><StoreFooter /></MemoryRouter>)
   expect(html).toContain('href="/login"')
+  expect(html).toContain('href="/cart"')
   expect(html).toContain('href="/register"')
   expect(html).not.toContain('href="/logout"')
   expect(html).not.toContain('href="/dashboard"')

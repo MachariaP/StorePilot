@@ -11,6 +11,7 @@ const StoreHeader = () => {
   const links = loggedIn
     ? [['/dashboard', 'Dashboard', 'fa-gauge'], ['/logout', 'Log out', 'fa-right-from-bracket']]
     : [['/login', 'Log in', 'fa-right-to-bracket'], ['/register', 'Register', 'fa-user-plus']]
+  links.unshift(['/cart', 'Cart', 'fa-cart-shopping'])
 
   return (
     <header>
