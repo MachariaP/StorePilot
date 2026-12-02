@@ -12,3 +12,16 @@ class UserModelTests(TestCase):
         self.assertEqual(first.full_name, 'jane')
         self.assertEqual(str(first.profile), 'jane')
         self.assertEqual(Profile.objects.count(), 2)
+
+
+class UserAdminTests(TestCase):
+    def test_admin_adds_users_with_hashed_passwords(self):
+        self.client.force_login(User.objects.create_superuser(username='boss', email='boss@a.com'))
+        for url in ('/admin/userauths/user/', '/admin/userauths/profile/'):
+            self.assertEqual(self.client.get(url).status_code, 200)
+        password = 'a-long-test-passphrase'
+        self.client.post('/admin/userauths/user/add/', {
+            'email': 'new@a.com', 'username': 'new', 'usable_password': 'true',
+            'password1': password, 'password2': password,
+        })
+        self.assertTrue(User.objects.get(email='new@a.com').check_password(password))

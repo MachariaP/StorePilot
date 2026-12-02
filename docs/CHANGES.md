@@ -65,3 +65,10 @@ No transcript appeared for this lecture, so the models were copied from video fr
 |---|---|---|
 | Two signal handlers: create the profile, then save it | One handler using `get_or_create` | Saving a user without a profile cannot crash |
 | `user` changed to a `OneToOneField` after an error | Already one-to-one since lecture 12 | |
+
+## Lecture 14: Configure Django Admin
+
+| Video | StorePilot | Why |
+|---|---|---|
+| User admin built on `ModelAdmin` | Built on Django's `UserAdmin` | `ModelAdmin` would store passwords typed in the admin as plain text |
+| Search and date filter | Search by name or email, filter by join date and status | |
