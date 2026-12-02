@@ -1028,3 +1028,11 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 |---|---|---|
 | Local server pointed at the hosted database | SQLite locally; `DATABASE_URL` only on the server | Experiments cannot damage live data |
 | `psycopg2` | `psycopg` 3 | The current driver |
+
+## Lecture 138: Hosting the Website on Netlify
+
+| Video | StorePilot | Why |
+|---|---|---|
+| `dist` folder dragged into Netlify by hand | Built by Netlify from the repository | Every push can be published the same way |
+| No redirect rule | All addresses served by the app | Reloading a page would show "not found" |
+| Server address written into the code | `VITE_API_URL` set in Netlify | |
