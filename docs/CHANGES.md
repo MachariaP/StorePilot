@@ -550,3 +550,13 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | Inactive coupons accepted | Refused | |
 | Unknown code or order crashes (changed to a message in lecture 73) | 400 with a message, or "not found" | |
 | Unlimited attempts | 30 an hour per visitor | Codes cannot be guessed by trying many |
+
+## Lecture 73: Applying a Coupon
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Form data posted from the page | Same two values as JSON, from a form | Enter applies the code too |
+| Pop-up for every answer, errors included | Pop-up for applied or already applied; refusals stay beside the field | Matches the other forms, and the reason stays readable |
+| Discount row hidden by comparing with `"0.00"` | Shown when the saving is above zero | |
+| A second order fetch function | The page's existing fetch reloads | |
+| Pressing "Proceed to checkout" again keeps old discounts apart from the new totals | The order is priced afresh and the coupon is entered again | Prices and lines may have changed |
