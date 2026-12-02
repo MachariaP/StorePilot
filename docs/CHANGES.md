@@ -414,3 +414,13 @@ No new code: the video decodes the refresh token to get the user ID. StorePilot 
 |---|---|---|
 | The add function copied into the list page | The same button component on both pages | One place to fix |
 | Location looked up again | The saved delivery country | |
+
+## Lecture 55: Alerts (SweetAlert2)
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Toast for 1.5 seconds | 2.5 seconds | Long enough to read |
+| Alerts for success and errors | Toasts for success; errors stay next to the form or button | Errors should not vanish |
+| Logout alert inside the logout function | Shown by the logout page | The function also runs when a session expires |
+
+SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and Belarusian domains. Replace it if you or a buyer will target those markets.
