@@ -1,6 +1,7 @@
 from django.test import TestCase
 
 from .models import Profile, User
+from .serializers import ProfileSerializer
 
 
 class UserModelTests(TestCase):
@@ -25,3 +26,11 @@ class UserAdminTests(TestCase):
             'password1': password, 'password2': password,
         })
         self.assertTrue(User.objects.get(email='new@a.com').check_password(password))
+
+
+class SerializerTests(TestCase):
+    def test_profile_includes_user_without_secrets(self):
+        user = User.objects.create_user(username='sam', email='sam@a.com', password='a-long-test-passphrase')
+        data = ProfileSerializer(user.profile).data
+        self.assertEqual(data['user']['email'], 'sam@a.com')
+        self.assertEqual(set(data['user']), {'id', 'email', 'username', 'full_name', 'phone'})
