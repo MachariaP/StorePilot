@@ -11,6 +11,7 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
 import os
+import sys
 from datetime import timedelta
 from pathlib import Path
 
@@ -277,3 +278,5 @@ LOGGING = {
     'loggers': {name: {'handlers': ['console', 'mail'], 'level': 'INFO', 'propagate': False}
                 for name in ('django', 'store', 'userauths', 'vendor', 'customer', 'api')},
 }
+if sys.argv[1:2] == ['test']:  # tests provoke errors on purpose; keep them off the screen
+    LOGGING['handlers']['console'] = {'class': 'logging.NullHandler'}

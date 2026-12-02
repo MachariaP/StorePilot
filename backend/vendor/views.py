@@ -45,6 +45,8 @@ class MyShop:
 
     @property
     def shop(self):
+        if getattr(self, 'swagger_fake_view', False):  # the API docs ask with nobody signed in
+            return Vendor(pk=0)
         return self.request.user.vendor
 
     def sales(self):
@@ -56,6 +58,8 @@ def money(amount):
 
 
 class StatsAPIView(MyShop, generics.GenericAPIView):
+    serializer_class = serializers.Serializer
+
     def get(self, request):
         return Response({
             'products': Product.objects.filter(vendor=self.shop).count(),
@@ -71,6 +75,8 @@ def by_month(queryset, **totals):
 
 
 class ChartsAPIView(MyShop, generics.GenericAPIView):
+    serializer_class = serializers.Serializer
+
     def get(self, request):
         return Response({
             'orders': by_month(self.sales(), count=Count('order', distinct=True)),
@@ -150,6 +156,8 @@ class RevenueAPIView(MyShop, generics.GenericAPIView):
 
 
 class EarningsAPIView(MyShop, generics.GenericAPIView):
+    serializer_class = serializers.Serializer
+
     def get(self, request):
         recent = self.sales().filter(date__gte=timezone.now() - timedelta(days=30))
         months = by_month(self.sales(), sales=Sum('qty'), earned=Sum(EARNED))
@@ -195,6 +203,8 @@ class CouponDetailAPIView(MyCoupons, generics.RetrieveUpdateDestroyAPIView):
 
 class NotificationListAPIView(MyShop, generics.GenericAPIView):
     """Counts of my notifications, with the unread ones."""
+
+    serializer_class = serializers.Serializer
 
     def get(self, request):
         mine = Notification.objects.filter(vendor=self.shop)

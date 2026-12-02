@@ -72,7 +72,8 @@ class RegisterApiTests(TestCase):
 class ApiDocsTests(TestCase):
     def test_docs_load_and_list_endpoints(self):
         self.assertEqual(self.client.get('/').status_code, 200)
-        schema = self.client.get('/?format=openapi').json()
+        with self.assertNoLogs('drf_yasg', level='WARNING'):  # every view can be described
+            schema = self.client.get('/?format=openapi').json()
         # swagger lists paths relative to the shared prefix
         paths = {schema['basePath'].rstrip('/') + path for path in schema['paths']}
         self.assertLessEqual({'/api/v1/user/register/', '/api/v1/user/token/'}, paths)

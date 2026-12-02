@@ -7,11 +7,18 @@ from rest_framework_simplejwt.authentication import JWTAuthentication
 from store.models import CartOrder, Notification, Product, Wishlist
 from store.serializers import CartOrderSerializer, NotificationSerializer, WishlistSerializer
 from store.views import with_order_details
+from userauths.models import User
 
 
 class Mine:
     authentication_classes = [JWTAuthentication]
     permission_classes = [IsAuthenticated]
+
+    @property
+    def me(self):
+        if getattr(self, 'swagger_fake_view', False):  # the API docs ask with nobody signed in
+            return User(pk=0)
+        return self.request.user
 
 
 class PaidOrders(Mine):
@@ -19,7 +26,7 @@ class PaidOrders(Mine):
 
     def get_queryset(self):
         return with_order_details(CartOrder.objects.filter(
-            buyer=self.request.user, payment_status=CartOrder.PaymentStatus.PAID))
+            buyer=self.me, payment_status=CartOrder.PaymentStatus.PAID))
 
 
 class OrderListAPIView(PaidOrders, generics.ListAPIView):
@@ -42,7 +49,7 @@ class WishlistAPIView(Mine, generics.ListCreateAPIView):
         return WishlistInputSerializer if self.request.method == 'POST' else WishlistSerializer
 
     def get_queryset(self):
-        return (Wishlist.objects.filter(user=self.request.user, product__status=Product.Status.PUBLISHED, product__vendor__active=True)
+        return (Wishlist.objects.filter(user=self.me, product__status=Product.Status.PUBLISHED, product__vendor__active=True)
                 .select_related('product__category', 'product__vendor')
                 .prefetch_related('product__gallery', 'product__specifications', 'product__sizes',
                                   'product__colors', 'product__reviews'))
@@ -73,14 +80,14 @@ class NotificationListAPIView(Mine, generics.ListAPIView):
     serializer_class = CustomerNotificationSerializer
 
     def get_queryset(self):
-        return Notification.objects.filter(user=self.request.user, seen=False).select_related('order')
+        return Notification.objects.filter(user=self.me, seen=False).select_related('order')
 
 
 class NotificationSeenAPIView(Mine, generics.GenericAPIView):
     serializer_class = serializers.Serializer
 
     def get_queryset(self):
-        return Notification.objects.filter(user=self.request.user)
+        return Notification.objects.filter(user=self.me)
 
     def post(self, request, pk):
         notification = self.get_object()

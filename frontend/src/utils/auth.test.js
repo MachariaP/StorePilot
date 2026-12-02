@@ -35,6 +35,7 @@ test('restores a session by refreshing once, even when asked twice', async () =>
 
 test('a rejected refresh token logs the user out', async () => {
   jar.set('refresh_token', 'used')
+  vi.spyOn(console, 'warn').mockImplementation(() => {}) // ending a dead session fails, as expected
   vi.spyOn(apiInstance, 'post').mockRejectedValue({ response: { status: 401 } })
   await expect(refreshTokens()).rejects.toBeTruthy()
   expect(jar.size).toBe(0)
