@@ -2,6 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { MemoryRouter } from 'react-router-dom'
 import { expect, test } from 'vitest'
 import CustomerLayout, { ProfileBadge } from './CustomerLayout'
+import { NotificationList } from './Notifications'
 import { OrderStats, OrderTable } from './Orders'
 
 const render = (element) => renderToStaticMarkup(<MemoryRouter>{element}</MemoryRouter>)
@@ -28,4 +29,10 @@ test('counts orders by status', () => {
   expect(html).toMatch(/Total orders<\/dt><dd[^>]*>3/)
   expect(html).toMatch(/Pending delivery<\/dt><dd[^>]*>2/)
   expect(html).toMatch(/Fulfilled<\/dt><dd[^>]*>1/)
+})
+
+test('shows unread notifications with their order', () => {
+  const html = render(<NotificationList notifications={[{ id: 1, oid: 'abc123', date: '2026-12-02T10:00:00Z' }]} />)
+  for (const text of ['Order confirmed', 'href="/customer/orders/abc123"', 'Mark as read']) expect(html).toContain(text)
+  expect(render(<NotificationList notifications={[]} />)).toContain('No new notifications')
 })

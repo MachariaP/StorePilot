@@ -784,3 +784,10 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | User ID in the address | From the token; only your own | |
 | Marking as read with a GET request | A POST | Merely loading a link should change nothing |
 | Read ones listed at first (filtered in lecture 103) | Unread only | |
+
+## Lecture 103: Notifications Page
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Pop-up after marking as read | The item leaves the list | |
+| List crashed while loading, fixed on camera | Shown only once loaded | |

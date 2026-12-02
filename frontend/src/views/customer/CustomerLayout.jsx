@@ -5,6 +5,7 @@ export const LINKS = [
   ['account', 'Account', 'fa-user'],
   ['orders', 'Orders', 'fa-bag-shopping'],
   ['wishlist', 'Wishlist', 'fa-heart'],
+  ['notifications', 'Notifications', 'fa-bell'],
 ]
 
 export const ProfileBadge = ({ profile }) => (
