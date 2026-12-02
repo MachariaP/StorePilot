@@ -215,3 +215,12 @@ The video would not load, so this page was built from what lectures 31 and 34 sa
 | Video (as described later) | StorePilot | Why |
 |---|---|---|
 | Alerts, including "email does not exist" | One on-page message for every email | Matches the safer API |
+
+## Lecture 33: Password Change API
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Checks the user ID and short code | Checks the signed token | Expires and works once |
+| No password rules | Django's password rules | |
+| Missing user answers with a server error (500) | Clear "invalid or expired" answer (400) | |
+| Existing sessions stay signed in | All refresh tokens revoked | Locks out anyone using the old password |
