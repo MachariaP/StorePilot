@@ -7,18 +7,18 @@ const Dashboard = () => {
   const username = useAuthStore((state) => state.user().username)
 
   return loggedIn ? (
-    <main>
+    <main className="container py-5 text-center flex-grow-1">
       <h1>Dashboard</h1>
       <p>Signed in as {username}.</p>
-      <Link to="/logout">Log out</Link>
+      <Link className="btn btn-outline-primary" to="/logout">Log out</Link>
     </main>
   ) : (
-    <main>
+    <main className="container py-5 text-center flex-grow-1">
       <h1>StorePilot</h1>
-      <nav>
-        <Link to="/register">Register</Link>
-        <Link to="/login">Log in</Link>
-      </nav>
+      <div className="d-flex justify-content-center gap-2">
+        <Link className="btn btn-primary" to="/register">Register</Link>
+        <Link className="btn btn-outline-primary" to="/login">Log in</Link>
+      </div>
     </main>
   )
 }

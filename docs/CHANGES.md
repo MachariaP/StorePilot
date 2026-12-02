@@ -241,3 +241,12 @@ The page was first built while the video would not load, then checked against it
 | Bootstrap and Font Awesome from CDN links | Installed as packages | Versioned, works offline, no third-party requests |
 | Bootstrap scripts for the menu | A small React toggle | No second library controlling the page |
 | Menu items from the template | Only links to pages that exist | No dead links |
+
+## Lecture 36: Restyled Account Pages
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Page markup pasted from the template, per page | One shared card and submit button | Same look with less repetition |
+| Alerts for errors and success | Bootstrap messages on the page | |
+| Spinner icon that did not spin | Bootstrap spinner | |
+| Mobile field as a number | Telephone input | |

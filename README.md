@@ -8,7 +8,7 @@ A multi-vendor online store with a Django REST backend and a React frontend. Wor
 - API registration, login and token refresh (JWT)
 - Interactive API documentation (Swagger)
 - Themed admin for managing users and profiles
-- Website pages to register, log in, log out and reset a forgotten password (unstyled for now), with automatic token renewal
+- Website pages to register, log in, log out and reset a forgotten password, styled with Bootstrap, with automatic token renewal
 
 ## Requirements
 

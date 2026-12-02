@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { changePassword } from '../../utils/auth'
 import { errorText } from '../../utils/errorText'
+import { AuthPage, SubmitButton } from './AuthLayout'
 
 const CreatePassword = () => {
   const [params] = useSearchParams()
@@ -23,24 +24,23 @@ const CreatePassword = () => {
   }
 
   return (
-    <main>
-      <h1>Create a new password</h1>
-      <form onSubmit={handleSubmit}>
-        <label>
+    <AuthPage title="Create a new password">
+      <form className="vstack gap-3" onSubmit={handleSubmit}>
+        <label className="form-label d-grid gap-1 mb-0">
           New password
-          <input type="password" name="password" autoComplete="new-password" required value={password}
+          <input className="form-control" type="password" name="password" autoComplete="new-password" required value={password}
             onChange={(e) => setPassword(e.target.value)} />
         </label>
-        <label>
+        <label className="form-label d-grid gap-1 mb-0">
           Confirm new password
-          <input type="password" name="confirm" autoComplete="new-password" required value={confirm}
+          <input className="form-control" type="password" name="confirm" autoComplete="new-password" required value={confirm}
             onChange={(e) => setConfirm(e.target.value)} />
         </label>
-        {error && <p role="alert">{errorText(error)}</p>}
-        <button type="submit" disabled={busy}>{busy ? 'Saving…' : 'Save new password'}</button>
+        {error && <p role="alert" className="alert alert-danger mb-0">{errorText(error)}</p>}
+        <SubmitButton busy={busy} icon="fa-circle-check">Save new password</SubmitButton>
       </form>
-      <p><Link to="/forgot-password">Request a new link</Link></p>
-    </main>
+      <p className="text-center mt-3 mb-0"><Link to="/forgot-password">Request a new link</Link></p>
+    </AuthPage>
   )
 }
 

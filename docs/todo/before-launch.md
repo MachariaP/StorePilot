@@ -28,6 +28,7 @@ Work to finish before real customers or a buyer use StorePilot.
 
 ## Product
 
+- [ ] **Design the brand:** a logo, colours and real footer content. The current layout is plain Bootstrap.
 - [ ] **Connect a real email service** so reset links reach users, and set `FRONTEND_URL`. Today they are only printed in the server terminal.
 - [x] **Check the forgot password page against lecture 32,** whose video would not load at first.
   Implemented: 2026-12-02, `docs/lecture-32-checked`

@@ -3,6 +3,7 @@ import { Link, Navigate, useLocation } from 'react-router-dom'
 import { useAuthStore } from '../../store/auth'
 import { login } from '../../utils/auth'
 import { errorText } from '../../utils/errorText'
+import { AuthPage, SubmitButton } from './AuthLayout'
 
 const Login = () => {
   const loggedIn = useAuthStore((state) => state.isLoggedIn())
@@ -24,26 +25,26 @@ const Login = () => {
   }
 
   return (
-    <main>
-      <h1>Welcome back</h1>
-      <p>Log in to continue.</p>
-      {message && <p role="status">{message}</p>}
-      <form onSubmit={handleLogin}>
-        <label>
+    <AuthPage title="Welcome back">
+      <p className="text-center text-secondary">Log in to continue.</p>
+      {message && <p role="status" className="alert alert-success mb-0">{message}</p>}
+      <form className="vstack gap-3" onSubmit={handleLogin}>
+        <label className="form-label d-grid gap-1 mb-0">
           Email
-          <input type="email" name="email" autoComplete="email" required value={email}
+          <input className="form-control" type="email" name="email" autoComplete="email" required value={email}
             onChange={(e) => setEmail(e.target.value)} />
         </label>
-        <label>
+        <label className="form-label d-grid gap-1 mb-0">
           Password
-          <input type="password" name="password" autoComplete="current-password" required value={password}
+          <input className="form-control" type="password" name="password" autoComplete="current-password" required value={password}
             onChange={(e) => setPassword(e.target.value)} />
         </label>
-        {error && <p role="alert">{errorText(error)}</p>}
-        <button type="submit" disabled={busy}>{busy ? 'Logging in…' : 'Log in'}</button>
+        {error && <p role="alert" className="alert alert-danger mb-0">{errorText(error)}</p>}
+        <SubmitButton busy={busy} icon="fa-right-to-bracket">Log in</SubmitButton>
       </form>
-      <p><Link to="/forgot-password">Forgot your password?</Link></p>
-    </main>
+      <p className="text-center mt-3 mb-0"><Link to="/forgot-password">Forgot your password?</Link></p>
+      <p className="text-center mt-2 mb-0">Not a member yet? <Link to="/register">Register</Link></p>
+    </AuthPage>
   )
 }
 

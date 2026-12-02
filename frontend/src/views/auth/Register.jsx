@@ -3,6 +3,7 @@ import { Link, Navigate } from 'react-router-dom'
 import { useAuthStore } from '../../store/auth'
 import { register } from '../../utils/auth'
 import { errorText } from '../../utils/errorText'
+import { AuthPage, SubmitButton } from './AuthLayout'
 
 const EMPTY = { fullName: '', email: '', phone: '', password: '', password2: '' }
 
@@ -27,39 +28,38 @@ const Register = () => {
   }
 
   return (
-    <main>
-      <h1>Create an account</h1>
-      <form onSubmit={handleSubmit}>
-        <label>
+    <AuthPage title="Create an account">
+      <form className="vstack gap-3" onSubmit={handleSubmit}>
+        <label className="form-label d-grid gap-1 mb-0">
           Full name
-          <input type="text" name="fullName" autoComplete="name" required value={form.fullName}
+          <input className="form-control" type="text" name="fullName" autoComplete="name" required value={form.fullName}
             onChange={change} />
         </label>
-        <label>
+        <label className="form-label d-grid gap-1 mb-0">
           Email
-          <input type="email" name="email" autoComplete="email" required value={form.email}
+          <input className="form-control" type="email" name="email" autoComplete="email" required value={form.email}
             onChange={change} />
         </label>
-        <label>
+        <label className="form-label d-grid gap-1 mb-0">
           Mobile number
-          <input type="tel" name="phone" autoComplete="tel" required value={form.phone}
+          <input className="form-control" type="tel" name="phone" autoComplete="tel" required value={form.phone}
             onChange={change} />
         </label>
-        <label>
+        <label className="form-label d-grid gap-1 mb-0">
           Password
-          <input type="password" name="password" autoComplete="new-password" required value={form.password}
+          <input className="form-control" type="password" name="password" autoComplete="new-password" required value={form.password}
             onChange={change} />
         </label>
-        <label>
+        <label className="form-label d-grid gap-1 mb-0">
           Confirm password
-          <input type="password" name="password2" autoComplete="new-password" required value={form.password2}
+          <input className="form-control" type="password" name="password2" autoComplete="new-password" required value={form.password2}
             onChange={change} />
         </label>
-        {error && <p role="alert">{errorText(error)}</p>}
-        <button type="submit" disabled={busy}>{busy ? 'Creating account…' : 'Register'}</button>
+        {error && <p role="alert" className="alert alert-danger mb-0">{errorText(error)}</p>}
+        <SubmitButton busy={busy} icon="fa-user-plus">Register</SubmitButton>
       </form>
-      <p>Already registered? <Link to="/login">Log in</Link></p>
-    </main>
+      <p className="text-center mt-3 mb-0">Already registered? <Link to="/login">Log in</Link></p>
+    </AuthPage>
   )
 }
 
