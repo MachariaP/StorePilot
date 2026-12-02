@@ -4,6 +4,8 @@ import { expect, test } from 'vitest'
 import ProductCard from './ProductCard'
 import { ProductView } from './ProductDetail'
 import { ReviewList } from './ProductReviews'
+import SearchBox from '../base/SearchBox'
+import Search from './Search'
 
 const product = {
   id: 1, slug: 'red-mug', title: 'Red Mug', image: '/mug.png', price: '20.00', old_price: '35.00',
@@ -45,4 +47,9 @@ test('reviews show the writer, stars and text safely', () => {
   for (const text of ['Ann', '4 out of 5 stars', '★★★★☆', '2 December 2026']) expect(html).toContain(text)
   expect(html).not.toContain('<b>Nice')
   expect(render(<ReviewList reviews={[]} />)).toContain('No reviews yet')
+})
+
+test('search has a labelled box and asks for a word before searching', () => {
+  expect(render(<SearchBox />)).toContain('role="search"')
+  expect(render(<Search />)).toContain('Type a product name')
 })

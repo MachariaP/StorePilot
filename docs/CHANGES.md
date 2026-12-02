@@ -690,3 +690,12 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 |---|---|---|
 | No search word raises a server error | An empty list | |
 | Class named for creating too | Read-only | Searching changes nothing |
+
+## Lecture 90: Search in React
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Value kept in state with change and click handlers | One small form read on submit | Less code, and Enter works |
+| Search text pasted into the address | Encoded | `&` or `#` would cut the search short |
+| Product list page copied and trimmed | Both pages share one product grid | No duplicated code |
+| New results only after a reload (fixed on camera) | Results follow the address | |

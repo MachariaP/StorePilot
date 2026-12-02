@@ -14,6 +14,7 @@ import Checkout from './views/store/Checkout'
 import PaymentSuccess from './views/store/PaymentSuccess'
 import ProductDetail from './views/store/ProductDetail'
 import Products from './views/store/Products'
+import Search from './views/store/Search'
 
 function App() {
   return (
@@ -23,6 +24,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Products />} />
           <Route path="/detail/:slug" element={<ProductDetail />} />
+          <Route path="/search" element={<Search />} />
           <Route path="/cart" element={<Cart />} />
           <Route path="/checkout/:orderId" element={<Checkout />} />
           <Route path="/payment-success/:orderId" element={<PaymentSuccess />} />
