@@ -665,3 +665,13 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | Any rating or empty text | 1 to 5, text required | |
 | Unlimited reviews per person | One per person per product | |
 | Review live at once (filtering suggested as optional) | Waits for approval in the admin | Spam and abuse never appear unchecked |
+
+## Lecture 87: Reviews on the Product Page
+
+| Video | StorePilot | Why |
+|---|---|---|
+| `moment` for dates | `dayjs`, already installed | |
+| Reviews requested before the product had loaded (fixed on camera) | The review list is shown only once the product is there | |
+| Five separate conditions for the stars | Stars repeated by the rating, with a text label | |
+| Profile serializer added on camera after an error | Name and picture only, in place since the serializers | |
+| A default picture file added | A missing picture is hidden | The default file is still on the launch list |
