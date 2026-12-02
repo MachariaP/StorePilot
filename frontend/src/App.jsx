@@ -8,6 +8,8 @@ import Logout from './views/auth/Logout'
 import Register from './views/auth/Register'
 import StoreFooter from './views/base/StoreFooter'
 import NotFound from './views/base/NotFound'
+import Contact from './views/info/Contact'
+import InfoPage from './views/info/InfoPage'
 import Sell from './views/Sell'
 import StoreHeader from './views/base/StoreHeader'
 import Account from './views/customer/Account'
@@ -52,6 +54,12 @@ function App() {
           <Route path="/products" element={<Browse />} />
           <Route path="/category/:slug" element={<Browse />} />
           <Route path="/sell" element={<Sell />} />
+          <Route path="/about" element={<InfoPage key="about" name="about" />} />
+          <Route path="/help" element={<InfoPage key="help" name="help" />} />
+          <Route path="/terms" element={<InfoPage key="terms" name="terms" />} />
+          <Route path="/privacy" element={<InfoPage key="privacy" name="privacy" />} />
+          <Route path="/returns" element={<InfoPage key="returns" name="returns" />} />
+          <Route path="/contact" element={<Contact />} />
           <Route path="/search" element={<Search />} />
           <Route path="/shop/:slug" element={<Shop />} />
           <Route path="/cart" element={<Cart />} />

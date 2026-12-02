@@ -83,6 +83,8 @@ Work to finish before real customers or a buyer use StorePilot.
   Implemented: 2026-12-02, `docs/lecture-32-checked`
 - [ ] **Add the default profile picture** at `backend/media/default/default-user.jpg`, and make sure deployment includes it.
 - [ ] **Confirm resale rights** with the course instructor in writing, and check the licenses of any templates and libraries.
-- [ ] **Write your own terms of service and privacy policy.**
+- [ ] **Finish the terms, privacy and returns pages:** drafts are on the site, marked as not in force. Fill in
+  every [bracket] in `frontend/src/views/info/pages.js`, have a lawyer review them, then remove `draft: true`.
+- [ ] **Set `CONTACT_EMAIL`** (and real email settings) so the contact page works.
 - [ ] **Confirm payment options for your market.** M-Pesa and Stripe cards are built.
 - [ ] **Tell shop owners when they are approved,** and tell yourself when a shop is waiting; neither sends email yet.

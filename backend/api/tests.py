@@ -193,3 +193,18 @@ class PasswordUpdateTests(TestCase):
         self.assertEqual(fresh.status_code, 200)
         renew = lambda token: self.client.post('/api/v1/user/token/refresh/', {'refresh': token}).status_code
         self.assertEqual((renew(tokens['refresh']), renew(fresh.json()['refresh'])), (401, 200))
+
+
+class ContactTests(TestCase):
+    def setUp(self):
+        cache.clear()
+
+    def send(self, **data):
+        return self.client.post('/api/v1/contact/', {'name': 'Ann', 'email': 'ann@a.com', 'message': 'Hi', **data})
+
+    def test_reaches_only_the_owner_when_set_up(self):
+        self.assertEqual(self.send().status_code, 503)
+        with self.settings(CONTACT_EMAIL='owner@a.com'):
+            self.assertEqual(self.send(to='victim@a.com').status_code, 200)
+            self.assertEqual(self.send(email='nonsense').status_code, 400)
+        self.assertEqual([(m.to, m.reply_to) for m in mail.outbox], [(['owner@a.com'], ['ann@a.com'])])

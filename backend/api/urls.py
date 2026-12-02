@@ -1,6 +1,7 @@
 from django.urls import path
 from rest_framework_simplejwt.views import TokenBlacklistView, TokenRefreshView
 
+from api import views as api_views
 from customer import views as customer_views
 from store import views as store_views
 from userauths import views as userauths_views
@@ -54,6 +55,7 @@ urlpatterns = [
     path('payment-callback/', store_views.MpesaCallbackAPIView.as_view()),
     path('customer/summary/', customer_views.SummaryAPIView.as_view()),
     path('vendor/register/', vendor_views.ShopRegisterAPIView.as_view()),
+    path('contact/', api_views.ContactAPIView.as_view()),
     path('orders/', store_views.CreateOrderAPIView.as_view()),
     path('category/', store_views.CategoryListAPIView.as_view()),
     path('products/', store_views.ProductListAPIView.as_view()),

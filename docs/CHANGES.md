@@ -1067,3 +1067,4 @@ StorePilot's own design with the same layout as the course demo, on Bootstrap, w
 | Only approved shops are shown and can sell; approve them from the admin list | Anyone allowed to open a shop must not sell before review |
 | "Sell on StorePilot": signed-in users ask for a shop, which waits for approval | Only the admin could create shops |
 | Password change in account settings; other devices are signed out | Only the forgotten-password link existed |
+| About, Help, Contact, Terms, Privacy and Returns pages; policies shown as drafts with gaps for the owner | A shop needs them, but their wording must be yours |
