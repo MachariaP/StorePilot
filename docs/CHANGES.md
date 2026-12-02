@@ -1046,3 +1046,4 @@ SweetAlert2 deliberately misbehaves for Russian-language visitors on Russian and
 | Vendors mark their lines shipped or delivered with courier and tracking number; buyers see it and get an email | Orders stayed "pending" forever |
 | Sign-in limited to 10 a minute and registration to 10 an hour per visitor | Passwords could be guessed without limit |
 | Logging out cancels the refresh token on the server | A copied token stayed usable. An access token still lasts up to 5 minutes |
+| A "page not found" page | Unknown addresses showed an empty page |

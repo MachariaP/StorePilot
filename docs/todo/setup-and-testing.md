@@ -61,6 +61,12 @@ Until then, emails are printed in the Django server terminal.
 - [ ] Create, edit and delete a coupon; reply to a review; upload a shop picture.
 - [ ] Add a product with pictures, colours and sizes; edit it; delete it. Try publishing before and after approving the shop.
 
+## Stock, delivery and missed payments
+
+- [ ] After a real payment, stock drops and the cart empties.
+- [ ] Pay, then close the page at once: the order becomes paid through the webhook, callback or `reconcile_payments`.
+- [ ] As the vendor, mark the order shipped with a tracking number: the buyer sees it and gets an email.
+
 ## Full journey in the browser
 
 - [ ] As a guest: browse, add to cart, create an order, apply a coupon, pay.
