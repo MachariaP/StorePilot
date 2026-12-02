@@ -8,7 +8,12 @@ from rest_framework_simplejwt.views import TokenObtainPairView
 
 from .emails import send_password_reset
 from .models import User
-from .serializers import MyTokenObtainPairSerializer, PasswordResetSerializer, RegisterSerializer
+from .serializers import (
+    MyTokenObtainPairSerializer,
+    PasswordChangeSerializer,
+    PasswordResetSerializer,
+    RegisterSerializer,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -40,3 +45,14 @@ class PasswordResetRequestView(generics.GenericAPIView):
                 logger.exception('Could not send a password reset email')
         # The same answer either way, so nobody can find out who has an account
         return Response({'message': 'If that email has an account, a reset link has been sent.'})
+
+
+class PasswordChangeView(generics.GenericAPIView):
+    permission_classes = [AllowAny]
+    serializer_class = PasswordChangeSerializer
+
+    def post(self, request):
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return Response({'message': 'Password changed. You can now log in.'})

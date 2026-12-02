@@ -1,3 +1,5 @@
+from urllib.parse import parse_qs, urlsplit
+
 from django.contrib.auth import get_user_model
 from django.core import mail
 from django.core.cache import cache
@@ -73,3 +75,27 @@ class PasswordResetRequestTests(TestCase):
     def test_requests_are_rate_limited(self):
         codes = [self.client.post(self.url, {'email': 'x@a.com'}).status_code for _ in range(6)]
         self.assertEqual(codes[-1], 429)
+
+
+class PasswordChangeTests(TestCase):
+    old, new = 'a-long-test-passphrase', 'another-long-passphrase'
+
+    def setUp(self):
+        cache.clear()
+        get_user_model().objects.create_user(username='ray', email='ray@a.com', password=self.old)
+
+    def post(self, path, data):
+        return self.client.post(f'/api/v1/user/{path}/', data)
+
+    def test_link_changes_the_password_once_and_ends_sessions(self):
+        refresh = self.post('token', {'email': 'ray@a.com', 'password': self.old}).json()['refresh']
+        self.post('password-reset', {'email': 'ray@a.com'})
+        link = next(word for word in mail.outbox[0].body.split() if word.startswith('http'))
+        data = {key: value[0] for key, value in parse_qs(urlsplit(link).query).items()}
+
+        self.assertEqual(self.post('password-change', {**data, 'password': '123'}).status_code, 400)
+        self.assertEqual(self.post('password-change', {**data, 'token': 'wrong', 'password': self.new}).status_code, 400)
+        self.assertEqual(self.post('password-change', {**data, 'password': self.new}).status_code, 200)
+        self.assertEqual(self.post('password-change', {**data, 'password': self.old}).status_code, 400)
+        self.assertEqual(self.post('token/refresh', {'refresh': refresh}).status_code, 401)
+        self.assertEqual(self.post('token', {'email': 'ray@a.com', 'password': self.new}).status_code, 200)
