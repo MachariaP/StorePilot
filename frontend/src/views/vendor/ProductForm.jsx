@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { productForm } from '../../utils/productForm'
 import { send } from '../../utils/send'
 import { notify } from '../../utils/toast'
+import { flatCategories } from '../../utils/categories'
 import useGet from '../../utils/useGet'
 import Preview from '../Preview'
 import Rows from './Rows'
@@ -63,7 +64,7 @@ const ProductForm = ({ product, onSaved }) => {
       <label className="form-label w-100">Category
         <select className="form-select mt-1" name="category" value={values.category} onChange={change}>
           <option value="">None</option>
-          {categories.data?.map((item) => <option key={item.id} value={item.id}>{item.title}</option>)}
+          {flatCategories(categories.data).map((item) => <option key={item.id} value={item.id}>{'— '.repeat(item.depth)}{item.title}</option>)}
         </select>
       </label>
       <div className="row">

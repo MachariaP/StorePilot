@@ -849,5 +849,387 @@
    "image": "https://cdn.stocksnap.io/img-thumbs/280h/OTQJFKY0L7.jpg",
    "source": "https://stocksnap.io/photo/coffee-beans-OTQJFKY0L7"
   }
+ },
+ "groups": {
+  "Phones": {
+   "Phones and tablets": [
+    [
+     "Smartphone",
+     "Smartphones"
+    ],
+    [
+     "Mobile Phone",
+     "Mobile phones"
+    ],
+    [
+     "Tablet",
+     "Tablets"
+    ]
+   ],
+   "Phone accessories": [
+    [
+     "Phone Charger",
+     "Chargers"
+    ],
+    [
+     "Headphones",
+     "Headphones"
+    ]
+   ]
+  },
+  "Computing": {
+   "Computers": [
+    [
+     "Laptop",
+     "Laptops"
+    ],
+    [
+     "Monitor",
+     "Monitors"
+    ],
+    [
+     "Work Desk Set",
+     "Desk sets"
+    ]
+   ],
+   "Computer accessories": [
+    [
+     "Keyboard",
+     "Keyboards"
+    ],
+    [
+     "Computer Mouse",
+     "Mice"
+    ]
+   ]
+  },
+  "Electronics": {
+   "TV and audio": [
+    [
+     "Television",
+     "Televisions"
+    ],
+    [
+     "Speaker",
+     "Speakers"
+    ],
+    [
+     "Radio",
+     "Radios"
+    ]
+   ],
+   "Photography": [
+    [
+     "Camera",
+     "Cameras"
+    ],
+    [
+     "Camera Lens",
+     "Lenses"
+    ]
+   ]
+  },
+  "Home": {
+   "Decor and lighting": [
+    [
+     "Table Lamp",
+     "Table lamps"
+    ],
+    [
+     "Wall Clock",
+     "Clocks"
+    ],
+    [
+     "Basket",
+     "Baskets"
+    ]
+   ],
+   "Comfort": [
+    [
+     "Chair",
+     "Chairs"
+    ],
+    [
+     "Pillow",
+     "Pillows"
+    ]
+   ]
+  },
+  "Kitchen": {
+   "Cookware": [
+    [
+     "Cooking Pan",
+     "Pans"
+    ],
+    [
+     "Kettle",
+     "Kettles"
+    ]
+   ],
+   "Tableware": [
+    [
+     "Plate Set",
+     "Plates"
+    ],
+    [
+     "Coffee Mug",
+     "Mugs"
+    ],
+    [
+     "Cutlery Set",
+     "Cutlery"
+    ]
+   ]
+  },
+  "Fashion": {
+   "Clothing and shoes": [
+    [
+     "Jacket",
+     "Jackets"
+    ],
+    [
+     "Sneakers",
+     "Sneakers"
+    ]
+   ],
+   "Fashion accessories": [
+    [
+     "Backpack",
+     "Backpacks"
+    ],
+    [
+     "Sunglasses",
+     "Sunglasses"
+    ],
+    [
+     "Wrist Watch",
+     "Watches"
+    ]
+   ]
+  },
+  "Beauty": {
+   "Makeup": [
+    [
+     "Lipstick",
+     "Lipstick"
+    ],
+    [
+     "Makeup Brushes",
+     "Brushes"
+    ],
+    [
+     "Cosmetics Set",
+     "Cosmetic sets"
+    ]
+   ],
+   "Care and fragrance": [
+    [
+     "Perfume",
+     "Perfumes"
+    ],
+    [
+     "Soap",
+     "Soap"
+    ]
+   ]
+  },
+  "Sports": {
+   "Fitness": [
+    [
+     "Dumbbells",
+     "Dumbbells"
+    ],
+    [
+     "Bicycle",
+     "Bicycles"
+    ]
+   ],
+   "Games": [
+    [
+     "Football",
+     "Football"
+    ],
+    [
+     "Tennis Racket",
+     "Rackets"
+    ],
+    [
+     "Skateboard",
+     "Skateboards"
+    ]
+   ]
+  },
+  "Groceries": {
+   "Fresh food": [
+    [
+     "Fresh Fruit",
+     "Fruit"
+    ],
+    [
+     "Vegetables",
+     "Vegetables"
+    ],
+    [
+     "Bread",
+     "Bread"
+    ]
+   ],
+   "Pantry": [
+    [
+     "Honey",
+     "Honey"
+    ],
+    [
+     "Coffee Beans",
+     "Coffee beans"
+    ]
+   ]
+  },
+  "Books": {
+   "Reading": [
+    [
+     "Books",
+     "Books"
+    ]
+   ],
+   "Writing": [
+    [
+     "Notebook",
+     "Notebooks"
+    ],
+    [
+     "Journal",
+     "Journals"
+    ],
+    [
+     "Fountain Pen",
+     "Pens"
+    ],
+    [
+     "Pencils",
+     "Pencils"
+    ]
+   ]
+  },
+  "Furniture": {
+   "Security": [
+    [
+     "Safe",
+     "Safes"
+    ]
+   ],
+   "Living and dining": [
+    [
+     "Sofa",
+     "Sofas"
+    ],
+    [
+     "Armchair",
+     "Armchairs"
+    ],
+    [
+     "Dining Table",
+     "Dining tables"
+    ]
+   ],
+   "Study and bedroom": [
+    [
+     "Study Desk",
+     "Study desks"
+    ],
+    [
+     "Bookshelf",
+     "Bookshelves"
+    ],
+    [
+     "Bed",
+     "Beds"
+    ]
+   ]
+  },
+  "Office Equipment": {
+   "Computer equipment": [
+    [
+     "Desktop Monitor",
+     "Desktop monitors"
+    ],
+    [
+     "Keyboard",
+     "Office keyboards"
+    ]
+   ],
+   "Desk supplies": [
+    [
+     "Calculator",
+     "Calculators"
+    ],
+    [
+     "Stationery Set",
+     "Stationery"
+    ],
+    [
+     "Notepad",
+     "Notepads"
+    ],
+    [
+     "Whiteboard Markers",
+     "Markers"
+    ]
+   ],
+   "Presentation and calls": [
+    [
+     "Slide Projector",
+     "Projectors"
+    ],
+    [
+     "Telephone Handset",
+     "Telephones"
+    ]
+   ]
+  },
+  "Home Equipment": {
+   "Lighting and clocks": [
+    [
+     "Desk Lamp",
+     "Desk lamps"
+    ],
+    [
+     "Floor Lamp",
+     "Floor lamps"
+    ],
+    [
+     "Wall Clock",
+     "Wall clocks"
+    ]
+   ],
+   "Small appliances": [
+    [
+     "Toaster",
+     "Toasters"
+    ],
+    [
+     "Pouring Kettle",
+     "Pouring kettles"
+    ],
+    [
+     "Coffee Dripper",
+     "Coffee drippers"
+    ]
+   ],
+   "Tools and laundry": [
+    [
+     "Power Drill",
+     "Drills"
+    ],
+    [
+     "Sewing Machine",
+     "Sewing machines"
+    ],
+    [
+     "Clothes Pegs",
+     "Clothes pegs"
+    ]
+   ]
+  }
  }
 }

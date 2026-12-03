@@ -24,7 +24,14 @@ class CatalogueTests(TestCase):
         self.run_command()
         self.run_command()
         self.assertEqual(Product.objects.count(), 130)
-        self.assertEqual({row['n'] for row in Category.objects.annotate(n=Count('product')).values('n')}, {10})
+        menu = self.client.get('/api/v1/category/').json()
+        self.assertEqual({top['product_count'] for top in menu}, {10})
+        furniture = next(top for top in menu if top['title'] == 'Furniture')
+        security = next(group for group in furniture['children'] if group['title'] == 'Security')
+        self.assertEqual([(link['title'], link['product_count']) for link in security['children']], [('Safes', 4)])
+        self.assertEqual(self.client.get(f"/api/v1/products/?category={furniture['slug']}").json()['count'], 10)
+        self.assertEqual(self.client.get(f"/api/v1/products/?category={security['slug']}").json()['count'], 4)
+        self.assertFalse(Product.objects.filter(category__parent=None).exists())
         spread = [row['n'] for row in Vendor.objects.annotate(n=Count('product')).values('n') if row['n']]
         self.assertLessEqual(max(spread) - min(spread), 1)
         shown = self.client.get('/api/v1/products/?page=1&sort=featured').json()['results'][0]
