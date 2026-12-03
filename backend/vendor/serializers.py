@@ -78,7 +78,7 @@ class VendorReviewSerializer(serializers.ModelSerializer):
 class VendorCouponSerializer(serializers.ModelSerializer):
     class Meta:
         model = Coupon
-        fields = ['id', 'code', 'discount', 'active', 'date']  # not who used it
+        fields = ['id', 'code', 'discount', 'expires', 'max_uses', 'active', 'date']  # not who used it
 
     def validate_code(self, code):
         taken = Coupon.objects.filter(vendor=self.context['request'].user.vendor, code=code)

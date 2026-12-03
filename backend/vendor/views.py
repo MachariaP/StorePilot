@@ -14,7 +14,7 @@ from rest_framework_simplejwt.authentication import JWTAuthentication
 
 from store.models import CartOrder, CartOrderItem, Coupon, Notification, Product, Review
 from store.serializers import ProductSerializer, VendorSerializer
-from store.views import public_products
+from store.views import Pages, public_products
 from userauths.serializers import RegisterSerializer, token_pair
 
 from .delivery import update_delivery
@@ -252,9 +252,11 @@ class ShopAPIView(generics.RetrieveAPIView):
 class ShopProductsAPIView(generics.ListAPIView):
     serializer_class = ProductSerializer
     permission_classes = [AllowAny]
+    pagination_class = Pages
 
     def get_queryset(self):
-        return public_products().filter(vendor=get_object_or_404(Vendor, slug=self.kwargs['slug'], active=True))
+        shop = get_object_or_404(Vendor, slug=self.kwargs['slug'], active=True)
+        return public_products().filter(vendor=shop).order_by('-date', 'pk')
 
 
 class ShopCodeAPIView(generics.GenericAPIView):

@@ -1,5 +1,6 @@
 """Payments: Stripe's hosted card page and M-Pesa prompts. The amount always comes from the order."""
 import logging
+import time
 from datetime import timedelta
 
 import stripe
@@ -9,6 +10,8 @@ from django.utils import timezone
 from rest_framework.exceptions import APIException, ValidationError
 
 from . import mpesa
+from .cart import round_money, unit_price
+from .coupons import coupon_problem
 from .errors import PaymentError, PaymentsOff
 from .emails import send_refund_decision
 from .models import Cart, CartOrder, CartOrderItem, Product, RefundRequest
@@ -33,12 +36,24 @@ def _success_url(order, session_id):
     return f'{settings.FRONTEND_URL}/payment-success/{order.oid}?session_id={session_id}'
 
 
-def _require_stock(order):
-    """Refuse to take money for what is no longer there."""
-    for item in order.items.select_related('product'):
-        if item.qty > item.product.stock_qty:
-            raise ValidationError({'order': f'Only {item.product.stock_qty} of {item.product.title} left. '
-                                            'Change your cart and create the order again.'})
+def _require_payable(order):
+    """Refuse to take money for an order that could not be placed as it stands today."""
+    again = 'Check your cart and create the order again.'
+    for item in order.items.select_related('product__vendor'):
+        product = item.product
+        if product.status != Product.Status.PUBLISHED or not product.vendor.active:
+            raise ValidationError({'order': f'{product.title} is no longer available. {again}'})
+        if item.qty > product.stock_qty:
+            raise ValidationError({'order': f'Only {product.stock_qty} of {product.title} left. {again}'})
+        size = product.sizes.filter(name=item.size).first() if item.size else None
+        if ((item.size and not size) or (item.color and not product.colors.filter(name=item.color).exists())
+                or item.price != unit_price(product, size)
+                or item.shipping_amount != round_money(product.shipping_amount * item.qty)):
+            raise ValidationError({'order': f'The price or options of {product.title} have changed. {again}'})
+        for coupon in item.coupon.all():
+            problem = coupon_problem(coupon, order)
+            if problem:
+                raise ValidationError({'order': f'{problem} {again}'})
 
 
 def _take_stock(order):
@@ -90,7 +105,7 @@ def start_mpesa(order, phone):
         _mark_paid(order, CartOrder.Method.MPESA)
         return 'paid'
     close_session(order)  # also refuses while an earlier prompt is waiting
-    _require_stock(order)
+    _require_payable(order)
     order.mpesa_request_id = mpesa.send_prompt(order, phone)
     order.save(update_fields=['mpesa_request_id', 'stripe_session_id'])
     return 'sent'
@@ -134,10 +149,11 @@ def start_payment(order):
             return _success_url(order, old.id)
         if old.status == 'open':
             _stripe(stripe.checkout.Session.expire, old.id)  # only one page can ever take the money
-    _require_stock(order)
+    _require_payable(order)
     session = _stripe(
         stripe.checkout.Session.create,
         mode='payment',
+        expires_at=int(time.time()) + 31 * 60,  # so an open page cannot outlive a price or a shop for long
         payment_method_types=['card'],
         customer_email=order.email,
         client_reference_id=order.oid,

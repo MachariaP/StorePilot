@@ -25,6 +25,8 @@ from drf_yasg import openapi
 from drf_yasg.views import get_schema_view
 from rest_framework import permissions
 
+from userauths import admin_security
+
 schema_view = get_schema_view(
     openapi.Info(
         title='StorePilot API',
@@ -36,6 +38,8 @@ schema_view = get_schema_view(
 )
 
 urlpatterns = [
+    path('admin/login/', admin_security.login),  # before the admin's own, to limit attempts
+    path('admin/second-factor/', admin_security.second_factor, name='second-factor'),
     path('admin/', admin.site.urls),
     path('api/v1/', include('api.urls')),
 ]

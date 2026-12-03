@@ -209,7 +209,7 @@ CONTACT_EMAIL = os.environ.get('CONTACT_EMAIL', '')  # where the contact form's 
 PASSWORD_RESET_TIMEOUT = 60 * 60  # reset links last one hour
 
 REST_FRAMEWORK = {
-    'DEFAULT_THROTTLE_RATES': {'login': '10/min', 'register': '10/hour', 'contact': '5/hour', 'password_reset': '5/hour', 'coupon': '30/hour', 'mpesa': '10/hour', 'sms': '10/hour'},
+    'DEFAULT_THROTTLE_RATES': {'login': '10/min', 'register': '10/hour', 'contact': '5/hour', 'password_reset': '5/hour', 'coupon': '30/hour', 'mpesa': '10/hour', 'sms': '10/hour', 'admin_login': '10/hour', 'admin_code': '10/hour'},
     # Proxies in front of the app, so rate limits see the visitor and cannot be dodged with a forged header
     'NUM_PROXIES': int(os.environ.get('DJANGO_NUM_PROXIES', '0' if DEBUG else '1')),
 }
@@ -266,6 +266,10 @@ JAZZMIN_UI_TWEAKS = {
 }
 
 AUTH_USER_MODEL = 'userauths.User'
+
+# Staff need a code from an authenticator app (`manage.py admin_2fa <email>`). Anyone who has one is always
+# asked; this refuses staff who have none, and is on when hosted
+ADMIN_2FA_REQUIRED = os.environ.get('DJANGO_ADMIN_2FA', 'false' if DEBUG else 'true').lower() == 'true'
 
 # Everything goes to the server log. Errors are also emailed to ERROR_EMAIL when debug is off.
 ERROR_EMAIL = os.environ.get('ERROR_EMAIL', '')

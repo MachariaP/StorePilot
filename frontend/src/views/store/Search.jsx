@@ -1,17 +1,17 @@
 import { useSearchParams } from 'react-router-dom'
 import useGet from '../../utils/useGet'
-import ProductGrid from './ProductGrid'
+import PagedProducts, { usePage } from './PagedProducts'
 import usePageMeta from '../../utils/usePageMeta'
 
 const Results = ({ query }) => {
-  const products = useGet(`search/?query=${encodeURIComponent(query)}`)
+  const [page, turn] = usePage()
+  const products = useGet(`search/?query=${encodeURIComponent(query)}&page=${page}`)
 
   return (
     <>
       {products.loading && <p role="status">Searching…</p>}
       {products.error && <p role="alert" className="alert alert-danger">Could not search the products.</p>}
-      {products.data?.length === 0 && <p>No products match your search.</p>}
-      {products.data && <ProductGrid products={products.data} />}
+      {products.data && <PagedProducts data={products.data} page={page} onTurn={turn} count empty="No products match your search." />}
     </>
   )
 }

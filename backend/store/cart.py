@@ -11,13 +11,17 @@ def round_money(amount):
     return amount.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
 
 
+def unit_price(product, size=None):
+    """What one costs right now, any running sale included."""
+    price = size.price if size and size.price > 0 else product.price
+    percent = percents().get(product.pk)
+    return reduced(price, percent) if percent else price
+
+
 def price_line(line, size=None):
     """Fill in the amounts of a cart line from its product, chosen size and quantity."""
     product = line.product
-    line.price = size.price if size and size.price > 0 else product.price
-    percent = percents().get(product.pk)
-    if percent:
-        line.price = reduced(line.price, percent)
+    line.price = unit_price(product, size)
     line.subtotal = round_money(line.price * line.qty)
     line.shipping_amount = round_money(product.shipping_amount * line.qty)
     tax = Tax.objects.filter(active=True, country__iexact=line.country or '').first()
