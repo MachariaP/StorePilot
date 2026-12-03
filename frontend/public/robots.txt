@@ -5,3 +5,5 @@ Disallow: /payment-success/
 Disallow: /customer/
 Disallow: /vendor/
 Disallow: /create-new-password
+
+Sitemap: https://api.bizpo.co.ke/api/v1/sitemap.xml

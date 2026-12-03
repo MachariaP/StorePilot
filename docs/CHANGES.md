@@ -1139,3 +1139,10 @@ StorePilot's own design with the same layout as the course demo, on Bootstrap, w
 | Not in the course: categories can hold sub-categories (three levels); a category shows everything inside it, and shops can file products at any level | Needed for the menu |
 | Pointing at a category in the top row opens a panel of headings and links; the row is roomier, with arrows instead of a scrollbar. From the keyboard, press Down to enter the panel | Asked for, modelled on Jumia |
 | `seed_catalogue` makes test sub-categories and files the test products into them | So the menu can be tried |
+
+## Prepared for bizpo.co.ke
+
+| Video | StorePilot | Why |
+|---|---|---|
+| The website builds for `https://api.bizpo.co.ke`, to be served at `shop.bizpo.co.ke` on Cloudflare Pages instead of Netlify | The owner's domain; its DNS is already at Cloudflare |
+| Security headers, including a content security policy, are sent with every page | The audit found none |
