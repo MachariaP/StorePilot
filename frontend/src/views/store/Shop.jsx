@@ -1,7 +1,7 @@
 import { useParams } from 'react-router-dom'
 import useGet from '../../utils/useGet'
 import Loaded from '../Loaded'
-import ProductGrid from './ProductGrid'
+import PagedProducts, { usePage } from './PagedProducts'
 import usePageMeta from '../../utils/usePageMeta'
 
 export const ShopHeader = ({ shop }) => (
@@ -19,14 +19,15 @@ export const ShopHeader = ({ shop }) => (
 const Shop = () => {
   const { slug } = useParams()
   const shop = useGet(`shop/${encodeURIComponent(slug)}/`)
-  const products = useGet(`shop/${encodeURIComponent(slug)}/products/`)
+  const [page, turn] = usePage()
+  const products = useGet(`shop/${encodeURIComponent(slug)}/products/?page=${page}`)
   usePageMeta(shop.data?.name ?? 'Shop')
 
   return (
     <main className="container py-4 flex-grow-1">
       <Loaded result={shop} what="the shop">{(data) => <ShopHeader shop={data} />}</Loaded>
       <Loaded result={products} what="the products">
-        {(data) => (data.length === 0 ? <p className="text-center">No products yet.</p> : <ProductGrid products={data} />)}
+        {(data) => <PagedProducts data={data} page={page} onTurn={turn} empty="No products yet." />}
       </Loaded>
     </main>
   )

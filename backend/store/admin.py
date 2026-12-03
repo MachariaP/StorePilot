@@ -95,7 +95,7 @@ class NotificationAdmin(admin.ModelAdmin):
 
 @admin.register(Coupon)
 class CouponAdmin(admin.ModelAdmin):
-    list_display = ['code', 'vendor', 'discount', 'active', 'date']
+    list_display = ['code', 'vendor', 'discount', 'expires', 'max_uses', 'active', 'date']
     list_filter = ['active']
     search_fields = ['code', 'vendor__name']
 

@@ -1111,3 +1111,12 @@ StorePilot's own design with the same layout as the course demo, on Bootstrap, w
 | Each shop gets a permanent random Shop ID (`SP-XXXXXX`), shown on its page and searchable in the admin; shop names must be unique | To trace shops in case of fraud and stop look-alike names |
 | One shop per verified number. Vendors can edit their shop later but not the ID or verified number (staff can change the number) | Keeps the trail intact |
 | Texts go through Africa’s Talking; without keys a development server prints the code in its terminal. Codes last 10 minutes, allow 5 tries, and are limited to 5 a day per number | Costs and guessing |
+
+## Audit fixes: stale orders, admin sign-in, coupon limits, paged lists
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Starting a payment is refused if the shop, product, options, price, shipping, stock or coupon changed since the order was placed; a Stripe page expires after 31 minutes | An old order could be paid at an old price from a suspended shop |
+| Admin sign-in is limited to 10 tries an hour; a staff account with an authenticator app must give its code, and a hosted site requires one (`manage.py admin_2fa <email>`) | The admin controls money and approvals |
+| Coupons have an optional last day and use limit, and each buyer (account or email) can use one once | Codes never ran out |
+| Product, search and shop lists always come 12 at a time, with page buttons | Lists grew without end |

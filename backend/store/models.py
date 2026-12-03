@@ -339,6 +339,9 @@ class Coupon(models.Model):
     code = models.CharField(max_length=1000)
     discount = models.PositiveIntegerField(default=1, validators=[MinValueValidator(1), MaxValueValidator(100)],
                                            help_text='Percent off')
+    expires = models.DateField('Last day', null=True, blank=True, help_text='Empty: no end date')
+    max_uses = models.PositiveIntegerField('Use limit', null=True, blank=True, validators=[MinValueValidator(1)],
+                                           help_text='Paid orders in total. Each buyer may use it once')
     active = models.BooleanField(default=True)
     date = models.DateTimeField(auto_now_add=True)
 

@@ -5,6 +5,7 @@ from django.db import transaction
 from rest_framework.exceptions import ValidationError
 
 from .cart import price_line, round_money
+from .coupons import coupon_problem
 from .models import CartOrder, CartOrderItem, Coupon, Product
 from .payments import close_session
 
@@ -67,6 +68,10 @@ def apply_coupon(order, code):
     coupons = {c.vendor_id: c for c in Coupon.objects.filter(code=code, active=True)}
     if not coupons:
         raise ValidationError({'coupon_code': 'Coupon does not exist.'})
+    problems = {vendor: coupon_problem(coupon, order) for vendor, coupon in coupons.items()}
+    coupons = {vendor: coupon for vendor, coupon in coupons.items() if not problems[vendor]}
+    if not coupons:
+        raise ValidationError({'coupon_code': next(iter(problems.values()))})
     lines = list(order.items.filter(vendor__in=coupons))
     if not lines:
         raise ValidationError({'coupon_code': 'This coupon does not apply to anything in your order.'})

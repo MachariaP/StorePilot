@@ -1,7 +1,10 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 
+from . import admin_security
 from .models import Profile, User
+
+admin.site.has_permission = admin_security.has_permission  # staff, and past the second step
 
 
 @admin.register(User)

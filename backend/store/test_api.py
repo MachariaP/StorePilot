@@ -18,13 +18,13 @@ class CatalogApiTests(TestCase):
     def test_lists_only_what_is_public(self):
         categories = self.client.get('/api/v1/category/').json()
         self.assertEqual([c['title'] for c in categories], ['Shown'])
-        products = self.client.get('/api/v1/products/').json()
+        products = self.client.get('/api/v1/products/').json()['results']
         self.assertEqual([p['title'] for p in products], ['Live'])
 
     def test_query_count_does_not_grow_with_products(self):
         for n in range(5):
             Product.objects.create(title=f'More {n}', vendor=self.vendor)
-        with self.assertNumQueries(7):
+        with self.assertNumQueries(8):  # one of them counts the pages
             self.client.get('/api/v1/products/')
 
     def test_one_product_by_slug_and_drafts_stay_hidden(self):

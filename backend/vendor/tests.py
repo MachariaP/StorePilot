@@ -134,7 +134,7 @@ class ShopTests(VendorTestCase):
         Vendor.objects.update(active=True)
         Product.objects.create(title='Draft', vendor=self.shop, status='draft')
         self.assertEqual(self.client.get('/api/v1/shop/mine/').json()['name'], 'Mine')
-        self.assertEqual([p['title'] for p in self.client.get('/api/v1/shop/mine/products/').json()], ['Mug'])
+        self.assertEqual([p['title'] for p in self.client.get('/api/v1/shop/mine/products/').json()['results']], ['Mug'])
         self.assertEqual(self.client.get('/api/v1/shop/none/products/').status_code, 404)
 
 

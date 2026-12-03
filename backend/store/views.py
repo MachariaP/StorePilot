@@ -49,13 +49,10 @@ SORTS = {'featured': ('-featured', '-date'), 'newest': ('-date',), 'price': ('pr
          'rating': ('-rating', '-date')}
 
 
-class OptionalPages(PageNumberPagination):
-    """A page at a time when ?page= is given; otherwise the whole list, as before."""
+class Pages(PageNumberPagination):
+    """Product lists always come a page at a time, however many there are."""
 
     page_size = 12
-
-    def paginate_queryset(self, queryset, request, view=None):
-        return super().paginate_queryset(queryset, request, view) if 'page' in request.query_params else None
 
 
 class ProductListAPIView(generics.ListAPIView):
@@ -63,7 +60,7 @@ class ProductListAPIView(generics.ListAPIView):
 
     serializer_class = ProductSerializer
     permission_classes = [AllowAny]
-    pagination_class = OptionalPages
+    pagination_class = Pages
 
     def get_queryset(self):
         filters = ProductFilterSerializer(data=self.request.query_params)
@@ -75,7 +72,7 @@ class ProductListAPIView(generics.ListAPIView):
                 products = products.filter(**{lookup: chosen[name]})
         if chosen.get('in_stock'):
             products = products.filter(in_stock=True)
-        return products.order_by(*SORTS[chosen['sort']], 'pk') if 'sort' in chosen else products
+        return products.order_by(*SORTS[chosen.get('sort', 'newest')], 'pk')
 
 
 class ProductSearchAPIView(generics.ListAPIView):
@@ -83,13 +80,15 @@ class ProductSearchAPIView(generics.ListAPIView):
 
     serializer_class = ProductSerializer
     permission_classes = [AllowAny]
+    pagination_class = Pages
 
     def get_queryset(self):
         query = self.request.query_params.get('query', '').strip()
         if not query:
             return public_products().none()
         return public_products().filter(
-            Q(title__icontains=query) | Q(description__icontains=query) | Q(category__title__icontains=query))
+            Q(title__icontains=query) | Q(description__icontains=query) | Q(category__title__icontains=query)
+        ).order_by('-date', 'pk')
 
 
 class ProductDetailAPIView(generics.RetrieveAPIView):

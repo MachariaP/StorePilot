@@ -51,6 +51,8 @@ python3 -c "import secrets; print(secrets.token_urlsafe(64))"
 ```
 
 - [ ] After the first deploy, open `/admin/` and create your superuser (run `python manage.py createsuperuser` in the service's shell).
+- [ ] In the same shell run `python manage.py admin_2fa YOUR-EMAIL` and add the key to an authenticator app;
+  the hosted admin refuses accounts without one.
 - [ ] Do **not** set `ALLOWED_HOSTS` to `*` or `DJANGO_DEBUG` to `true`.
 
 ## 4. Postgres database

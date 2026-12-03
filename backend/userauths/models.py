@@ -53,6 +53,14 @@ class Profile(models.Model):
         super().save(*args, **kwargs)
 
 
+class SecondFactor(models.Model):
+    """The key a staff member's authenticator app shares with us."""
+
+    user = models.OneToOneField(User, on_delete=models.CASCADE)
+    secret = models.CharField(max_length=32)
+    last_step = models.BigIntegerField(default=0)  # a code works once
+
+
 @receiver(post_save, sender=User)
 def create_or_save_user_profile(sender, instance, created, raw=False, **kwargs):
     if raw:  # fixtures bring their own profiles

@@ -18,7 +18,7 @@ export const CouponTable = ({ coupons, onDelete }) => (
             <tr key={coupon.id}>
               <th scope="row"><Link to={`/vendor/coupons/${coupon.id}`}>{coupon.code}</Link></th>
               <td className="text-end">{coupon.discount}%</td>
-              <td>{coupon.active ? 'Active' : 'Off'}</td>
+              <td>{coupon.active ? 'Active' : 'Off'}{coupon.expires && `, until ${coupon.expires}`}</td>
               <td className="text-end">
                 <button type="button" className="btn btn-sm btn-outline-danger" aria-label={`Delete ${coupon.code}`}
                   onClick={() => onDelete?.(coupon)}>

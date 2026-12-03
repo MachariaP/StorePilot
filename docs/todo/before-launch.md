@@ -104,3 +104,8 @@ Work to finish before real customers or a buyer use StorePilot.
 - [ ] **Verify existing shops:** shops made before this have no verified number.
 - [ ] **Decide what else to check before approving a shop** (national ID, KRA PIN, business permit); a phone number alone
   does not prove who someone is.
+
+## Admin sign-in
+
+- [ ] **Give every staff account an authenticator key** on the server: `python manage.py admin_2fa you@example.com`,
+  and add it to an authenticator app. A hosted admin refuses accounts without one.
