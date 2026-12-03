@@ -14,6 +14,7 @@ from django.core.cache import cache
 from django.core.management import CommandError, call_command
 from django.db import DatabaseError
 from django.test import SimpleTestCase, TestCase
+from storages.backends.s3 import S3Storage
 
 from store.models import Product
 from vendor.models import Vendor
@@ -22,7 +23,7 @@ from vendor.models import Vendor
 def load_settings(**env):
     """Read the settings afresh in a clean process with only these variables set."""
     code = ('import json, backend.settings as s; print(json.dumps({"debug": s.DEBUG, '
-            '"hosts": s.ALLOWED_HOSTS, "storage": s.STORAGES["default"]["BACKEND"], '
+            '"hosts": s.ALLOWED_HOSTS, "storage": s.STORAGES["default"]["BACKEND"], "options": s.STORAGES["default"].get("OPTIONS", {}), '
             '"db": s.DATABASES["default"]["ENGINE"], "docs": getattr(s, "API_DOCS", None), "cache": getattr(s, "CACHES", {}).get("default", {}).get("BACKEND", "memory")}))')
     clean = {'PATH': os.environ['PATH'], 'PYTHON_DOTENV_DISABLED': '1', **env}
     done = subprocess.run([sys.executable, '-c', code], cwd=settings.BASE_DIR, env=clean, capture_output=True, text=True)
@@ -137,6 +138,12 @@ class StorageSettingsTests(SimpleTestCase):
     def test_uploads_go_to_s3_only_when_a_bucket_is_named(self):
         self.assertIn('FileSystemStorage', load_settings()['storage'])
         self.assertIn('S3Storage', load_settings(AWS_STORAGE_BUCKET_NAME='b')['storage'])
+        r2 = {'AWS_STORAGE_BUCKET_NAME': 'b', 'AWS_S3_ENDPOINT_URL': 'https://id.r2.cloudflarestorage.com'}
+        with self.assertRaisesMessage(AssertionError, 'AWS_S3_CUSTOM_DOMAIN'):  # pictures would have no public address
+            load_settings(**r2)
+        options = load_settings(**r2, AWS_S3_CUSTOM_DOMAIN='media.a.test')['options']
+        self.assertEqual((options['endpoint_url'], options['region_name']), (r2['AWS_S3_ENDPOINT_URL'], 'auto'))
+        self.assertEqual(S3Storage(**options).url('products/x.jpg'), 'https://media.a.test/products/x.jpg')
 
 
 class HostedSettingsTests(SimpleTestCase):

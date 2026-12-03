@@ -6,7 +6,7 @@
 | Shop website | `shop.bizpo.co.ke` | Cloudflare Workers, static files (the domain's DNS is already there) |
 | API and admin | `api.bizpo.co.ke` | Railway |
 | Database | private | Railway PostgreSQL |
-| Uploaded pictures | bucket | Amazon S3 |
+| Uploaded pictures | `media.bizpo.co.ke` | Cloudflare R2 |
 
 **Nothing here has been done yet.** Each service needs your own account and may charge you; check current
 prices first. Screens and button names change, so follow what each service shows. Work through in order.
@@ -23,23 +23,22 @@ The code is already on GitHub. `.env`, the database, uploaded files and dependen
 
 - [ ] Decide whether the repository stays private. It should, if you plan to sell the code.
 
-## 2. Amazon S3 for uploaded files
+## 2. Cloudflare R2 for uploaded files
 
-Railway's disk is wiped on every deploy, so uploaded pictures need S3 (or similar).
+Railway's disk is wiped on every deploy, so uploaded pictures need a bucket.
 
-- [ ] Create a bucket. Keep ACLs disabled. Turn off only the two "block public access" settings that mention bucket **policies**.
-- [ ] Add this bucket policy, with your bucket name. It lets anyone **read** files and nothing else:
-
-```json
-{
-  "Version": "2012-10-17",
-  "Statement": [{"Effect": "Allow", "Principal": "*", "Action": "s3:GetObject", "Resource": "arn:aws:s3:::YOUR-BUCKET/*"}]
-}
-```
-
-- [ ] Create an IAM user for the site only, allowed `s3:GetObject`, `s3:PutObject` and `s3:DeleteObject` on `arn:aws:s3:::YOUR-BUCKET/*`. Do not give it full S3 access or console access.
-- [ ] Create its access key. These settings go into Railway in section 3: `AWS_STORAGE_BUCKET_NAME`, `AWS_S3_REGION_NAME`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`.
+- [ ] In Cloudflare, open **R2** and create a bucket named `storepilot-media`. R2 may ask for a payment method.
+- [ ] In the bucket's settings add the **custom domain** `media.bizpo.co.ke`. Everything in the bucket can then
+  be viewed by anyone, so keep only public pictures in it. Leave the `r2.dev` address off.
+- [ ] Create an R2 **API token** with **Object Read & Write**, limited to this bucket only. Copy its two keys
+  straight into Railway; the secret is shown once.
+- [ ] Railway variables: `AWS_STORAGE_BUCKET_NAME=storepilot-media`,
+  `AWS_S3_ENDPOINT_URL=https://ACCOUNT_ID.r2.cloudflarestorage.com` (shown on the R2 pages),
+  `AWS_S3_CUSTOM_DOMAIN=media.bizpo.co.ke`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`.
 - [ ] Upload the default pictures (`default/default-user.jpg`, `vendor.jpg`, `category.jpg`, `product.jpg`) to the bucket.
+
+Amazon S3 works too: leave the two `AWS_S3_ENDPOINT_URL` and `AWS_S3_CUSTOM_DOMAIN` settings unset and set
+`AWS_S3_REGION_NAME`; the bucket policy must allow public reading only.
 
 ## 3. Railway: the API
 
@@ -144,7 +143,7 @@ DATABASE_URL=postgresql://... scripts/backup.sh
 pg_restore --no-owner --dbname=postgresql://.../empty_database backups/FILE.dump
 ```
 
-- [ ] Turn on versioning for the S3 bucket, so overwritten or deleted pictures can be recovered.
+- [ ] Keep a copy of the uploaded pictures somewhere else; the bucket alone is not a backup.
 - [ ] In Railway, set the health check path to `/api/v1/health/`.
 - [ ] Point an uptime monitor at the same address and at the website.
 - [ ] Set `ERROR_EMAIL` so server errors are emailed to you.

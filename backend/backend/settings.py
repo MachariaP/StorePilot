@@ -174,7 +174,8 @@ STORAGES = {
                     else 'whitenoise.storage.CompressedStaticFilesStorage'},
 }
 
-# Uploaded files go to Amazon S3 when a bucket is named; otherwise they stay in backend/media
+# Uploaded files go to a bucket when one is named (Amazon S3, or Cloudflare R2 by giving its endpoint);
+# otherwise they stay in backend/media
 if os.environ.get('AWS_STORAGE_BUCKET_NAME'):
     STORAGES['default'] = {'BACKEND': 'storages.backends.s3.S3Storage', 'OPTIONS': {
         'bucket_name': os.environ['AWS_STORAGE_BUCKET_NAME'],
@@ -183,6 +184,15 @@ if os.environ.get('AWS_STORAGE_BUCKET_NAME'):
         'file_overwrite': False,    # two uploads called photo.jpg must not replace each other
         'object_parameters': {'CacheControl': 'max-age=86400'},
     }}  # keys are read from AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY
+    if os.environ.get('AWS_S3_ENDPOINT_URL'):  # R2: uploads use this address, visitors use the public domain
+        if not os.environ.get('AWS_S3_CUSTOM_DOMAIN'):
+            raise ImproperlyConfigured('Set AWS_S3_CUSTOM_DOMAIN, the bucket\'s public domain.')
+        STORAGES['default']['OPTIONS'].update(
+            endpoint_url=os.environ['AWS_S3_ENDPOINT_URL'], custom_domain=os.environ['AWS_S3_CUSTOM_DOMAIN'],
+            region_name='auto')
+        # R2 refuses the extra checksums newer boto3 sends unless asked not to
+        os.environ.setdefault('AWS_REQUEST_CHECKSUM_CALCULATION', 'when_required')
+        os.environ.setdefault('AWS_RESPONSE_CHECKSUM_VALIDATION', 'when_required')
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
