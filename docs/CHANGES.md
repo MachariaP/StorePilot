@@ -1130,4 +1130,4 @@ StorePilot's own design with the same layout as the course demo, on Bootstrap, w
 | Phones get a bottom bar (home, shop, search, cart, account), and a fixed price bar on product, cart and checkout pages | Chosen from Stitch |
 | Product page: pictures with a thumbnail row, specification table, seller box and reviews in place of tabs | Chosen from Stitch |
 | Cart and checkout are numbered steps with the total kept on screen; M-Pesa shows a waiting screen with a countdown, then check again or change number | Chosen from Stitch, without its drawing of a PIN box |
-| Category chips with product counts on the home and category pages | Chosen from Stitch |
+| Categories with their pictures and product counts on the home and category pages | Counts chosen from Stitch; text-only chips were replaced because the pictures looked better |

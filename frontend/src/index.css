@@ -66,11 +66,13 @@ table, dd, .price { font-variant-numeric: tabular-nums; }
 .category-bar a { color: var(--sp-ink); text-decoration: none; font-size: .9rem; display: flex; align-items: center; gap: .45rem; padding: .65rem 0; border-bottom: 2px solid transparent; }
 .category-bar a:hover, .category-bar a.active { color: var(--sp-accent); border-bottom-color: var(--sp-bright); }
 
-.chips { display: flex; flex-wrap: wrap; gap: .5rem; }
-.chips a { display: inline-flex; align-items: center; gap: .5rem; border: 1px solid #e3dac6; background: #fffdf8; color: var(--sp-ink); text-decoration: none; border-radius: 99px; padding: .35rem .5rem .35rem .9rem; font-size: .9rem; font-weight: 500; }
-.chips a:hover { border-color: var(--sp-bright); }
-.chips a[aria-current] { background: var(--sp-olive); border-color: var(--sp-olive); color: #fff; }
-.chips small { background: var(--sp-tint); color: var(--sp-accent-dark); border-radius: 99px; padding: 0 .5rem; font-variant-numeric: tabular-nums; }
+.category-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: .25rem .75rem; }
+.category-grid a { height: 100%; border-radius: .5rem; position: relative; } /* keeps hidden text inside the swiped row */
+.category-grid a:hover, .category-grid a[aria-current] { background: var(--sp-tint); }
+.category-grid a[aria-current] { font-weight: 700; }
+.category-grid small { margin-left: auto; color: #6f6a5c; font-variant-numeric: tabular-nums; }
+/* On a phone the category page keeps them in one swiped row, so the products stay near the top */
+@media (max-width: 575.98px) { .browse-categories .category-grid { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: max-content; overflow-x: auto; } }
 
 .steps { display: flex; gap: .5rem; list-style: none; padding: 0; counter-reset: step; flex-wrap: wrap; }
 .steps li { counter-increment: step; display: flex; align-items: center; gap: .5rem; font-size: .9rem; padding: .3rem .8rem .3rem .3rem; border-radius: 99px; background: #fffdf8; border: 1px solid #e3dac6; }

@@ -60,8 +60,8 @@ test('search has a labelled box and asks for a word before searching', () => {
 })
 
 test('categories lead to their own pages, which filter and page on the server', () => {
-  const chips = render(<CategoryChips categories={[{ id: 1, slug: 'home', title: 'Home', product_count: 7 }]} current="home" />)
-  for (const text of ['href="/category/home"', 'aria-current="page"', '>7<']) expect(chips).toContain(text)
+  const list = render(<CategoryChips categories={[{ id: 1, slug: 'home', title: 'Home', image: '/h.png', product_count: 7 }]} current="home" />)
+  for (const text of ['href="/category/home"', 'src="/h.png"', 'aria-current="page"', '>7<']) expect(list).toContain(text)
   const path = browsePath('home', new URLSearchParams('min_price=5&page=2&junk=1'))
   expect(path).toBe('products/?page=2&sort=newest&category=home&min_price=5')
   expect(render(<Filters params={new URLSearchParams('sort=price')} />)).toContain('value="price" selected')
