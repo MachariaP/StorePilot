@@ -1,10 +1,21 @@
-# Putting StorePilot online
+# Putting StorePilot online at bizpo.co.ke
 
-The plan follows the course: code on GitHub, API and database on Railway, uploaded files on
-Amazon S3, website on Netlify. **Nothing here has been done yet.** Each service needs your own
-account and may charge you; check current prices first. Work through the sections in order.
+| Part | Address | Host |
+|---|---|---|
+| The site already there | `bizpo.co.ke`, `www.bizpo.co.ke` | **Leave as it is** |
+| Shop website | `shop.bizpo.co.ke` | Cloudflare Pages (the domain's DNS is already at Cloudflare) |
+| API and admin | `api.bizpo.co.ke` | Railway |
+| Database | private | Railway PostgreSQL |
+| Uploaded pictures | bucket | Amazon S3 |
+
+**Nothing here has been done yet.** Each service needs your own account and may charge you; check current
+prices first. Screens and button names change, so follow what each service shows. Work through in order.
 
 Never commit `.env` files or paste keys into chats. Enter them in each service's settings page.
+
+**Protect the existing site and email:** do not edit the records for `bizpo.co.ke` and `www`, the mail (MX)
+records or the existing text (TXT) records, and do not change settings that apply to the whole domain in
+Cloudflare (such as the SSL mode) for the shop's sake.
 
 ## 1. GitHub
 
@@ -33,18 +44,22 @@ Railway's disk is wiped on every deploy, so uploaded pictures need S3 (or simila
 ## 3. Railway: the API
 
 - [ ] Create a project from the GitHub repository and set the service's **root directory** to `backend`. `backend/Procfile` starts it (migrations, static files, then Gunicorn).
-- [ ] Generate a public domain for the service.
+- [ ] Add the custom domain `api.bizpo.co.ke`. In Cloudflare DNS add exactly the records Railway shows, with the
+  proxy **off** ("DNS only"). Wait until Railway says the certificate is ready.
 - [ ] Add these variables:
 
 | Variable | Value |
 |---|---|
 | `DJANGO_SECRET_KEY` | A new long random value; make it with the command below |
-| `DJANGO_ALLOWED_HOSTS` | Your API's domain, without `https://` (Railway's own domain is added automatically) |
-| `CORS_ALLOWED_ORIGINS` | The website's address, such as `https://yoursite.netlify.app` (no trailing slash) |
-| `FRONTEND_URL` | The same website address |
+| `DJANGO_ALLOWED_HOSTS` | `api.bizpo.co.ke` (Railway's own address is added automatically) |
+| `CORS_ALLOWED_ORIGINS` | `https://shop.bizpo.co.ke` |
+| `FRONTEND_URL` | `https://shop.bizpo.co.ke` |
 | `DATABASE_URL` | From section 4 |
 | `AWS_...` | From section 2 |
-| Payment and email settings | See [todo/setup-and-testing.md](todo/setup-and-testing.md) |
+| Email, payment and text-message settings | Sections 6 and 8 below, and [todo/setup-and-testing.md](todo/setup-and-testing.md) |
+
+Leave `DJANGO_NUM_PROXIES` unset while the `api` record is "DNS only". If you later turn Cloudflare's proxy on
+for it, set `2`, or the sign-in limits will treat all visitors as one.
 
 ```bash
 python3 -c "import secrets; print(secrets.token_urlsafe(64))"
@@ -63,32 +78,55 @@ python3 -c "import secrets; print(secrets.token_urlsafe(64))"
 
 The hosted database starts empty. Do not point your own computer at it for everyday work.
 
-## 5. Netlify: the website
+## 5. Cloudflare Pages: the website
 
-- [ ] Create a site from the GitHub repository with **base directory** `frontend`. `frontend/netlify.toml` sets the build.
-- [ ] Add `VITE_API_URL` = `https://YOUR-API-DOMAIN/api/v1/` (with the trailing slash) before the first build. Without it the website looks for the API on the visitor's own computer.
-- [ ] Put the site's address into `CORS_ALLOWED_ORIGINS` and `FRONTEND_URL` on Railway, and redeploy the API.
+- [ ] In Cloudflare, create a **Pages** project from the GitHub repository, production branch `main`.
+- [ ] Root directory `frontend`, build command `npm run build`, output directory `dist`.
+- [ ] Add the custom domain `shop.bizpo.co.ke`. Pages adds the DNS record itself.
 
-## 6. After it is online
+The repository already holds the rest: `frontend/.env.production` (the API's address), `public/_headers`
+(security headers), `.node-version`, and `robots.txt`. Pages sends every unknown address to the app because
+there is no `404.html`; if it warns that the rule in `_redirects` is ignored, that is why. (That rule is for
+Netlify, which also works: see `netlify.toml`.)
 
+## 6. Email (Brevo)
+
+The domain already has a Brevo verification record. If that account is yours:
+
+- [ ] In Brevo, authenticate `bizpo.co.ke` and add the records it shows. A domain may have only **one** SPF
+  record: if Brevo asks for SPF, add its `include:` to the existing line, do not add a second.
+- [ ] On Railway set `EMAIL_BACKEND=django.core.mail.backends.smtp.EmailBackend`,
+  `EMAIL_HOST=smtp-relay.brevo.com`, `EMAIL_PORT=587`, `EMAIL_HOST_USER` and `EMAIL_HOST_PASSWORD` (the SMTP
+  login and key from Brevo), and `DEFAULT_FROM_EMAIL=StorePilot <no-reply@bizpo.co.ke>`.
+- [ ] Set `CONTACT_EMAIL` and `ERROR_EMAIL` to an inbox you read.
+- [ ] Some hosting plans block outgoing mail ports. If the test below times out, ask Railway or use another port
+  Brevo offers.
+- [ ] Test in the Railway shell: `python manage.py check_services --email YOU`.
+
+## 7. After it is online
+
+- [ ] `https://api.bizpo.co.ke/api/v1/health/` answers `{"status": "ok"}`, and `https://shop.bizpo.co.ke` loads
+  products and survives reloading a product page.
+- [ ] Check that `https://bizpo.co.ke` and your email still work.
+- [ ] Add your categories in the admin. **Do not** load the demo or test products.
 - [ ] Run through [todo/setup-and-testing.md](todo/setup-and-testing.md) on the live site, still with **test** payment keys.
 - [ ] Finish [todo/before-launch.md](todo/before-launch.md) before real customers or money.
 - [ ] Once HTTPS works everywhere, raise `DJANGO_HSTS_SECONDS` (for example to `31536000`).
 
-## 7. Never lose a payment
+## 8. Never lose a payment
 
-- [ ] In Stripe, add a webhook for `checkout.session.completed` pointing to `https://YOUR-API/api/v1/stripe-webhook/`, and set `STRIPE_WEBHOOK_SECRET`.
-- [ ] Set `MPESA_CALLBACK_URL` to `https://YOUR-API/api/v1/payment-callback/`.
+- [ ] In Stripe, add a webhook for `checkout.session.completed` pointing to
+  `https://api.bizpo.co.ke/api/v1/stripe-webhook/`, and set `STRIPE_WEBHOOK_SECRET`.
+- [ ] Set `MPESA_CALLBACK_URL` to `https://api.bizpo.co.ke/api/v1/payment-callback/`.
 - [ ] Schedule `python manage.py reconcile_payments` every 5 minutes (a Railway cron service), with the same settings as the API.
 
-## 8. Search engines
+## 9. Search engines
 
-- [ ] In `frontend/public/_redirects`, above the last line, add `/sitemap.xml  https://YOUR-API/api/v1/sitemap.xml  200`.
-- [ ] Add `Sitemap: https://YOUR-SITE/sitemap.xml` to `frontend/public/robots.txt`, then register the site with Google Search Console.
+- [ ] Register `shop.bizpo.co.ke` with Google Search Console. `robots.txt` already names the sitemap on the API.
 
 Pages are built in the browser, so social networks show only the site-wide title and description.
 
-## 9. Backups and monitoring
+## 10. Backups and monitoring
 
 - [ ] Turn on Railway's database backups.
 - [ ] Also keep your own copies somewhere else, with the command below (needs the PostgreSQL client tools, same major version as the server or newer).
