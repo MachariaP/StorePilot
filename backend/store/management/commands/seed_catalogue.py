@@ -52,7 +52,7 @@ def safe_picture(size):
 
 
 class Command(BaseCommand):
-    help = 'Add test products, 10 per category (development only); --remove takes them away.'
+    help = 'Add test products and sub-categories, 10 products per category (development only); --remove takes them away.'
 
     def add_arguments(self, parser):
         parser.add_argument('--remove', action='store_true')
@@ -71,6 +71,7 @@ class Command(BaseCommand):
         new = {title: items for title, items in data['categories'].items()
                if not Product.objects.filter(slug__regex=rf'^{PREFIX}{slugify(title)}-[0-9]+$').exists()}
         if not new:
+            self.file_into_subcategories(data)
             self.stdout.write('The test catalogue is already there; nothing added.')
             return
         shops = list(Vendor.objects.filter(active=True).order_by('pk')[:2])
@@ -80,7 +81,7 @@ class Command(BaseCommand):
 
         start = number = Product.objects.filter(slug__startswith=PREFIX).count()
         for title, items in new.items():
-            category = (Category.objects.filter(title=title).first()
+            category = (Category.objects.filter(title=title, parent=None).first()
                         or Category.objects.create(title=title, slug=CATEGORY_PREFIX + slugify(title)))
             seen = {}
             for index, item in enumerate(items):
@@ -103,7 +104,31 @@ class Command(BaseCommand):
                 number += 1
         for slug, item in data['existing'].items():
             Product.objects.filter(slug=slug).update(image=item['image'])
+        self.file_into_subcategories(data)
         self.stdout.write(self.style.SUCCESS(f'Added {number - start} products in {len(new)} categories.'))
+
+    def file_into_subcategories(self, data):
+        """Make the headings and links of each menu, and move test products from the top category into them."""
+        for title, headings in data['groups'].items():
+            top = Category.objects.filter(title=title, parent=None).first()
+            if not top:
+                continue
+            for heading, links in headings.items():
+                group = self.inside(top, title, heading)
+                for noun, label in links:
+                    leaf = self.inside(group, title, label)
+                    slugs = [f'{PREFIX}{slugify(title)}-{index}'
+                             for index, item in enumerate(data['categories'][title]) if item['noun'] == noun]
+                    Product.objects.filter(slug__in=slugs, category=top).update(category=leaf)
+                    picture = Product.objects.filter(category=leaf).values_list('image', flat=True).first()
+                    for category in (leaf, group):
+                        if picture and str(category.image) == 'category.jpg':
+                            category.image = picture
+                            category.save()
+
+    def inside(self, parent, title, name):
+        return Category.objects.get_or_create(
+            slug=f'{CATEGORY_PREFIX}{slugify(title)}-{slugify(name)}', defaults={'title': name, 'parent': parent})[0]
 
     def start_sale(self, hours):
         products = Product.objects.filter(slug__startswith=PREFIX, featured=True, vendor__active=True)[:10]
@@ -125,11 +150,13 @@ class Command(BaseCommand):
                 removed += 1
             except ProtectedError:  # it was bought during testing, and order records stay
                 product.status = Product.Status.DISABLED
+                while product.category and product.category.parent:  # so the test menus can go
+                    product.category = product.category.parent
                 product.save()
                 kept += 1
-        for category in Category.objects.all():
+        for category in sorted(Category.objects.all(), key=lambda item: -item.depth()):  # insides first
             if category.slug.startswith(CATEGORY_PREFIX):
-                if not Product.objects.filter(category=category).exists():
+                if not (Product.objects.filter(category=category).exists() or category.subcategories.exists()):
                     category.delete()
             elif str(category.image).startswith('https://'):
                 category.image = f'category/{category.slug}.png'

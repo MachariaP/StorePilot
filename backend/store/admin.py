@@ -29,7 +29,8 @@ def inline(model_class):
 
 @admin.register(Category)
 class CategoryAdmin(admin.ModelAdmin):
-    list_display = ['title', 'slug', 'active']
+    list_display = ['title', 'parent', 'slug', 'active']
+    list_filter = ['active', 'parent']
     search_fields = ['title']
 
 

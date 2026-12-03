@@ -45,6 +45,21 @@ class CategoryListAPIView(generics.ListAPIView):
     serializer_class = CategoryListSerializer
     permission_classes = [AllowAny]
 
+    def list(self, request):
+        """Top categories, each with the ones inside it. Counts include everything below."""
+        inside = {}
+        for category in self.get_queryset():
+            inside.setdefault(category.parent_id, []).append(category)
+
+        def node(category):
+            children = [node(child) for child in inside.get(category.pk, [])]
+            data = self.get_serializer(category).data
+            data['product_count'] += sum(child['product_count'] for child in children)
+            return {**data, 'children': children}
+
+        # Reached from the top, so whatever is inside a hidden category stays hidden
+        return Response([node(category) for category in inside.get(None, [])])
+
 
 SORTS = {'featured': ('-featured', '-date'), 'newest': ('-date',), 'price': ('price',), '-price': ('-price',),
          'rating': ('-rating', '-date')}
@@ -68,7 +83,11 @@ class ProductListAPIView(generics.ListAPIView):
         filters.is_valid(raise_exception=True)
         chosen = filters.validated_data
         products = public_products()
-        for name, lookup in (('category', 'category__slug'), ('min_price', 'price__gte'), ('max_price', 'price__lte')):
+        if chosen.get('category'):  # with everything inside it
+            slug = chosen['category']
+            products = products.filter(Q(category__slug=slug) | Q(category__parent__slug=slug)
+                                       | Q(category__parent__parent__slug=slug))
+        for name, lookup in (('min_price', 'price__gte'), ('max_price', 'price__lte')):
             if chosen.get(name) not in (None, ''):
                 products = products.filter(**{lookup: chosen[name]})
         if chosen.get('in_stock'):
@@ -89,6 +108,7 @@ class ProductSearchAPIView(generics.ListAPIView):
             return public_products().none()
         return public_products().filter(
             Q(title__icontains=query) | Q(description__icontains=query) | Q(category__title__icontains=query)
+            | Q(category__parent__title__icontains=query) | Q(category__parent__parent__title__icontains=query)
         ).order_by('-date', 'pk')
 
 

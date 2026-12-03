@@ -1,3 +1,4 @@
+from django.core.exceptions import ValidationError
 from django.test import TestCase
 
 from userauths.models import User
@@ -52,3 +53,16 @@ class UnapprovedShopTests(TestCase):
         self.assertEqual(self.client.get('/api/v1/products/').json()['results'], [])
         self.assertEqual(self.client.get(f'/api/v1/products/{mug.slug}/').status_code, 404)
         self.assertEqual(self.client.post('/api/v1/cart/', {'cart_id': 'c' * 32, 'product_id': mug.id, 'qty': 1}).status_code, 400)
+
+
+class SubcategoryTests(TestCase):
+    def test_a_hidden_category_hides_what_is_inside_and_nesting_stops_at_three(self):
+        top = Category.objects.create(title='Top')
+        middle = Category.objects.create(title='Middle', parent=top)
+        leaf = Category.objects.create(title='Leaf', parent=middle)
+        for category, parent in ((Category(title='Deeper', parent=leaf), None), (top, leaf)):
+            category.parent = category.parent or parent
+            with self.assertRaises(ValidationError):
+                category.full_clean()
+        Category.objects.filter(pk=middle.pk).update(active=False)
+        self.assertEqual(self.client.get('/api/v1/category/').json()[0]['children'], [])

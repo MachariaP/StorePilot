@@ -1,8 +1,10 @@
 import { useParams, useSearchParams } from 'react-router-dom'
+import { categoryPath } from '../../utils/categories'
 import useGet from '../../utils/useGet'
 import usePageMeta from '../../utils/usePageMeta'
 import Loaded from '../Loaded'
 import CategoryChips from './CategoryChips'
+import SubLinks from './SubLinks'
 import PagedProducts, { usePage } from './PagedProducts'
 
 const SORTS = [['newest', 'Newest'], ['featured', 'Featured'], ['price', 'Price: low to high'],
@@ -50,14 +52,16 @@ const Browse = () => {
   const [params, setParams] = useSearchParams()
   const categories = useGet('category/')
   const products = useGet(browsePath(slug, params))
-  const title = categories.data?.find((item) => item.slug === slug)?.title ?? (slug ? 'Category' : 'All products')
+  const path = categoryPath(categories.data, slug)
+  const title = path.at(-1)?.title ?? (slug ? 'Category' : 'All products')
   usePageMeta(title, `${title} from independent shops on StorePilot.`)
   const [page, turn] = usePage()
   return (
     <main className="container py-3 flex-grow-1">
       <div className="panel">
       <h1 className="h2 mb-3">{title}</h1>
-      {categories.data?.length > 0 && <div className="mb-3 browse-categories"><CategoryChips categories={categories.data} current={slug} /></div>}
+      {categories.data?.length > 0 && <div className="mb-3 browse-categories"><CategoryChips categories={categories.data} current={path[0]?.slug} /></div>}
+      <SubLinks path={path} />
       <Filters params={params} onApply={(values) => setParams(values)} />
       <Loaded result={products} what="products">
         {(data) => <PagedProducts data={data} page={page} onTurn={turn} count empty="Nothing matches these filters." />}

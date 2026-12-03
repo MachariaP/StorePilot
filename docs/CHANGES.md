@@ -1131,3 +1131,11 @@ StorePilot's own design with the same layout as the course demo, on Bootstrap, w
 | Product page: pictures with a thumbnail row, specification table, seller box and reviews in place of tabs | Chosen from Stitch |
 | Cart and checkout are numbered steps with the total kept on screen; M-Pesa shows a waiting screen with a countdown, then check again or change number | Chosen from Stitch, without its drawing of a PIN box |
 | Categories with their pictures and product counts on the home and category pages | Counts chosen from Stitch; text-only chips were replaced because the pictures looked better |
+
+## Sub-categories and a hover menu, as on Jumia
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Not in the course: categories can hold sub-categories (three levels); a category shows everything inside it, and shops can file products at any level | Needed for the menu |
+| Pointing at a category in the top row opens a panel of headings and links; the row is roomier, with arrows instead of a scrollbar. From the keyboard, press Down to enter the panel | Asked for, modelled on Jumia |
+| `seed_catalogue` makes test sub-categories and files the test products into them | So the menu can be tried |

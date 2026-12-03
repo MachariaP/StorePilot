@@ -37,6 +37,8 @@ class Amounts(models.Model):
 
 class Category(models.Model):
     title = models.CharField(max_length=100)
+    # Up to three levels: a category, the headings in its menu, and the links under each heading
+    parent = models.ForeignKey('self', on_delete=models.PROTECT, null=True, blank=True, related_name='subcategories')
     image = models.FileField(upload_to='category', default='category.jpg', null=True, blank=True)
     active = models.BooleanField(default=True)
     slug = models.SlugField(unique=True, max_length=500, blank=True)
@@ -47,6 +49,23 @@ class Category(models.Model):
 
     def __str__(self):
         return self.title
+
+    def depth(self):
+        return 1 + (self.parent.depth() if self.parent else 0)
+
+    def clean(self):
+        above, seen = self.parent, {self.pk}
+        while above:
+            if above.pk in seen:
+                raise ValidationError({'parent': 'A category cannot be inside itself.'})
+            seen.add(above.pk)
+            above = above.parent
+        levels = (self.parent.depth() if self.parent else 0) + self.height()
+        if levels > 3:
+            raise ValidationError({'parent': 'Categories go three levels deep at most.'})
+
+    def height(self):
+        return 1 + max((child.height() for child in self.subcategories.all()), default=0) if self.pk else 1
 
     def save(self, *args, **kwargs):
         if not self.slug:
