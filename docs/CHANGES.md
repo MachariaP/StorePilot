@@ -1146,3 +1146,9 @@ StorePilot's own design with the same layout as the course demo, on Bootstrap, w
 |---|---|---|
 | The website builds for `https://api.bizpo.co.ke`, to be served at `shop.bizpo.co.ke` on Cloudflare Pages instead of Netlify | The owner's domain; its DNS is already at Cloudflare |
 | Security headers, including a content security policy, are sent with every page | The audit found none |
+
+## Cloudflare R2 for uploaded files
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Uploaded files go to Amazon S3 | Cloudflare R2, served from `media.bizpo.co.ke`; S3 still works | Asked for: keeps files with the domain |
