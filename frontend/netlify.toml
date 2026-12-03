@@ -4,3 +4,9 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Every address is served by the app, so reloading /cart or a product page works
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
