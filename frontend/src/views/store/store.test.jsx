@@ -7,7 +7,8 @@ import { ReviewList } from './ProductReviews'
 import SearchBox from '../base/SearchBox'
 import { browsePath, Filters } from './Browse'
 import { buildSlides } from './HeroBanner'
-import { Categories, Deals, FlashSale } from './Products'
+import CategoryChips from './CategoryChips'
+import { Deals, FlashSale } from './Products'
 import Search from './Search'
 
 const product = {
@@ -59,15 +60,18 @@ test('search has a labelled box and asks for a word before searching', () => {
 })
 
 test('categories lead to their own pages, which filter and page on the server', () => {
-  expect(render(<Categories categories={[{ id: 1, slug: 'home', title: 'Home', image: '/h.png' }]} />)).toContain('href="/category/home"')
+  const chips = render(<CategoryChips categories={[{ id: 1, slug: 'home', title: 'Home', product_count: 7 }]} current="home" />)
+  for (const text of ['href="/category/home"', 'aria-current="page"', '>7<']) expect(chips).toContain(text)
   const path = browsePath('home', new URLSearchParams('min_price=5&page=2&junk=1'))
   expect(path).toBe('products/?page=2&sort=newest&category=home&min_price=5')
   expect(render(<Filters params={new URLSearchParams('sort=price')} />)).toContain('value="price" selected')
 })
 
-test('the product page has tabs, a rating line and a discount', () => {
+test('the product page has a specification table, a rating line, a discount and a buy bar for phones', () => {
   const html = render(<ProductView product={{ ...product, product_rating: '4.00', rating_count: 2, gallery: [], specification: [], color: [], vendor: null }} />)
-  for (const text of ['role="tablist"', '4 out of 5 stars', '2 reviews', '43% off']) expect(html).toContain(text)
+  for (const text of ['Specifications', '3 in stock', 'href="#reviews"', '4 out of 5 stars', '2 reviews', '43% off', 'action-bar']) {
+    expect(html).toContain(text)
+  }
 })
 
 test('deals show only discounted products, biggest saving first', () => {

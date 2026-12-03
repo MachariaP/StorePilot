@@ -1,7 +1,7 @@
 import stripe
 from django.conf import settings
 from django.db import transaction
-from django.db.models import Q, Sum
+from django.db.models import Count, Q, Sum
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from rest_framework import generics, serializers, status
@@ -21,7 +21,7 @@ from .serializers import (
     CartInputSerializer,
     CartOrderSerializer,
     CartSerializer,
-    CategorySerializer,
+    CategoryListSerializer,
     MpesaSerializer,
     OrderInputSerializer,
     ProductFilterSerializer,
@@ -40,8 +40,9 @@ def public_products():
 
 
 class CategoryListAPIView(generics.ListAPIView):
-    queryset = Category.objects.filter(active=True)
-    serializer_class = CategorySerializer
+    on_sale = Q(product__status=Product.Status.PUBLISHED, product__vendor__active=True)
+    queryset = Category.objects.filter(active=True).annotate(product_count=Count('product', filter=on_sale)).order_by('title')
+    serializer_class = CategoryListSerializer
     permission_classes = [AllowAny]
 
 

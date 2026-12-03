@@ -42,9 +42,9 @@ const CartLine = ({ line, onChange }) => {
   }
 
   return (
-    <li className="list-group-item d-flex gap-3 py-3">
+    <li className="list-group-item d-flex flex-wrap gap-3 py-3">
       <img src={product.image} alt="" width="90" height="90" className="rounded" style={{ objectFit: 'cover' }} />
-      <div className="flex-grow-1">
+      <div className="flex-grow-1" style={{ flexBasis: '11rem', minWidth: 0 }}>
         <h2 className="h6 mb-1"><Link to={`/detail/${product.slug}`}>{product.title}</Link></h2>
         {line.size && <div className="small text-secondary">Size: {line.size}</div>}
         {line.color && <div className="small text-secondary">Colour: {line.color}</div>}
@@ -65,7 +65,7 @@ const CartLine = ({ line, onChange }) => {
         </button>
         {error && <p role="alert" className="small text-danger mb-0 mt-1">{error}</p>}
       </div>
-      <strong>{money(line.subtotal, currency)}</strong>
+      <strong className="ms-auto">{money(line.subtotal, currency)}</strong>
     </li>
   )
 }

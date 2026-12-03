@@ -7,6 +7,7 @@ import Login from './views/auth/Login'
 import Logout from './views/auth/Logout'
 import Register from './views/auth/Register'
 import StoreFooter from './views/base/StoreFooter'
+import BottomNav from './views/base/BottomNav'
 import ErrorBoundary from './views/base/ErrorBoundary'
 import NotFound from './views/base/NotFound'
 import Contact from './views/info/Contact'
@@ -103,6 +104,7 @@ function App() {
         </Routes>
         </ErrorBoundary>
         <StoreFooter />
+        <BottomNav />
       </MainWrapper>
     </BrowserRouter>
   )

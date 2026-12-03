@@ -1,6 +1,13 @@
 import { errorText } from './errorText'
 import createClient from './useAxios'
 
+// How long we keep asking before leaving it to the buyer
+export const WAIT_SECONDS = 90
+
+// Asks how the last prompt went, without sending another
+export const checkMpesa = async (orderId) => createClient().post(`mpesa/${encodeURIComponent(orderId)}/status/`)
+  .then(({ data }) => (data.status === 'sent' ? 'pending' : data.status), () => 'pending')
+
 // Sends the prompt, then asks how it went until there is an answer. Returns 'paid', 'failed' or 'pending'.
 export const payWithMpesa = async (orderId, phone, { tries = 18, wait = 5000 } = {}) => {
   const path = `mpesa/${encodeURIComponent(orderId)}/`

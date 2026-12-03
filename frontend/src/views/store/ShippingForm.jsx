@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { useCountryStore } from '../../store/country'
 import { createOrder } from '../../utils/createOrder'
 import { notify } from '../../utils/toast'
+import { StepTitle } from './Steps'
 
 const GROUPS = [
   ['Contact information', [
@@ -42,10 +43,11 @@ const ShippingForm = () => {
   }
 
   return (
-    <form className="mt-4" onSubmit={submit}>
+    <form id="delivery" onSubmit={submit}>
+      <StepTitle number="2">Where it goes</StepTitle>
       {GROUPS.map(([legend, fields]) => (
         <fieldset className="mb-4" key={legend}>
-          <legend className="h5">{legend}</legend>
+          <legend className="h6">{legend}</legend>
           <div className="row g-3">
             {fields.map(([name, label, type, autoComplete]) => (
               <label className="form-label col-md-6 mb-0" key={name}>

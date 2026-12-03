@@ -1120,3 +1120,14 @@ StorePilot's own design with the same layout as the course demo, on Bootstrap, w
 | Admin sign-in is limited to 10 tries an hour; a staff account with an authenticator app must give its code, and a hosted site requires one (`manage.py admin_2fa <email>`) | The admin controls money and approvals |
 | Coupons have an optional last day and use limit, and each buyer (account or email) can use one once | Codes never ran out |
 | Product, search and shop lists always come 12 at a time, with page buttons | Lists grew without end |
+
+## Design from Stitch and a Jumia-style menu
+
+| Video | StorePilot | Why |
+|---|---|---|
+| Ochre and olive colours on cream, Newsreader headings and DM Sans text, loaded from Google Fonts | Chosen from the Stitch project. Buttons use a darker ochre than the design so white text stays readable |
+| Header like Jumia’s: thin top bar, wide rounded search, Account, Vendor and Help menus, cart; category row with icons | Asked for; StorePilot keeps its own name and colours |
+| Phones get a bottom bar (home, shop, search, cart, account), and a fixed price bar on product, cart and checkout pages | Chosen from Stitch |
+| Product page: pictures with a thumbnail row, specification table, seller box and reviews in place of tabs | Chosen from Stitch |
+| Cart and checkout are numbered steps with the total kept on screen; M-Pesa shows a waiting screen with a countdown, then check again or change number | Chosen from Stitch, without its drawing of a PIN box |
+| Category chips with product counts on the home and category pages | Chosen from Stitch |
