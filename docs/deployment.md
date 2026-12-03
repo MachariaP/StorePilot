@@ -3,7 +3,7 @@
 | Part | Address | Host |
 |---|---|---|
 | The site already there | `bizpo.co.ke`, `www.bizpo.co.ke` | **Leave as it is** |
-| Shop website | `shop.bizpo.co.ke` | Cloudflare Pages (the domain's DNS is already at Cloudflare) |
+| Shop website | `shop.bizpo.co.ke` | Cloudflare Workers, static files (the domain's DNS is already there) |
 | API and admin | `api.bizpo.co.ke` | Railway |
 | Database | private | Railway PostgreSQL |
 | Uploaded pictures | bucket | Amazon S3 |
@@ -78,16 +78,19 @@ python3 -c "import secrets; print(secrets.token_urlsafe(64))"
 
 The hosted database starts empty. Do not point your own computer at it for everyday work.
 
-## 5. Cloudflare Pages: the website
+## 5. Cloudflare: the website
 
-- [ ] In Cloudflare, create a **Pages** project from the GitHub repository, production branch `main`.
-- [ ] Root directory `frontend`, build command `npm run build`, output directory `dist`.
-- [ ] Add the custom domain `shop.bizpo.co.ke`. Pages adds the DNS record itself.
+- [ ] In **Workers & Pages**, choose **Create application → From Git repository → Connect GitHub**. Give
+  Cloudflare access to the StorePilot repository only.
+- [ ] Project name `storepilot-shop`, production branch `main`, root directory `frontend`, build command
+  `npm run build`, deploy command `npx wrangler deploy`.
+- [ ] In the project's **Domains** settings add the custom domain `shop.bizpo.co.ke`. Cloudflare adds the record.
 
-The repository already holds the rest: `frontend/.env.production` (the API's address), `public/_headers`
-(security headers), `.node-version`, and `robots.txt`. Pages sends every unknown address to the app because
-there is no `404.html`; if it warns that the rule in `_redirects` is ignored, that is why. (That rule is for
-Netlify, which also works: see `netlify.toml`.)
+The repository already holds the rest: `frontend/wrangler.jsonc` (serve the built files, send unknown
+addresses to the app), `.env.production` (the API's address), `public/_headers` (security headers),
+`.node-version` and `robots.txt`. Netlify also works: see `netlify.toml`.
+
+The website shows no products until the API (section 3) is running.
 
 ## 6. Email (Brevo)
 

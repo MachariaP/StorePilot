@@ -1,0 +1,6 @@
+// The website on Cloudflare: only the built files, and every unknown address goes to the app
+{
+  "name": "storepilot-shop",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist", "not_found_handling": "single-page-application" }
+}
