@@ -11,26 +11,28 @@ import ProductOptions from './ProductOptions'
 import ProductReviews from './ProductReviews'
 import WishlistButton from './WishlistButton'
 
-const TABS = [['details', 'Details'], ['seller', 'Seller'], ['reviews', 'Reviews']]
-
 export const ProductView = ({ product }) => {
   const [choice, setChoice] = useState({ size: '', color: '', qty: 1 })
   const pictures = [product.image, ...product.gallery.map((item) => item.image)]
   const [picture, setPicture] = useState(0)
-  const [tab, setTab] = useState('details')
   // A size with its own price replaces the product price, as the cart does on the server
   const size = product.size.find((item) => item.name === choice.size)
   const shown = size && Number(size.price) > 0 ? { ...product, price: size.price } : product
   const off = discount(shown)
+  const facts = [
+    ...product.specification.map((item) => [item.title, item.content]),
+    ...(product.category ? [['Category', product.category.title]] : []),
+    ['Availability', product.in_stock ? `${product.stock_qty} in stock` : 'Out of stock'],
+  ]
 
   return (
-    <div className="row g-5">
+    <div className="row g-4 g-lg-5">
       <div className="col-md-6">
         <img src={pictures[picture]} alt={product.title} className="gallery-main rounded mb-3" />
         {pictures.length > 1 && (
-          <div className="d-flex flex-wrap gap-2">
+          <div className="d-flex gap-2 overflow-auto pb-1">
             {pictures.map((source, index) => (
-              <button type="button" className="thumb" key={source} aria-pressed={picture === index}
+              <button type="button" className="thumb flex-shrink-0" key={source} aria-pressed={picture === index}
                 aria-label={`Show picture ${index + 1}`} onClick={() => setPicture(index)}>
                 <img src={source} alt="" width="80" height="80" style={{ objectFit: 'cover' }} />
               </button>
@@ -44,16 +46,15 @@ export const ProductView = ({ product }) => {
         {product.vendor && <p className="mb-1">Sold by <Link to={`/shop/${product.vendor.slug}`}>{product.vendor.name}</Link></p>}
         <p className="mb-2">
           <Stars rating={product.product_rating} />{' '}
-          <button type="button" className="btn btn-link btn-sm p-0 align-baseline" onClick={() => setTab('reviews')}>
+          <a className="small" href="#reviews">
             {product.rating_count > 0 ? `${product.rating_count} review${product.rating_count > 1 ? 's' : ''}` : 'No reviews yet'}
-          </button>
+          </a>
         </p>
         <div className="d-flex align-items-center gap-3 mb-1">
           <Price product={shown} />
           {off > 0 && <span className="badge text-bg-danger">{off}% off</span>}
         </div>
         <p className={product.in_stock ? 'text-success' : 'text-danger'}>{product.in_stock ? 'In stock' : 'Out of stock'}</p>
-        <p style={{ whiteSpace: 'pre-line', maxWidth: '36rem' }}>{product.description}</p>
         <ProductOptions product={product} choice={choice} onChange={setChoice} />
         <DeliveryCountry />
         <div className="d-flex gap-2 align-items-start">
@@ -61,32 +62,33 @@ export const ProductView = ({ product }) => {
           <WishlistButton product={product} />
         </div>
       </div>
-      <div className="col-12">
-        <div className="nav nav-tabs mb-3" role="tablist">
-          {TABS.map(([key, label]) => (
-            <button type="button" role="tab" id={`tab-${key}`} aria-selected={tab === key} key={key}
-              className={`nav-link${tab === key ? ' active' : ''}`} onClick={() => setTab(key)}>{label}</button>
-          ))}
-        </div>
-        <div role="tabpanel" aria-labelledby={`tab-${tab}`}>
-          {tab === 'details' && (product.specification.length === 0 ? <p>No further details.</p> : (
-            <table className="table table-striped">
-              <tbody>
-                {product.specification.map((item) => (
-                  <tr key={item.id}><th scope="row">{item.title}</th><td>{item.content}</td></tr>
-                ))}
-              </tbody>
-            </table>
-          ))}
-          {tab === 'seller' && product.vendor && (
-            <>
-              <h2 className="h5">{product.vendor.name}</h2>
-              <p style={{ whiteSpace: 'pre-line' }}>{product.vendor.description}</p>
-              <Link className="btn btn-outline-primary" to={`/shop/${product.vendor.slug}`}>Visit the shop</Link>
-            </>
-          )}
-          {tab === 'reviews' && <ProductReviews productId={product.id} />}
-        </div>
+      <section className="col-lg-7" aria-labelledby="specs">
+        <h2 className="h4" id="specs">Specifications</h2>
+        <table className="table table-striped mb-4">
+          <tbody>
+            {facts.map(([title, content]) => <tr key={title}><th scope="row" className="w-50">{title}</th><td>{content}</td></tr>)}
+          </tbody>
+        </table>
+        <h2 className="h4">About this product</h2>
+        <p style={{ whiteSpace: 'pre-line' }}>{product.description || 'The shop has not described this product yet.'}</p>
+      </section>
+      {product.vendor && (
+        <section className="col-lg-5" aria-labelledby="seller">
+          <div className="border rounded p-3">
+            <h2 className="h5" id="seller">Sold by {product.vendor.name}</h2>
+            {product.vendor.code && <p className="small text-secondary mb-2">Shop ID {product.vendor.code}</p>}
+            <p style={{ whiteSpace: 'pre-line' }}>{product.vendor.description}</p>
+            <Link className="btn btn-outline-primary" to={`/shop/${product.vendor.slug}`}>Visit the shop</Link>
+          </div>
+        </section>
+      )}
+      <section className="col-12" aria-labelledby="reviews">
+        <h2 className="h4" id="reviews">Reviews</h2>
+        <ProductReviews productId={product.id} />
+      </section>
+      <div className="action-bar lowest d-md-none">
+        <Price product={shown} />
+        <div><AddToCart product={product} choice={choice} /></div>
       </div>
     </div>
   )

@@ -1,3 +1,4 @@
+import BottomNav from './BottomNav'
 import ErrorBoundary, { CrashScreen } from './ErrorBoundary'
 import Sell from '../Sell'
 import { ShopSignup } from '../SellerSignup'
@@ -14,9 +15,18 @@ test('header offers log in and register to visitors', () => {
   expect(html).toContain('href="/cart"')
   expect(html).toContain('href="/register"')
   expect(html).not.toContain('href="/logout"')
-  expect(html).not.toContain('href="/customer/account"')
+  expect(html).toContain('href="/customer/account"') // as on Jumia; the page itself asks visitors to sign in
+  expect(html).not.toContain('href="/customer/settings"')
+  expect(html).not.toContain('href="/vendor/dashboard"')
   expect(html).toContain('StorePilot')
   expect(html).toContain('aria-label="Currency"')
+  for (const text of ['Sign in', 'Help centre', 'Returns and refunds', 'href="/contact"']) expect(html).toContain(text)
+})
+
+test('phones get quick links, except on product pages where the buy bar sits', () => {
+  const at = (path) => renderToStaticMarkup(<MemoryRouter initialEntries={[path]}><BottomNav /></MemoryRouter>)
+  for (const text of ['href="/search"', 'href="/cart"', 'href="/login"']) expect(at('/')).toContain(text)
+  expect(at('/detail/mug')).toBe('')
 })
 
 test('an unknown address explains itself and leads home', () => {

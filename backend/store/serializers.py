@@ -48,6 +48,13 @@ class CategorySerializer(ReadOnlySerializer):
         fields = ['id', 'title', 'image', 'slug']
 
 
+class CategoryListSerializer(CategorySerializer):
+    product_count = serializers.IntegerField()  # on sale now
+
+    class Meta(CategorySerializer.Meta):
+        fields = [*CategorySerializer.Meta.fields, 'product_count']
+
+
 class VendorSerializer(ReadOnlySerializer):
     class Meta:
         model = Vendor

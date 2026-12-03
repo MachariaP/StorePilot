@@ -2,6 +2,7 @@ import { useParams, useSearchParams } from 'react-router-dom'
 import useGet from '../../utils/useGet'
 import usePageMeta from '../../utils/usePageMeta'
 import Loaded from '../Loaded'
+import CategoryChips from './CategoryChips'
 import PagedProducts, { usePage } from './PagedProducts'
 
 const SORTS = [['newest', 'Newest'], ['featured', 'Featured'], ['price', 'Price: low to high'],
@@ -56,6 +57,7 @@ const Browse = () => {
     <main className="container py-3 flex-grow-1">
       <div className="panel">
       <h1 className="h2 mb-3">{title}</h1>
+      {categories.data?.length > 0 && <div className="mb-3"><CategoryChips categories={categories.data} current={slug} /></div>}
       <Filters params={params} onApply={(values) => setParams(values)} />
       <Loaded result={products} what="products">
         {(data) => <PagedProducts data={data} page={page} onTurn={turn} count empty="Nothing matches these filters." />}

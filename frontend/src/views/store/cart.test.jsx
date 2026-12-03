@@ -3,6 +3,7 @@ import { MemoryRouter } from 'react-router-dom'
 import { expect, test } from 'vitest'
 import { CartView } from './Cart'
 import { OrderView } from './Checkout'
+import MpesaWait from './MpesaWait'
 import { PaymentResult, SuccessView } from './PaymentSuccess'
 
 const line = {
@@ -68,4 +69,10 @@ test('a paid order shows how delivery is going', () => {
   const order = { ...totals, payment_status: 'paid', items: [{ id: 1, qty: 1, subtotal: '1', product: { title: 'Mug' }, delivery_status: 'shipped', courier: 'G4S', tracking_number: 'T1' }] }
   const html = render(<OrderView order={order} />)
   for (const text of ['shipped', 'G4S', 'tracking T1']) expect(html).toContain(text)
+})
+
+test('the M-Pesa waiting screen explains the steps and never asks for a PIN', () => {
+  const html = render(<MpesaWait phone="0712345678" total="118.40" />)
+  for (const text of ['Check your phone', '0712345678', '1:30', 'Never type it on a website']) expect(html).toContain(text)
+  expect(html).not.toContain('<input')
 })

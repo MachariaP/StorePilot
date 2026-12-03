@@ -35,7 +35,7 @@ export const PAGES = {
     draft: true,
     sections: [
       ['What we collect', 'Your name, email, phone number and delivery address; your orders, reviews, wishlist and profile picture. Sellers also give a phone number that we verify and keep to trace fraud.'],
-      ['Who receives it', 'The shops you buy from receive your delivery details. Safaricom (M-Pesa) or Stripe processes your payment. Africa’s Talking delivers seller codes by text message. If you press “Use my location”, your approximate position is sent to OpenStreetMap.'],
+      ['Who receives it', 'The shops you buy from receive your delivery details. Safaricom (M-Pesa) or Stripe processes your payment. Africa’s Talking delivers seller codes by text message. Our fonts load from Google Fonts, so Google sees your address. If you press “Use my location”, your approximate position is sent to OpenStreetMap.'],
       ['On your device', 'We store login cookies, a cart identifier, and your currency and country choices.'],
       ['Your rights', 'You may ask to see, correct or delete your data: [contact address]. [Retention periods and data protection registration details.]'],
     ],

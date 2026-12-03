@@ -3,23 +3,11 @@ import { discount } from '../../utils/discount'
 import useGet from '../../utils/useGet'
 import usePageMeta from '../../utils/usePageMeta'
 import Loaded from '../Loaded'
+import CategoryChips from './CategoryChips'
 import Countdown from './Countdown'
 import HeroBanner from './HeroBanner'
 import ProductCard from './ProductCard'
 import ProductGrid from './ProductGrid'
-
-export const Categories = ({ categories }) => (
-  <ul className="list-unstyled d-flex flex-wrap justify-content-center gap-4 mb-0">
-    {categories.map((category) => (
-      <li key={category.id}>
-        <Link className="category-link d-block text-center" to={`/category/${encodeURIComponent(category.slug)}`}>
-          <img src={category.image} alt="" width="88" height="88" className="rounded-circle d-block mx-auto mb-2" />
-          <span className="fw-semibold">{category.title}</span>
-        </Link>
-      </li>
-    ))}
-  </ul>
-)
 
 const bestDeals = (products) => products.filter((product) => discount(product) > 0).toSorted((a, b) => discount(b) - discount(a))
 
@@ -102,7 +90,7 @@ const Products = () => {
             {categories.data?.length > 0 && (
               <section className="panel mb-3" aria-labelledby="by-category">
                 <h2 className="h5 mb-3" id="by-category">Shop by category</h2>
-                <Categories categories={categories.data} />
+                <CategoryChips categories={categories.data} />
               </section>
             )}
             <section className="panel" aria-labelledby="featured">
