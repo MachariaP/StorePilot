@@ -199,10 +199,25 @@ if os.environ.get('AWS_STORAGE_BUCKET_NAME'):
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-# Only these frontend addresses may call the API from a browser
-CORS_ALLOWED_ORIGINS = os.environ.get(
-    'CORS_ALLOWED_ORIGINS', 'http://localhost:5173,http://127.0.0.1:5173'
-).split(',')
+# Only these frontend addresses may call the API from a browser.
+CORS_ALLOWED_ORIGINS = [
+    origin.strip()
+    for origin in os.environ.get(
+        'CORS_ALLOWED_ORIGINS',
+        'http://localhost:5173,http://127.0.0.1:5173',
+    ).split(',')
+    if origin.strip()
+]
+
+# Required for browsers to send and receive authentication cookies.
+CORS_ALLOW_CREDENTIALS = True
+
+# Include the frontend origins because login and other cookie-authenticated
+# requests must pass Django's CSRF origin validation.
+CSRF_TRUSTED_ORIGINS = list(dict.fromkeys([
+    *globals().get('CSRF_TRUSTED_ORIGINS', []),
+    *CORS_ALLOWED_ORIGINS,
+]))
 
 # Printed to the server terminal until a real email service is configured
 EMAIL_BACKEND = os.environ.get('EMAIL_BACKEND', 'django.core.mail.backends.console.EmailBackend')
