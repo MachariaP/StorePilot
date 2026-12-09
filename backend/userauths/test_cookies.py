@@ -104,5 +104,5 @@ class AuthCookieTests(TestCase):
         clear_auth_cookies(response)
 
         for name in (ACCESS_COOKIE, REFRESH_COOKIE):
-            self.assertEqual(response.cookies[name]['max-age'], '0')
+            self.assertEqual(response.cookies[name]['max-age'], 0)
 
