@@ -1,21 +1,40 @@
-import axios from 'axios'
-import Cookies from 'js-cookie'
-import { isAccessTokenExpired, refreshTokens } from './auth'
-import { BASE_URL } from './constants'
+import apiInstance from './axios'
+import { logout, refreshTokens } from './auth'
 
-// For endpoints that need a login: renews the access token before sending
+let responseInterceptorAdded = false
+
 const useAxios = () => {
-  const instance = axios.create({ baseURL: BASE_URL, timeout: 5000 })
-  instance.interceptors.request.use(async (request) => {
-    let access = Cookies.get('access_token')
-    if (!access || isAccessTokenExpired(access)) {
-      if (!Cookies.get('refresh_token')) return request
-      access = (await refreshTokens()).access
-    }
-    request.headers.Authorization = `Bearer ${access}`
-    return request
-  })
-  return instance
+  if (!responseInterceptorAdded) {
+    apiInstance.interceptors.response.use(
+      (response) => response,
+      async (error) => {
+        const originalRequest = error.config
+
+        if (
+          error.response?.status === 401
+          && originalRequest
+          && !originalRequest._retry
+          && !originalRequest.url?.includes('user/token/')
+          && !originalRequest.url?.includes('user/logout/')
+        ) {
+          originalRequest._retry = true
+
+          try {
+            await refreshTokens()
+            return apiInstance(originalRequest)
+          } catch {
+            await logout()
+          }
+        }
+
+        return Promise.reject(error)
+      },
+    )
+
+    responseInterceptorAdded = true
+  }
+
+  return apiInstance
 }
 
 export default useAxios

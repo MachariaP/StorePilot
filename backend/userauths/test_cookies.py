@@ -1,4 +1,3 @@
-
 from django.contrib.auth import get_user_model
 from django.http import HttpResponse
 from django.test import TestCase, override_settings
@@ -105,4 +104,3 @@ class AuthCookieTests(TestCase):
 
         for name in (ACCESS_COOKIE, REFRESH_COOKIE):
             self.assertEqual(response.cookies[name]['max-age'], 0)
-

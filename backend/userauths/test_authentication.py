@@ -1,4 +1,3 @@
-
 from django.contrib.auth import get_user_model
 from django.middleware.csrf import get_token
 from django.test import RequestFactory, TestCase
@@ -7,7 +6,8 @@ from rest_framework.request import Request
 from rest_framework.test import APIRequestFactory
 from rest_framework_simplejwt.tokens import RefreshToken
 
-from .authentication import CookieJWTAuthentication, CSRFCheck
+from .authentication import CSRFCheck, CookieJWTAuthentication
+from .cookies import ACCESS_COOKIE
 
 
 User = get_user_model()
@@ -20,9 +20,7 @@ class CookieJWTAuthenticationTests(TestCase):
             email='cookie-test@example.com',
             password='StrongTestPassword123!',
         )
-        self.access_token = str(
-            RefreshToken.for_user(self.user).access_token
-        )
+        self.access_token = str(RefreshToken.for_user(self.user).access_token)
         self.authentication = CookieJWTAuthentication()
         self.factory = APIRequestFactory(enforce_csrf_checks=True)
 
@@ -36,13 +34,11 @@ class CookieJWTAuthenticationTests(TestCase):
     def test_missing_cookie_returns_none_for_guest(self):
         request = self.make_request()
 
-        self.assertIsNone(
-            self.authentication.authenticate(request)
-        )
+        self.assertIsNone(self.authentication.authenticate(request))
 
     def test_valid_access_cookie_authenticates_user(self):
         request = self.make_request()
-        request.COOKIES['access_token'] = self.access_token
+        request.COOKIES[ACCESS_COOKIE] = self.access_token
 
         user, token = self.authentication.authenticate(request)
 
@@ -51,14 +47,14 @@ class CookieJWTAuthenticationTests(TestCase):
 
     def test_invalid_access_cookie_is_rejected(self):
         request = self.make_request()
-        request.COOKIES['access_token'] = 'invalid-token'
+        request.COOKIES[ACCESS_COOKIE] = 'invalid-token'
 
         with self.assertRaises(AuthenticationFailed):
             self.authentication.authenticate(request)
 
     def test_post_without_csrf_token_is_rejected(self):
         request = self.make_request('post')
-        request.COOKIES['access_token'] = self.access_token
+        request.COOKIES[ACCESS_COOKIE] = self.access_token
 
         with self.assertRaises(PermissionDenied):
             self.authentication.authenticate(request)
@@ -76,7 +72,7 @@ class CookieJWTAuthenticationTests(TestCase):
             'post',
             HTTP_X_CSRFTOKEN=csrf_token,
         )
-        request.COOKIES['access_token'] = self.access_token
+        request.COOKIES[ACCESS_COOKIE] = self.access_token
         request.COOKIES['csrftoken'] = csrf_secret
 
         user, token = self.authentication.authenticate(request)
@@ -93,4 +89,3 @@ class CookieJWTAuthenticationTests(TestCase):
 
         self.assertEqual(user, self.user)
         self.assertIsNotNone(token)
-

@@ -1,5 +1,4 @@
 from django.urls import path
-from rest_framework_simplejwt.views import TokenBlacklistView, TokenRefreshView
 
 from api import views as api_views
 from customer import views as customer_views
@@ -8,14 +7,16 @@ from userauths import views as userauths_views
 from vendor import views as vendor_views
 
 urlpatterns = [
-    path('user/logout/', TokenBlacklistView.as_view()),
+    path('user/logout/', userauths_views.LogoutView.as_view()),
     path('user/password/', userauths_views.PasswordUpdateAPIView.as_view()),
     path('user/password-change/', userauths_views.PasswordChangeView.as_view()),
     path('user/password-reset/', userauths_views.PasswordResetRequestView.as_view()),
     path('user/profile/', userauths_views.ProfileAPIView.as_view()),
     path('user/register/', userauths_views.RegisterView.as_view()),
+    path('user/csrf/', userauths_views.CSRFTokenView.as_view()),
+    path('user/session/', userauths_views.SessionView.as_view()),
     path('user/token/', userauths_views.MyTokenObtainPairView.as_view()),
-    path('user/token/refresh/', TokenRefreshView.as_view()),
+    path('user/token/refresh/', userauths_views.CookieTokenRefreshView.as_view()),
 
     # Store
     path('cart/', store_views.CartAPIView.as_view()),

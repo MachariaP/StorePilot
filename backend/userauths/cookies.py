@@ -1,4 +1,3 @@
-
 import time
 
 from django.conf import settings
@@ -21,6 +20,13 @@ def _cookie_options():
     }
 
 
+def _delete_cookie_options():
+    return {
+        'path': COOKIE_PATH,
+        'samesite': COOKIE_SAMESITE,
+    }
+
+
 def _remaining_lifetime(token, token_class):
     """
     Calculate the remaining lifetime from the actual JWT expiry.
@@ -36,25 +42,22 @@ def set_auth_cookies(response, access_token, refresh_token, remember_me=False):
 
     Access cookie: expires with the access token.
     Refresh cookie:
-      - Remember Me enabled: persistent until the JWT expires.
-      - Remember Me disabled: browser-session cookie.
+      - remember_me=True: persistent until the JWT expires.
+      - remember_me=False: browser-session cookie.
     """
     options = _cookie_options()
-
-    access_max_age = _remaining_lifetime(access_token, AccessToken)
-    refresh_max_age = _remaining_lifetime(refresh_token, RefreshToken)
 
     response.set_cookie(
         ACCESS_COOKIE,
         access_token,
-        max_age=access_max_age,
+        max_age=_remaining_lifetime(access_token, AccessToken),
         **options,
     )
 
     refresh_options = options.copy()
 
     if remember_me:
-        refresh_options['max_age'] = refresh_max_age
+        refresh_options['max_age'] = _remaining_lifetime(refresh_token, RefreshToken)
 
     response.set_cookie(
         REFRESH_COOKIE,
@@ -69,15 +72,12 @@ def clear_auth_cookies(response):
     """Remove both authentication cookies from the browser."""
     response.delete_cookie(
         ACCESS_COOKIE,
-        path=COOKIE_PATH,
-        samesite=COOKIE_SAMESITE,
+        **_delete_cookie_options(),
     )
 
     response.delete_cookie(
         REFRESH_COOKIE,
-        path=COOKIE_PATH,
-        samesite=COOKIE_SAMESITE,
+        **_delete_cookie_options(),
     )
 
     return response
-

@@ -12,8 +12,22 @@ from .models import Profile, User
 class UserSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
-        # Explicit list: "__all__" would send password hashes and permission flags
         fields = ['id', 'email', 'username', 'full_name', 'phone']
+
+
+def user_payload(user):
+    vendor = getattr(user, 'vendor', None)
+
+    return {
+        'user_id': user.id,
+        'id': user.id,
+        'email': user.email,
+        'username': user.username,
+        'full_name': user.full_name,
+        'phone': user.phone,
+        'vendor_id': vendor.id if vendor else 0,
+        'is_staff': user.is_staff,
+    }
 
 
 def small_picture(image):
@@ -24,7 +38,7 @@ def small_picture(image):
 
 class ProfileSerializer(serializers.ModelSerializer):
     user = UserSerializer(read_only=True)
-    image = serializers.ImageField(required=False)  # opens the file, so only real pictures get in
+    image = serializers.ImageField(required=False)
 
     class Meta:
         model = Profile
@@ -36,15 +50,23 @@ class ProfileSerializer(serializers.ModelSerializer):
 
 
 class MyTokenObtainPairSerializer(TokenObtainPairSerializer):
+    remember_me = serializers.BooleanField(required=False, default=False, write_only=True)
+
     @classmethod
     def get_token(cls, user):
         token = super().get_token(user)
         token['full_name'] = user.full_name
         token['email'] = user.email
         token['username'] = user.username
-        vendor = getattr(user, 'vendor', None)  # the Vendor model arrives later in the course
+        vendor = getattr(user, 'vendor', None)
         token['vendor_id'] = vendor.id if vendor else 0
         return token
+
+    def validate(self, attrs):
+        data = super().validate(attrs)
+        data['user'] = user_payload(self.user)
+        data['remember_me'] = attrs.get('remember_me', False)
+        return data
 
 
 class RegisterSerializer(serializers.ModelSerializer):
@@ -63,7 +85,7 @@ class RegisterSerializer(serializers.ModelSerializer):
     def create(self, validated_data):
         del validated_data['password2']
         password = validated_data.pop('password')
-        user = User(**validated_data)  # the model fills in the username
+        user = User(**validated_data)
         user.set_password(password)
         user.save()
         return user
@@ -88,25 +110,28 @@ class PasswordChangeSerializer(serializers.Serializer):
             user = User.objects.get(pk=urlsafe_base64_decode(attrs['uidb64']).decode(), is_active=True)
         except (ValueError, TypeError, OverflowError, User.DoesNotExist):
             user = None
+
         if not user or not default_token_generator.check_token(user, attrs['token']):
             raise serializers.ValidationError({'detail': 'This reset link is invalid or has expired.'})
+
         try:
             validate_password(attrs['password'], user)
         except DjangoValidationError as error:
             raise serializers.ValidationError({'password': error.messages})
+
         attrs['user'] = user
         return attrs
 
     def save(self):
         user = self.validated_data['user']
-        user.set_password(self.validated_data['password'])  # also invalidates the link
+        user.set_password(self.validated_data['password'])
         user.save()
-        end_sessions(user)  # in case someone else had the old password
+        end_sessions(user)
         return user
 
 
 def token_pair(user):
-    """Fresh login tokens, for when what they say about the user has changed."""
+    """Fresh login tokens, for non-browser compatibility paths."""
     refresh = MyTokenObtainPairSerializer.get_token(user)
     return {'refresh': str(refresh), 'access': str(refresh.access_token)}
 

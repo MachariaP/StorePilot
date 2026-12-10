@@ -1,10 +1,9 @@
-
 from django.middleware.csrf import CsrfViewMiddleware
-from rest_framework.authentication import CSRFCheck as DRFCSRFCheck
-from rest_framework.authentication import get_authorization_header
 from rest_framework.exceptions import PermissionDenied
 from rest_framework.permissions import SAFE_METHODS
 from rest_framework_simplejwt.authentication import JWTAuthentication
+
+from .cookies import ACCESS_COOKIE
 
 
 class CSRFCheck(CsrfViewMiddleware):
@@ -14,13 +13,13 @@ class CSRFCheck(CsrfViewMiddleware):
 
 class CookieJWTAuthentication(JWTAuthentication):
     """
-    Authenticate using an HttpOnly access-token cookie.
+    Authenticate browser users with an HttpOnly access-token cookie.
 
-    Bearer-token authentication remains supported for compatibility.
-    Unsafe cookie-authenticated requests must pass CSRF validation.
+    Bearer-token authentication remains supported for non-browser API clients.
+    Unsafe cookie-authenticated requests must pass Django CSRF validation.
     """
 
-    access_cookie_name = 'access_token'
+    access_cookie_name = ACCESS_COOKIE
 
     def authenticate(self, request):
         header = self.get_header(request)
@@ -33,9 +32,7 @@ class CookieJWTAuthentication(JWTAuthentication):
         if not raw_token:
             return None
 
-        validated_token = self.get_validated_token(
-            raw_token.encode('utf-8')
-        )
+        validated_token = self.get_validated_token(raw_token)
         user = self.get_user(validated_token)
 
         if request.method not in SAFE_METHODS:
@@ -56,4 +53,3 @@ class CookieJWTAuthentication(JWTAuthentication):
 
         if reason:
             raise PermissionDenied(f'CSRF Failed: {reason}')
-

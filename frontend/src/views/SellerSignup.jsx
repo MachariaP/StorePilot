@@ -26,7 +26,8 @@ export const ShopSignup = ({ phone, loggedIn, onBack }) => {
     setBusy(false)
     setError(result.error)
     if (result.error) return
-    setAuthUser(result.data.access, result.data.refresh) // the new tokens say you have a shop
+    // The server set fresh cookies for the new account and shop; reload the session from them.
+    await setAuthUser()
     notify('Shop created')
     navigate('/vendor/dashboard')
   }

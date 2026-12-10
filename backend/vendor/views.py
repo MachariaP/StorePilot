@@ -6,16 +6,16 @@ from django.db.models import Count, Prefetch, ProtectedError, Q, Sum
 from django.db.models.functions import TruncMonth
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
-from rest_framework import generics, serializers
+from rest_framework import generics, serializers, status
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.throttling import ScopedRateThrottle
-from rest_framework_simplejwt.authentication import JWTAuthentication
 
 from store.models import CartOrder, CartOrderItem, Coupon, Notification, Product, Review
 from store.serializers import ProductSerializer, VendorSerializer
 from store.views import Pages, public_products
-from userauths.serializers import RegisterSerializer, token_pair
+from userauths.cookies import set_auth_cookies
+from userauths.serializers import MyTokenObtainPairSerializer, RegisterSerializer, user_payload
 
 from .delivery import update_delivery
 from .models import Vendor
@@ -43,12 +43,11 @@ class HasShop(IsAuthenticated):
 
 
 class MyShop:
-    authentication_classes = [JWTAuthentication]
     permission_classes = [HasShop]
 
     @property
     def shop(self):
-        if getattr(self, 'swagger_fake_view', False):  # the API docs ask with nobody signed in
+        if getattr(self, 'swagger_fake_view', False):
             return Vendor(pk=0)
         return self.request.user.vendor
 
@@ -72,7 +71,7 @@ class StatsAPIView(MyShop, generics.GenericAPIView):
 
 
 def by_month(queryset, **totals):
-    """[{'month': '2026-12', ...totals}] oldest first. The year is kept so Decembers never merge."""
+    """[{'month': '2026-12', ...totals}] oldest first."""
     rows = queryset.annotate(month=TruncMonth('date')).values('month').annotate(**totals).order_by('month')
     return [{**row, 'month': row['month'].strftime('%Y-%m')} for row in rows]
 
@@ -97,12 +96,18 @@ class ProductListAPIView(MyShop, generics.ListCreateAPIView):
         serializer.save(vendor=self.shop)
 
     def get_queryset(self):
-        products = (Product.objects.filter(vendor=self.shop).select_related('category', 'vendor')
-                    .prefetch_related('gallery', 'specifications', 'sizes', 'colors', 'reviews'))
-        status = self.request.query_params.get('status')
+        products = (
+            Product.objects
+            .filter(vendor=self.shop)
+            .select_related('category', 'vendor')
+            .prefetch_related('gallery', 'specifications', 'sizes', 'colors', 'reviews')
+        )
+        status_filter = self.request.query_params.get('status')
         paid = Q(cartorderitem__order__payment_status=CartOrder.PaymentStatus.PAID)
-        products = products.annotate(orders=Count('cartorderitem__order', filter=paid, distinct=True)).order_by('-date')
-        return products.filter(status=status) if status else products
+        products = products.annotate(
+            orders=Count('cartorderitem__order', filter=paid, distinct=True),
+        ).order_by('-date')
+        return products.filter(status=status_filter) if status_filter else products
 
 
 class ProductDetailAPIView(MyShop, generics.RetrieveUpdateDestroyAPIView):
@@ -114,16 +119,21 @@ class ProductDetailAPIView(MyShop, generics.RetrieveUpdateDestroyAPIView):
     def perform_destroy(self, product):
         try:
             product.delete()
-        except ProtectedError:  # sales records must survive
+        except ProtectedError:
             raise serializers.ValidationError(
-                {'product': 'This product has orders and cannot be deleted. Set its status to Disabled instead.'})
+                {'product': 'This product has orders and cannot be deleted. Set its status to Disabled instead.'},
+            )
 
     def get_serializer_class(self):
         return ProductInputSerializer if self.request.method == 'PATCH' else VendorProductSerializer
 
     def get_queryset(self):
-        return (Product.objects.filter(vendor=self.shop).select_related('category', 'vendor')
-                .prefetch_related('gallery', 'specifications', 'sizes', 'colors', 'reviews'))
+        return (
+            Product.objects
+            .filter(vendor=self.shop)
+            .select_related('category', 'vendor')
+            .prefetch_related('gallery', 'specifications', 'sizes', 'colors', 'reviews')
+        )
 
 
 class MyOrders(MyShop):
@@ -131,8 +141,11 @@ class MyOrders(MyShop):
 
     def get_queryset(self):
         mine = CartOrderItem.objects.filter(vendor=self.shop).select_related('product')
-        return (CartOrder.objects.filter(pk__in=self.sales().values('order'))
-                .prefetch_related(Prefetch('items', queryset=mine, to_attr='my_items')))
+        return (
+            CartOrder.objects
+            .filter(pk__in=self.sales().values('order'))
+            .prefetch_related(Prefetch('items', queryset=mine, to_attr='my_items'))
+        )
 
 
 class OrderListAPIView(MyOrders, generics.ListAPIView):
@@ -164,10 +177,14 @@ class EarningsAPIView(MyShop, generics.GenericAPIView):
     def get(self, request):
         recent = self.sales().filter(date__gte=timezone.now() - timedelta(days=30))
         months = by_month(self.sales(), sales=Sum('qty'), earned=Sum(EARNED))
+
         return Response({
             'last_30_days': money(recent.aggregate(total=Sum(EARNED))['total']),
             'total': money(self.sales().aggregate(total=Sum(EARNED))['total']),
-            'months': [{'month': row['month'], 'sales': row['sales'], 'total': money(row['earned'])} for row in reversed(months)],
+            'months': [
+                {'month': row['month'], 'sales': row['sales'], 'total': money(row['earned'])}
+                for row in reversed(months)
+            ],
         })
 
 
@@ -212,9 +229,14 @@ class NotificationListAPIView(MyShop, generics.GenericAPIView):
     def get(self, request):
         mine = Notification.objects.filter(vendor=self.shop)
         unread = mine.filter(seen=False).select_related('order', 'order_item__product')
-        total = mine.count()
-        return Response({'total': total, 'unread': len(unread), 'read': total - len(unread),
-                         'notifications': VendorNotificationSerializer(unread, many=True).data})
+        total_count = mine.count()
+
+        return Response({
+            'total': total_count,
+            'unread': len(unread),
+            'read': total_count - len(unread),
+            'notifications': VendorNotificationSerializer(unread, many=True).data,
+        })
 
 
 class NotificationSeenAPIView(MyShop, generics.GenericAPIView):
@@ -262,7 +284,6 @@ class ShopProductsAPIView(generics.ListAPIView):
 class ShopCodeAPIView(generics.GenericAPIView):
     """Text a seller code to a phone: POST phone."""
 
-    authentication_classes = [JWTAuthentication]
     permission_classes = [AllowAny]
     serializer_class = PhoneSerializer
     throttle_classes = [ScopedRateThrottle]
@@ -276,10 +297,11 @@ class ShopCodeAPIView(generics.GenericAPIView):
 
 
 class ShopRegisterAPIView(generics.GenericAPIView):
-    """Open a shop with a code sent to your phone. Without a login, this also makes the seller's account.
-    The shop sells nothing until the platform approves it."""
+    """
+    Open a shop with a code sent to your phone. Without a login, this also makes the seller's account.
+    On success the browser is given fresh session cookies that include the new vendor id.
+    """
 
-    authentication_classes = [JWTAuthentication]
     permission_classes = [AllowAny]
     serializer_class = ShopSerializer
     throttle_classes = [ScopedRateThrottle]
@@ -287,33 +309,51 @@ class ShopRegisterAPIView(generics.GenericAPIView):
 
     def post(self, request):
         user = request.user if request.user.is_authenticated else None
+
         if user and Vendor.objects.filter(user=user).exists():
             raise serializers.ValidationError({'detail': 'You already have a shop.'})
+
         proof = PhoneCodeSerializer(data=request.data)
         proof.is_valid(raise_exception=True)
+
         phone = proof.validated_data['phone']
         shop = self.get_serializer(data=request.data)
         forms = [shop]
+
         if not user:
             fields = {name: request.data.get(name, '') for name in ('full_name', 'email', 'password', 'password2')}
             forms.append(RegisterSerializer(data={**fields, 'phone': phone}))
-        # Every mistake at once, and before the code is spent
+
         errors = {}
+
         for form in forms:
             if not form.is_valid():
                 errors.update(form.errors)
+
         if errors:
             raise serializers.ValidationError(errors)
+
         sent = check_code(phone, proof.validated_data['code'])
-        # Said only to whoever holds the phone, so numbers cannot be looked up
+
         if Vendor.objects.filter(verified_phone=phone).exists():
             raise serializers.ValidationError({'phone': ['This number already has a shop.']})
+
         with transaction.atomic():
             use_code(sent)
             user = user or forms[1].save()
             shop.save(user=user, verified_phone=phone, mobile=shop.validated_data.get('mobile') or phone)
-        return Response({'message': 'Your shop was created and is waiting for approval.', **token_pair(user)},
-                        status=201)
+
+        refresh = MyTokenObtainPairSerializer.get_token(user)
+        response = Response(
+            {'message': 'Your shop was created and is waiting for approval.', 'user': user_payload(user)},
+            status=status.HTTP_201_CREATED,
+        )
+        return set_auth_cookies(
+            response=response,
+            access_token=str(refresh.access_token),
+            refresh_token=str(refresh),
+            remember_me=True,
+        )
 
 
 class PayoutListAPIView(MyShop, generics.GenericAPIView):
@@ -323,9 +363,18 @@ class PayoutListAPIView(MyShop, generics.GenericAPIView):
 
     def get(self, request):
         sent = self.shop.payouts.all()
+
         return Response({
             'waiting': money(total(waiting(self.shop))),
             'ready': money(total(ready(self.shop)) - total(to_recover(self.shop))),
-            'history': [{'id': p.id, 'amount': money(p.amount), 'status': p.status, 'reference': p.reference,
-                         'date': p.date} for p in sent],
+            'history': [
+                {
+                    'id': p.id,
+                    'amount': money(p.amount),
+                    'status': p.status,
+                    'reference': p.reference,
+                    'date': p.date,
+                }
+                for p in sent
+            ],
         })

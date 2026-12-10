@@ -1,26 +1,42 @@
 import { expect, test, vi } from 'vitest'
 
-const jar = vi.hoisted(() => new Map())
-vi.mock('js-cookie', () => ({
-  default: { get: (k) => jar.get(k), set: (k, v) => jar.set(k, v), remove: (k) => jar.delete(k) },
-}))
-
-import { fakeToken } from '../test-helpers'
+import { useAuthStore } from '../store/auth'
 import apiInstance from './axios'
 import createClient from './useAxios'
 
-const send = async () => {
-  const response = await createClient().get('x', { adapter: async (config) => ({ data: null, status: 200, config }) })
-  return response.config.headers.Authorization
-}
+const noNetworkAdapter = async (config) => ({ data: null, status: 200, config })
 
-test('sends the current token, renewing it first when expired', async () => {
-  const valid = fakeToken(300)
-  jar.set('access_token', valid).set('refresh_token', 'r')
-  expect(await send()).toBe(`Bearer ${valid}`)
+test('reuses the shared client so cookies travel with every request', () => {
+  const client = createClient()
+  expect(client).toBe(apiInstance)
+  expect(client.defaults.withCredentials).toBe(true)
+})
 
-  const renewed = fakeToken(600)
-  vi.spyOn(apiInstance, 'post').mockResolvedValue({ data: { access: renewed, refresh: 'r2' } })
-  jar.set('access_token', fakeToken(-60))
-  expect(await send()).toBe(`Bearer ${renewed}`)
+test('a 401 is refreshed once and the original request retries', async () => {
+  const client = createClient()
+
+  const user = { user_id: 1, username: 'jane', vendor_id: 0 }
+  const post = vi.spyOn(apiInstance, 'post').mockResolvedValue({ data: { user } })
+
+  let attempts = 0
+  const response = await client.get('x', {
+    adapter: async (config) => {
+      attempts += 1
+      if (attempts === 1) {
+        const error = new Error('unauthorised')
+        error.response = { status: 401 }
+        error.config = config
+        throw error
+      }
+      return { data: { ok: true }, status: 200, config }
+    },
+  })
+
+  expect(attempts).toBe(2)
+  expect(post).toHaveBeenCalledWith('user/token/refresh/')
+  expect(response.data).toEqual({ ok: true })
+  expect(useAuthStore.getState().user().username).toBe('jane')
+
+  vi.restoreAllMocks()
+  useAuthStore.getState().setUser(null)
 })

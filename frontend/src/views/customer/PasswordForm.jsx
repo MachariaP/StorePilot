@@ -22,7 +22,8 @@ const PasswordForm = () => {
     setBusy(false)
     setError(result.error)
     if (result.error) return
-    setAuthUser(result.data.access, result.data.refresh)
+    // The server cleared the old cookies; refresh the session (which may now be signed out).
+    await setAuthUser()
     setValues(EMPTY)
     notify('Password changed')
   }
