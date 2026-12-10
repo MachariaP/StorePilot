@@ -4,23 +4,14 @@ import { BASE_URL } from './constants'
 let csrfPromise = null
 
 export const getCookie = (name) => {
+  if (typeof document === 'undefined') return null
+
   const value = `; ${document.cookie}`
   const parts = value.split(`; ${name}=`)
-  if (parts.length === 2) return decodeURIComponent(parts.pop().split(';').shift())
-  return null
-}
 
-export const ensureCsrfToken = async () => {
-  const existing = getCookie('csrftoken')
-  if (existing) return existing
+  if (parts.length !== 2) return null
 
-  csrfPromise ??= apiInstance.get('user/csrf/')
-    .then(({ data }) => data.csrfToken || getCookie('csrftoken'))
-    .finally(() => {
-      csrfPromise = null
-    })
-
-  return csrfPromise
+  return decodeURIComponent(parts.pop().split(';').shift())
 }
 
 const apiInstance = axios.create({
@@ -33,12 +24,29 @@ const apiInstance = axios.create({
   },
 })
 
+export const ensureCsrfToken = async () => {
+  const existing = getCookie('csrftoken')
+  if (existing) return existing
+
+  csrfPromise ??= apiInstance
+    .get('user/csrf/')
+    .then(({ data }) => data.csrfToken || getCookie('csrftoken'))
+    .finally(() => {
+      csrfPromise = null
+    })
+
+  return csrfPromise
+}
+
 apiInstance.interceptors.request.use(async (config) => {
   const method = (config.method || 'get').toLowerCase()
 
   if (!['get', 'head', 'options', 'trace'].includes(method)) {
     const csrfToken = await ensureCsrfToken()
-    if (csrfToken) config.headers['X-CSRFToken'] = csrfToken
+
+    if (csrfToken) {
+      config.headers['X-CSRFToken'] = csrfToken
+    }
   }
 
   return config

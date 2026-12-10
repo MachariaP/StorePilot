@@ -4,8 +4,6 @@ import { useAuthStore } from '../store/auth'
 import apiInstance from './axios'
 import createClient from './useAxios'
 
-const noNetworkAdapter = async (config) => ({ data: null, status: 200, config })
-
 test('reuses the shared client so cookies travel with every request', () => {
   const client = createClient()
   expect(client).toBe(apiInstance)

@@ -49,11 +49,19 @@ class LoginTests(TestCase):
         get_user_model().objects.create_user(username='lee', email='lee@a.com', password=password)
         bad = self.client.post('/api/v1/user/token/', {'email': 'lee@a.com', 'password': 'wrong'})
         self.assertEqual(bad.status_code, 401)
-        tokens = self.client.post('/api/v1/user/token/', {'email': 'lee@a.com', 'password': password}).json()
-        refresh = {'refresh': tokens['refresh']}
-        self.assertEqual(self.client.post('/api/v1/user/token/refresh/', refresh).status_code, 200)
-        # a used refresh token must not work twice
-        self.assertEqual(self.client.post('/api/v1/user/token/refresh/', refresh).status_code, 401)
+        login = self.client.post('/api/v1/user/token/', {'email': 'lee@a.com', 'password': password})
+        self.assertEqual(login.status_code, 200)
+        self.assertNotIn('access', login.json())
+        self.assertNotIn('refresh', login.json())
+
+        old_refresh = login.cookies['refresh_token'].value
+        renewed = self.client.post('/api/v1/user/token/refresh/')
+        self.assertEqual(renewed.status_code, 200)
+        self.assertNotEqual(renewed.cookies['refresh_token'].value, old_refresh)
+
+        # Rotation blacklists the old refresh token.
+        self.client.cookies['refresh_token'] = old_refresh
+        self.assertEqual(self.client.post('/api/v1/user/token/refresh/').status_code, 401)
 
 
 class RegisterApiTests(TestCase):
@@ -121,7 +129,8 @@ class PasswordChangeTests(TestCase):
         return self.client.post(f'/api/v1/user/{path}/', data)
 
     def test_link_changes_the_password_once_and_ends_sessions(self):
-        refresh = self.post('token', {'email': 'ray@a.com', 'password': self.old}).json()['refresh']
+        login = self.post('token', {'email': 'ray@a.com', 'password': self.old})
+        refresh = login.cookies['refresh_token'].value
         self.post('password-reset', {'email': 'ray@a.com'})
         link = next(word for word in mail.outbox[0].body.split() if word.startswith('http'))
         data = {key: value[0] for key, value in parse_qs(urlsplit(link).query).items()}
@@ -130,7 +139,8 @@ class PasswordChangeTests(TestCase):
         self.assertEqual(self.post('password-change', {**data, 'token': 'wrong', 'password': self.new}).status_code, 400)
         self.assertEqual(self.post('password-change', {**data, 'password': self.new}).status_code, 200)
         self.assertEqual(self.post('password-change', {**data, 'password': self.old}).status_code, 400)
-        self.assertEqual(self.post('token/refresh', {'refresh': refresh}).status_code, 401)
+        self.client.cookies['refresh_token'] = refresh
+        self.assertEqual(self.post('token/refresh', {}).status_code, 401)
         self.assertEqual(self.post('token', {'email': 'ray@a.com', 'password': self.new}).status_code, 200)
 
 
@@ -184,9 +194,20 @@ class LogoutTests(TestCase):
 
     def test_a_logged_out_session_cannot_be_renewed(self):
         get_user_model().objects.create_user(username='lo', email='lo@a.com', password='a-long-test-passphrase')
-        refresh = self.client.post('/api/v1/user/token/', {'email': 'lo@a.com', 'password': 'a-long-test-passphrase'}).json()['refresh']
-        self.assertEqual(self.client.post('/api/v1/user/logout/', {'refresh': refresh}).status_code, 200)
-        self.assertEqual(self.client.post('/api/v1/user/token/refresh/', {'refresh': refresh}).status_code, 401)
+        login = self.client.post(
+            '/api/v1/user/token/',
+            {'email': 'lo@a.com', 'password': 'a-long-test-passphrase'},
+        )
+        refresh = login.cookies['refresh_token'].value
+
+        logout = self.client.post('/api/v1/user/logout/')
+        self.assertEqual(logout.status_code, 200)
+        self.assertEqual(logout.cookies['access_token']['max-age'], 0)
+        self.assertEqual(logout.cookies['refresh_token']['max-age'], 0)
+
+        # Even if a client tries to restore the old cookie, it is blacklisted.
+        self.client.cookies['refresh_token'] = refresh
+        self.assertEqual(self.client.post('/api/v1/user/token/refresh/').status_code, 401)
 
 
 class PasswordUpdateTests(TestCase):
@@ -197,18 +218,48 @@ class PasswordUpdateTests(TestCase):
         get_user_model().objects.create_user(username='up', email='up@a.com', password=self.old)
 
     def test_needs_the_old_password_and_ends_other_sessions(self):
-        tokens = self.client.post('/api/v1/user/token/', {'email': 'up@a.com', 'password': self.old}).json()
-        auth = {'HTTP_AUTHORIZATION': f"Bearer {tokens['access']}"}
+        login = self.client.post(
+            '/api/v1/user/token/',
+            {'email': 'up@a.com', 'password': self.old},
+        )
+        self.assertEqual(login.status_code, 200)
+        old_refresh = login.cookies['refresh_token'].value
 
         def change(**data):
-            return self.client.post('/api/v1/user/password/', {'old_password': self.old, 'new_password': self.new, **data}, **auth)
+            return self.client.post(
+                '/api/v1/user/password/',
+                {'old_password': self.old, 'new_password': self.new, **data},
+            )
 
         self.assertEqual(change(old_password='wrong').status_code, 400)
         self.assertEqual(change(new_password='123').status_code, 400)
-        fresh = change()
-        self.assertEqual(fresh.status_code, 200)
-        renew = lambda token: self.client.post('/api/v1/user/token/refresh/', {'refresh': token}).status_code
-        self.assertEqual((renew(tokens['refresh']), renew(fresh.json()['refresh'])), (401, 200))
+
+        changed = change()
+        self.assertEqual(changed.status_code, 200)
+        self.assertEqual(changed.cookies['access_token']['max-age'], 0)
+        self.assertEqual(changed.cookies['refresh_token']['max-age'], 0)
+
+        # Changing the password ends every old session.
+        self.client.cookies['refresh_token'] = old_refresh
+        self.assertEqual(
+            self.client.post('/api/v1/user/token/refresh/').status_code,
+            401,
+        )
+
+        self.assertEqual(
+            self.client.post(
+                '/api/v1/user/token/',
+                {'email': 'up@a.com', 'password': self.old},
+            ).status_code,
+            401,
+        )
+        self.assertEqual(
+            self.client.post(
+                '/api/v1/user/token/',
+                {'email': 'up@a.com', 'password': self.new},
+            ).status_code,
+            200,
+        )
 
 
 class ContactTests(TestCase):

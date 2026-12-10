@@ -272,7 +272,12 @@ class ShopRegisterTests(VendorTestCase):
         self.assertRegex(shop.code, r'^SP-[2-9A-Z]{6}$')
         self.assertEqual((shop.verified_phone, shop.mobile, shop.user.phone), ('254712345678',) * 3)
         self.assertTrue(shop.user.check_password('Strong-pass-481'))
-        self.assertEqual(RefreshToken(response.json()['refresh'])['vendor_id'], shop.id)
+        self.assertNotIn('access', response.json())
+        self.assertNotIn('refresh', response.json())
+        self.assertEqual(
+            RefreshToken(response.cookies['refresh_token'].value)['vendor_id'],
+            shop.id,
+        )
 
     def test_a_signed_in_buyer_can_open_one_shop(self):
         self.assertEqual(self.register(self.shopper, code=self.code()).status_code, 201)
